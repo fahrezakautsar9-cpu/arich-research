@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="r-title r-desc">
+  <title id="r-title">Pergerakan USD/IDR vs median empat mata uang ASEAN (10 Sep–9 Des 2026)</title>
+  <desc id="r-desc">Pada jendela 3 bulan (65 tanggal bersama), USD/IDR naik 4,56% sedangkan median MYR, THB, PHP, dan SGD naik 2,30%. Selisih +2,26 poin persentase.</desc>
+  <rect width="720" height="420" fill="#F5F1E8"/>
+  <rect x="24" y="24" width="672" height="372" rx="8" fill="#FAF7F0" stroke="#D8D0C0"/>
+  <text x="48" y="62" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" fill="#364F7C">RUPIAH INDEX · PERUBAHAN KURS PER USD SEJAK 10 SEP 2026 (%)</text>
+  <text x="48" y="84" font-family="system-ui, sans-serif" font-size="12" fill="#555850">65 tanggal observasi bersama (10 Sep–9 Des 2026) · Kenaikan = pelemahan mata uang lokal</text>
+
+  <line x1="84" y1="275.0" x2="586" y2="275.0" stroke="#8D897E" stroke-width="1.2"/>
+  <text x="50" y="279.0" font-family="system-ui, sans-serif" font-size="12" fill="#555850">0%</text>
+  <line x1="84" y1="215.0" x2="586" y2="215.0" stroke="#E2DACB" stroke-dasharray="3 3"/>
+  <text x="50" y="219.0" font-family="system-ui, sans-serif" font-size="12" fill="#555850">+2%</text>
+  <line x1="84" y1="155.0" x2="586" y2="155.0" stroke="#E2DACB" stroke-dasharray="3 3"/>
+  <text x="50" y="159.0" font-family="system-ui, sans-serif" font-size="12" fill="#555850">+4%</text>
+
+  <polyline fill="none" stroke="#758096" stroke-width="2.5" stroke-dasharray="7 5" points="84.0,275.0 91.8,271.4 99.7,263.0 107.5,259.7 115.4,258.8 123.2,252.2 131.1,255.2 138.9,259.7 146.8,265.4 154.6,256.1 162.4,251.0 170.3,259.1 178.1,255.2 186.0,256.4 193.8,257.6 201.7,251.9 209.5,252.2 217.3,250.7 225.2,255.2 233.0,250.1 240.9,246.2 248.7,251.3 256.6,251.9 264.4,251.3 272.2,248.6 280.1,243.5 287.9,250.4 295.8,250.1 303.6,247.4 311.5,244.7 319.3,239.3 327.2,235.1 335.0,225.5 342.8,223.4 350.7,222.5 358.5,226.7 366.4,234.2 374.2,236.9 382.1,236.3 389.9,238.4 397.8,251.9 405.6,246.5 413.4,244.4 421.3,253.1 429.1,239.6 437.0,224.3 444.8,219.5 452.7,215.3 460.5,222.2 468.3,221.3 476.2,220.7 484.0,220.1 491.9,215.0 499.7,218.3 507.6,219.8 515.4,218.9 523.2,219.5 531.1,217.1 538.9,216.8 546.8,205.1 554.6,201.2 562.5,193.7 570.3,200.6 578.2,204.2 586.0,206.0"/>
+  <polyline fill="none" stroke="#364F7C" stroke-width="3.2" points="84.0,275.0 91.8,269.9 99.7,260.3 107.5,254.0 115.4,258.5 123.2,248.9 131.1,232.4 138.9,224.6 146.8,233.0 154.6,237.2 162.4,213.8 170.3,217.1 178.1,206.3 186.0,215.6 193.8,221.0 201.7,211.4 209.5,210.8 217.3,217.1 225.2,229.4 233.0,224.3 240.9,215.9 248.7,222.5 256.6,215.9 264.4,222.5 272.2,215.9 280.1,211.7 287.9,197.0 295.8,194.9 303.6,204.8 311.5,194.9 319.3,189.2 327.2,183.8 335.0,174.5 342.8,178.7 350.7,172.1 358.5,177.8 366.4,176.9 374.2,179.0 382.1,179.0 389.9,180.2 397.8,190.4 405.6,185.3 413.4,189.2 421.3,191.6 429.1,172.4 437.0,159.2 444.8,160.4 452.7,158.0 460.5,155.9 468.3,158.9 476.2,157.7 484.0,157.4 491.9,164.3 499.7,163.1 507.6,144.2 515.4,134.9 523.2,137.9 531.1,134.9 538.9,140.6 546.8,131.9 554.6,133.1 562.5,132.8 570.3,138.2 578.2,134.3 586.0,138.2"/>
+
+  <circle cx="586" cy="138.2" r="5" fill="#364F7C"/>
+  <text x="596" y="142.2" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#364F7C">IDR +4,56%</text>
+
+  <circle cx="586" cy="206.0" r="4.5" fill="#758096"/>
+  <text x="596" y="210.0" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#555850">Median +2,30%</text>
+
+  <text x="84" y="334" font-family="system-ui, sans-serif" font-size="12" fill="#555850">10 Sep 2026</text>
+  <text x="586" y="334" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#555850">9 Des 2026</text>
+  <line x1="84" y1="362" x2="114" y2="362" stroke="#364F7C" stroke-width="3"/>
+  <text x="122" y="366" font-family="system-ui, sans-serif" font-size="12" fill="#242722">USD/IDR (garis utuh)</text>
+  <line x1="274" y1="362" x2="304" y2="362" stroke="#758096" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="312" y="366" font-family="system-ui, sans-serif" font-size="12" fill="#242722">Median 4 ASEAN: MYR, THB, PHP, SGD (putus-putus)</text>
+</svg>

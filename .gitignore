@@ -1,0 +1,6 @@
+.dist_staging/
+.dist_old/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

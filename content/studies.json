@@ -1,0 +1,357 @@
+[
+  {
+    "slug": "karhutla-pulse",
+    "title": "KarhutlaPulse",
+    "question": "Bagaimana sistem membaca sentimen dan sindiran dalam arsip unggahan karhutla?",
+    "topic": "Lingkungan & NLP",
+    "status": "published",
+    "dashboardUrl": "https://fahrezakautsar9-cpu.github.io/KarhutlaPulse/",
+    "presentation": {
+      "order": 1,
+      "cabinetName": "Lemari I · KarhutlaPulse",
+      "accent": "#B85A43",
+      "motif": "three-bands",
+      "sheetSummary": "Distribusi tiga label sentimen pada arsip, dengan penanda sarkasme terpisah",
+      "posterAsset": "static/assets/cabinets/cabinet-poster.svg",
+      "figureAsset": "static/assets/studies/karhutla-pulse.svg"
+    },
+    "scope": {
+      "unit": "Entri unggahan X berbahasa Indonesia tentang karhutla dan kabut asap",
+      "provenance": "Kompilasi 12 arsip publik dari GitHub, Mendeley Data, dan Hugging Face",
+      "sampleSize": 28285,
+      "denominator": "28.285 entri arsip terpilih (bukan seluruh percakapan publik X)",
+      "startDate": "2015-10-23",
+      "endDate": "2026-11-14",
+      "unknownDateCount": 114,
+      "snapshotDate": "2026-11-14",
+      "verifiedDate": "2026-12-10",
+      "note": "Rentang tanggal timpang antar-tahun dan 114 entri tidak memiliki tanggal tercatat; sebagian tanggal berasal dari metadata arsip."
+    },
+    "evidence": {
+      "finding": "Dari 28.285 entri arsip unggahan X tentang karhutla, sistem memberi label akhir netral pada 15.593, negatif pada 10.464, dan positif pada 2.228. Sistem juga menandai 561 entri sebagai kemungkinan sarkasme.",
+      "method": "Jalur batch memakai leksikon sentimen berbahasa Indonesia (versi 2.2.1) disertai aturan konteks, negasi, dan petunjuk sarkasme. Sebanyak 2.289 entri mengalami perubahan antara label awal dan label akhir. Mode ML/LLM tersedia pada jalur terpisah di server aplikasi.",
+      "limitations": "Angka menggambarkan hasil pelabelan otomatis pada 12 arsip terpilih, bukan prevalensi opini penduduk maupun ukuran kejadian karhutla di lapangan. Bias komposisi sumber, ketimpangan tahun, dan sulitnya membaca ironi membatasi generalisasi. Akurasi klasifikasi pada sampel representatif belum ditetapkan.",
+      "caption": "Distribusi label akhir sentimen (Netral, Negatif, Positif berjumlah tepat 28.285) dengan penanda kemungkinan sarkasme (561 entri) ditempatkan terpisah di luar tiga kategori sentimen.",
+      "alt": "Diagram batang horizontal distribusi sentimen KarhutlaPulse: Netral 15.593 (55,1%), Negatif 10.464 (37,0%), Positif 2.228 (7,9%), serta kotak terpisah penanda kemungkinan sarkasme 561 entri (2,0%).",
+      "table": [
+        {
+          "metric": "Label akhir · Netral",
+          "value": "15.593",
+          "unit": "entri (55,1%)",
+          "note": "Bagian dari total 28.285 entri"
+        },
+        {
+          "metric": "Label akhir · Negatif",
+          "value": "10.464",
+          "unit": "entri (37,0%)",
+          "note": "Bagian dari total 28.285 entri"
+        },
+        {
+          "metric": "Label akhir · Positif",
+          "value": "2.228",
+          "unit": "entri (7,9%)",
+          "note": "Bagian dari total 28.285 entri"
+        },
+        {
+          "metric": "Penanda kemungkinan sarkasme",
+          "value": "561",
+          "unit": "entri (2,0%)",
+          "note": "Penanda terpisah di luar tiga kategori sentimen"
+        },
+        {
+          "metric": "Perubahan label awal ke akhir",
+          "value": "2.289",
+          "unit": "entri (8,1%)",
+          "note": "Ukuran koreksi aturan konteks, berbeda dari jumlah sarkasme"
+        }
+      ],
+      "claimRefs": [
+        {
+          "claim": "28.285 entri (Netral 15.593, Negatif 10.464, Positif 2.228), 561 sarkasme, 2.289 perubahan label",
+          "sourceRef": "Ringkasan data situs (data/static_bundle/summary.json)"
+        },
+        {
+          "claim": "Rentang tanggal 23 Okt 2015–14 Nov 2026 dan 114 tanggal tidak diketahui",
+          "sourceRef": "Ringkasan data situs (summary.timeline) & analyzer.py"
+        }
+      ]
+    },
+    "links": {
+      "dashboardUrl": "https://fahrezakautsar9-cpu.github.io/KarhutlaPulse/",
+      "dashboardLabel": "Buka dashboard KarhutlaPulse (tab baru)",
+      "fallbackUrl": "https://github.com/fahrezakautsar9-cpu/KarhutlaPulse",
+      "fallbackLabel": "Repositori GitHub KarhutlaPulse",
+      "checkedDate": "2026-12-10"
+    },
+    "sources": [
+      {
+        "label": "Dashboard KarhutlaPulse",
+        "url": "https://fahrezakautsar9-cpu.github.io/KarhutlaPulse/"
+      },
+      {
+        "label": "Ringkasan data (summary.json)",
+        "url": "https://fahrezakautsar9-cpu.github.io/KarhutlaPulse/data/static_bundle/summary.json"
+      },
+      {
+        "label": "Repositori & metode (analyzer.py)",
+        "url": "https://github.com/fahrezakautsar9-cpu/KarhutlaPulse/blob/main/analyzer.py#L1740"
+      },
+      {
+        "label": "Salah satu dataset asli (Mendeley Data)",
+        "url": "https://data.mendeley.com/datasets/r76v5sjyv2/2"
+      }
+    ],
+    "credits": {
+      "author": "The Arich Research · KarhutlaPulse",
+      "data": "12 arsip publik di GitHub, Mendeley Data, dan Hugging Face"
+    },
+    "auditNotes": {
+      "localPath": "mysterious-borg/karhutla_sentiment/",
+      "checkedFiles": [
+        "data/static_bundle/summary.json",
+        "data/static_bundle/tweets_all.json",
+        "analyzer.py",
+        "server.py"
+      ]
+    }
+  },
+  {
+    "slug": "salifort-motors",
+    "title": "Salifort Motors",
+    "question": "Seberapa besar duplikasi mengubah angka karyawan keluar dalam studi kasus ini?",
+    "topic": "People Analytics",
+    "status": "published",
+    "dashboardUrl": "https://salifort-motors-dkak5uimnpyetbzcd4er7n.streamlit.app/",
+    "presentation": {
+      "order": 2,
+      "cabinetName": "Lemari II · Salifort Motors",
+      "accent": "#3A6351",
+      "motif": "two-bars",
+      "sheetSummary": "Dua batang berpenyebut, sebelum dan sesudah deduplikasi",
+      "posterAsset": "static/assets/cabinets/cabinet-poster.svg",
+      "figureAsset": "static/assets/studies/salifort-motors.svg"
+    },
+    "scope": {
+      "unit": "Baris profil karyawan dalam dataset studi kasus HR",
+      "provenance": "Dataset studi kasus Salifort Motors (HR_comma_sep.csv)",
+      "sampleSize": 11991,
+      "denominator": "14.999 baris mentah sebelum deduplikasi; 11.991 baris unik setelah 3.008 duplikat persis dihapus",
+      "startDate": null,
+      "endDate": null,
+      "snapshotDate": "2026-12-10",
+      "verifiedDate": "2026-12-10",
+      "note": "Berkas sumber tidak menyediakan ID karyawan maupun tanggal observasi; periode pengumpulan tidak diketahui."
+    },
+    "evidence": {
+      "finding": "Pada data studi kasus Salifort, proporsi profil berlabel keluar berubah dari 23,81% (3.571/14.999 baris) menjadi 16,60% (1.991/11.991 baris) sesudah 3.008 duplikat persis dihapus.",
+      "method": "Audit duplikasi baris persis pada CSV mentah, lalu pemisahan terstratifikasi 60/20/20 (latih/validasi/uji) pada 11.991 baris unik. Model pohon keputusan terkalibrasi memakai ambang 0,28 yang dipilih pada set validasi menurut skor F2. Pada 2.399 profil uji, model mencapai F2 0,9312 dan PR-AUC 0,9385.",
+      "limitations": "Studi kasus memakai data fiktif/historis tanpa ID orang atau tanggal observasi. Skor risiko menerangkan kemiripan profil pada kasus ini, bukan efek intervensi, penghematan aktual, ataupun kinerja pada perusahaan nyata.",
+      "caption": "Perbandingan proporsi profil keluar sebelum deduplikasi (23,81% · 3.571/14.999 baris) dan sesudah deduplikasi (16,60% · 1.991/11.991 baris).",
+      "alt": "Grafik dua batang vertikal Salifort Motors: Sebelum deduplikasi 23,81% (3.571 dari 14.999 baris) dan Sesudah deduplikasi 16,60% (1.991 dari 11.991 baris), turun 7,21 poin persentase.",
+      "table": [
+        {
+          "metric": "Proporsi keluar · Sebelum deduplikasi",
+          "value": "23,81%",
+          "unit": "3.571 / 14.999 baris",
+          "note": "Mengandung 3.008 baris duplikat persis"
+        },
+        {
+          "metric": "Proporsi keluar · Sesudah deduplikasi",
+          "value": "16,60%",
+          "unit": "1.991 / 11.991 baris",
+          "note": "Selisih −7,21 poin persentase"
+        },
+        {
+          "metric": "Evaluasi model uji (ambang 0,28)",
+          "value": "F2 0,9312 · PR-AUC 0,9385",
+          "unit": "2.399 profil uji",
+          "note": "Pohon keputusan terkalibrasi (split 60/20/20)"
+        }
+      ],
+      "simulation": {
+        "title": "Asumsi simulasi biaya (terpisah dari evaluasi model)",
+        "summary": "Proyeksi neto skenario sebesar USD 31,60 juta (USD 31.602.468) dihitung dengan memproyeksikan hasil set uji ke skala penyebut 14.999 baris mentah.",
+        "assumptions": [
+          "Gaji tahunan berdasarkan tingkatan: USD 45.000 / USD 75.000 / USD 115.000",
+          "Biaya penggantian: 0,75 kali gaji tahunan",
+          "Biaya intervensi: USD 1.500 per profil yang ditandai (ambang 0,28)",
+          "Tingkat keberhasilan retensi diasumsikan 35%",
+          "Skala proyeksi: 14.999 baris mentah (proyeksi neto skenario, bukan penghematan nyata)"
+        ]
+      },
+      "claimRefs": [
+        {
+          "claim": "23,81% (3.571/14.999) menjadi 16,60% (1.991/11.991) setelah 3.008 duplikat dihapus",
+          "sourceRef": "Laporan eksekutif (docs/reports/executive_summary.md) & HR_comma_sep.csv"
+        },
+        {
+          "claim": "F2 0,9312, PR-AUC 0,9385 pada 2.399 profil uji (ambang 0,28), proyeksi neto skenario USD 31,60 juta",
+          "sourceRef": "Model card & playbook retensi (artifacts/evaluation_summary.json)"
+        }
+      ]
+    },
+    "links": {
+      "dashboardUrl": "https://salifort-motors-dkak5uimnpyetbzcd4er7n.streamlit.app/",
+      "dashboardLabel": "Buka dashboard Salifort Motors (tab baru)",
+      "fallbackUrl": "https://github.com/fahrezakautsar9-cpu/salifort-motors/blob/main/docs/reports/executive_summary.md",
+      "fallbackLabel": "Laporan eksekutif di GitHub (fallback)",
+      "checkedDate": "2026-12-10"
+    },
+    "sources": [
+      {
+        "label": "Dashboard Salifort Motors (Streamlit)",
+        "url": "https://salifort-motors-dkak5uimnpyetbzcd4er7n.streamlit.app/"
+      },
+      {
+        "label": "Laporan eksekutif",
+        "url": "https://github.com/fahrezakautsar9-cpu/salifort-motors/blob/main/docs/reports/executive_summary.md"
+      },
+      {
+        "label": "Model card",
+        "url": "https://github.com/fahrezakautsar9-cpu/salifort-motors/blob/main/docs/reports/model_card.md"
+      },
+      {
+        "label": "Asumsi & perhitungan skenario",
+        "url": "https://github.com/fahrezakautsar9-cpu/salifort-motors/blob/main/docs/reports/hr_retention_playbook.md"
+      },
+      {
+        "label": "Artefak evaluasi (evaluation_summary.json)",
+        "url": "https://github.com/fahrezakautsar9-cpu/salifort-motors/blob/main/artifacts/evaluation_summary.json"
+      }
+    ],
+    "credits": {
+      "author": "The Arich Research · Salifort Motors case study",
+      "data": "Dataset studi kasus HR Salifort Motors (HR_comma_sep.csv)"
+    },
+    "auditNotes": {
+      "localPath": "Data Science/",
+      "checkedFiles": [
+        "data/raw/HR_comma_sep.csv",
+        "artifacts/evaluation_summary.json",
+        "docs/reports/executive_summary.md",
+        "docs/reports/model_card.md",
+        "docs/reports/hr_retention_playbook.md"
+      ]
+    }
+  },
+  {
+    "slug": "rupiah-index",
+    "title": "Rupiah Index",
+    "question": "Seberapa jauh rupiah bergerak dibanding empat mata uang kawasan?",
+    "topic": "Makroekonomi & FX",
+    "status": "published",
+    "dashboardUrl": "https://fahrezakautsar9-cpu.github.io/rupiah-index/?tab=overview&period=3m",
+    "presentation": {
+      "order": 3,
+      "cabinetName": "Lemari III · Rupiah Index",
+      "accent": "#364F7C",
+      "motif": "two-lines",
+      "sheetSummary": "Dua garis pada basis tanggal yang sama, dengan periode tercetak",
+      "posterAsset": "static/assets/cabinets/cabinet-poster.svg",
+      "figureAsset": "static/assets/studies/rupiah-index.svg"
+    },
+    "scope": {
+      "unit": "Perubahan persentase kurs per USD sejak tanggal dasar 10 September 2026",
+      "provenance": "Kurs referensi silang ECB melalui Frankfurter; indikator global dari FRED",
+      "sampleSize": 65,
+      "denominator": "65 tanggal observasi bersama (10 September–9 Desember 2026) untuk IDR dan 4 pembanding ASEAN",
+      "startDate": "2026-09-10",
+      "endDate": "2026-12-09",
+      "snapshotDate": "2026-12-09",
+      "verifiedDate": "2026-12-10",
+      "note": "Tanggal hilang tidak diisi (non-interpolasi). Broad USD berujung 4 Desember 2026 dan imbal hasil US 10Y berujung 8 Desember 2026."
+    },
+    "evidence": {
+      "finding": "Pada jendela tiga bulan 10 September–9 Desember 2026, USD/IDR naik 4,56%. Keempat pembanding ASEAN juga melemah terhadap dolar AS, dengan median perubahan kurs +2,30%. Selisih rupiah terhadap median adalah +2,26 poin persentase.",
+      "method": "Menggunakan kurs referensi silang ECB melalui Frankfurter pada 65 tanggal yang tersedia bagi semua seri. Setiap seri dihitung sebagai 100 × (kurs / kurs_dasar − 1). IDR dibandingkan terhadap median perubahan MYR (+1,67%), SGD (+2,07%), PHP (+2,53%), dan THB (+2,68%).",
+      "limitations": "Perbandingan deskriptif yang berubah mengikuti periode dan kelompok pembanding. Selisih tidak mengidentifikasi penyebab kebijakan, dampak pada rumah tangga, ataupun proyeksi kurs. Tidak memverifikasi kondisi pasar sesudah tanggal snapshot 9 Desember 2026.",
+      "caption": "Pergerakan kumulatif USD/IDR (garis utuh, +4,56%) vs median 4 mata uang ASEAN (garis putus-putus, +2,30%) pada 65 tanggal bersama 10 September–9 Desember 2026. Kenaikan berarti pelemahan mata uang lokal.",
+      "alt": "Grafik dua garis Rupiah Index (10 Sep–9 Des 2026): USD/IDR garis utuh berakhir di +4,56%, median empat mata uang ASEAN garis putus-putus berakhir di +2,30%, selisih +2,26 poin persentase.",
+      "table": [
+        {
+          "metric": "USD/IDR (10 Sep–9 Des 2026)",
+          "value": "+4,56%",
+          "unit": "perubahan dari kurs dasar (65 tanggal)",
+          "note": "Peringkat pelemahan ke-1 dari 5 mata uang"
+        },
+        {
+          "metric": "Median 4 mata uang ASEAN",
+          "value": "+2,30%",
+          "unit": "perubahan dari kurs dasar (65 tanggal)",
+          "note": "MYR +1,67% · SGD +2,07% · PHP +2,53% · THB +2,68%"
+        },
+        {
+          "metric": "Selisih IDR terhadap median",
+          "value": "+2,26",
+          "unit": "poin persentase",
+          "note": "4,56% − 2,30% pada tanggal akhir 9 Des 2026"
+        },
+        {
+          "metric": "Konteks global · Broad USD (FRED)",
+          "value": "+5,51%",
+          "unit": "persen (s.d. 4 Desember 2026)",
+          "note": "Di luar perhitungan median ASEAN; tanggal akhir berbeda"
+        },
+        {
+          "metric": "Konteks global · US Treasury 10Y",
+          "value": "+6",
+          "unit": "basis poin (s.d. 8 Desember 2026)",
+          "note": "Di luar perhitungan median ASEAN; tanggal akhir berbeda"
+        }
+      ],
+      "claimRefs": [
+        {
+          "claim": "USD/IDR +4,56%, median ASEAN +2,30%, selisih +2,26 pp pada 65 tanggal (10 Sep–9 Des 2026)",
+          "sourceRef": "Snapshot analisis (public/data/analysis.json · periods.3m)"
+        },
+        {
+          "claim": "Broad USD +5,51% (s.d. 4 Des 2026) dan US 10Y +6 bp (s.d. 8 Des 2026)",
+          "sourceRef": "Snapshot analisis (analysis.json) & data pasar (market.json)"
+        }
+      ]
+    },
+    "links": {
+      "dashboardUrl": "https://fahrezakautsar9-cpu.github.io/rupiah-index/?tab=overview&period=3m",
+      "dashboardLabel": "Buka dashboard Rupiah Index (tab baru)",
+      "fallbackUrl": "https://github.com/fahrezakautsar9-cpu/rupiah-index",
+      "fallbackLabel": "Repositori GitHub Rupiah Index",
+      "checkedDate": "2026-12-10"
+    },
+    "sources": [
+      {
+        "label": "Dashboard Rupiah Index (periode 3m)",
+        "url": "https://fahrezakautsar9-cpu.github.io/rupiah-index/?tab=overview&period=3m"
+      },
+      {
+        "label": "Snapshot analisis (analysis.json)",
+        "url": "https://github.com/fahrezakautsar9-cpu/rupiah-index/blob/1211d27b15cee4b6dd326486283f9c95ada883a3/public/data/analysis.json"
+      },
+      {
+        "label": "Data pasar (market.json)",
+        "url": "https://github.com/fahrezakautsar9-cpu/rupiah-index/blob/1211d27b15cee4b6dd326486283f9c95ada883a3/public/data/market.json"
+      },
+      {
+        "label": "Metodologi proyek",
+        "url": "https://github.com/fahrezakautsar9-cpu/rupiah-index/blob/main/docs/METHODOLOGY.md"
+      },
+      {
+        "label": "Kurs referensi ECB (Frankfurter)",
+        "url": "https://frankfurter.dev/providers/ecb/"
+      }
+    ],
+    "credits": {
+      "author": "The Arich Research · Rupiah Index",
+      "data": "ECB melalui Frankfurter (FX) & FRED (indikator global)"
+    },
+    "auditNotes": {
+      "localPath": "rupiah-under-pressure/",
+      "checkedFiles": [
+        "public/data/analysis.json",
+        "public/data/market.json",
+        "scripts/analyze.py",
+        "scripts/fetch_data.py",
+        "data/SOURCES.md"
+      ]
+    }
+  }
+]

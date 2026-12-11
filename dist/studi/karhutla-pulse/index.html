@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KarhutlaPulse · The Arich Research</title>
+  <meta name="description" content="Bagaimana sistem membaca sentimen dan sindiran dalam arsip unggahan karhutla? Dari 28.285 entri arsip unggahan X tentang karhutla, sistem memberi label akhir netral pada 15.593, negatif pada 10.464, dan positif pada 2.228. Sistem juga menandai 561 entri sebagai kemungkinan sarkasme.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="KarhutlaPulse · The Arich Research">
+  <meta property="og:description" content="Bagaimana sistem membaca sentimen dan sindiran dalam arsip unggahan karhutla? Dari 28.285 entri arsip unggahan X tentang karhutla, sistem memberi label akhir netral pada 15.593, negatif pada 10.464, dan positif pada 2.228. Sistem juga menandai 561 entri sebagai kemungkinan sarkasme.">
+  <link rel="stylesheet" href="../../static/site.css">
+</head>
+<body class="study-page" style="--study-accent: #B85A43;">
+  <a class="skip-link" href="#konten-studi">Langsung ke isi studi</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-pill" href="../../#lemari-karhutla-pulse">← Kembali ke lemari</a>
+    </div>
+  </header>
+
+  <main id="konten-studi" class="study-main" tabindex="-1">
+    <header class="study-hero">
+      <p class="eyebrow">Lingkungan &amp; NLP · Lemari I · KarhutlaPulse</p>
+      <h1>KarhutlaPulse</h1>
+      <p class="study-question">Bagaimana sistem membaca sentimen dan sindiran dalam arsip unggahan karhutla?</p>
+
+      <div class="finding-card">
+        <p class="finding-label">Temuan utama</p>
+        <p class="finding-text">Dari 28.285 entri arsip unggahan X tentang karhutla, sistem memberi label akhir netral pada 15.593, negatif pada 10.464, dan positif pada 2.228. Sistem juga menandai 561 entri sebagai kemungkinan sarkasme.</p>
+        <p class="scope-line">
+          <span><strong>Cakupan:</strong> 28.285 entri arsip terpilih (bukan seluruh percakapan publik X)</span>
+          <span><strong>Periode:</strong> 2015-10-23 s.d. 2026-11-14 · Diverifikasi 2026-12-10</span>
+        </p>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn-primary" href="https://fahrezakautsar9-cpu.github.io/KarhutlaPulse/" target="_blank" rel="noopener noreferrer">Buka dashboard KarhutlaPulse (tab baru) ↗</a>
+        <a class="btn-secondary" href="https://github.com/fahrezakautsar9-cpu/KarhutlaPulse" target="_blank" rel="noopener noreferrer">Repositori GitHub KarhutlaPulse ↗</a>
+        <span class="check-note">Tautan diperiksa 2026-12-10</span>
+      </div>
+    </header>
+
+    <figure class="evidence-figure">
+      <img src="../../static/assets/studies/karhutla-pulse.svg" alt="Diagram batang horizontal distribusi sentimen KarhutlaPulse: Netral 15.593 (55,1%), Negatif 10.464 (37,0%), Positif 2.228 (7,9%), serta kotak terpisah penanda kemungkinan sarkasme 561 entri (2,0%)." width="720" height="420">
+      <figcaption>Distribusi label akhir sentimen (Netral, Negatif, Positif berjumlah tepat 28.285) dengan penanda kemungkinan sarkasme (561 entri) ditempatkan terpisah di luar tiga kategori sentimen.</figcaption>
+    </figure>
+
+    <section class="study-block" aria-labelledby="tabel-heading">
+      <h2 id="tabel-heading">Ringkasan angka dan satuan</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Ukuran</th>
+              <th scope="col" class="num">Nilai</th>
+              <th scope="col">Satuan / Penyebut</th>
+              <th scope="col">Catatan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Label akhir · Netral</td><td class="num">15.593</td><td>entri (55,1%)</td><td>Bagian dari total 28.285 entri</td></tr><tr><td>Label akhir · Negatif</td><td class="num">10.464</td><td>entri (37,0%)</td><td>Bagian dari total 28.285 entri</td></tr><tr><td>Label akhir · Positif</td><td class="num">2.228</td><td>entri (7,9%)</td><td>Bagian dari total 28.285 entri</td></tr><tr><td>Penanda kemungkinan sarkasme</td><td class="num">561</td><td>entri (2,0%)</td><td>Penanda terpisah di luar tiga kategori sentimen</td></tr><tr><td>Perubahan label awal ke akhir</td><td class="num">2.289</td><td>entri (8,1%)</td><td>Ukuran koreksi aturan konteks, berbeda dari jumlah sarkasme</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="study-grid">
+      <section class="study-block" aria-labelledby="metode-heading">
+        <h2 id="metode-heading">Metode</h2>
+        <p>Jalur batch memakai leksikon sentimen berbahasa Indonesia (versi 2.2.1) disertai aturan konteks, negasi, dan petunjuk sarkasme. Sebanyak 2.289 entri mengalami perubahan antara label awal dan label akhir. Mode ML/LLM tersedia pada jalur terpisah di server aplikasi.</p>
+      </section>
+
+      <section class="study-block" aria-labelledby="batas-heading">
+        <h2 id="batas-heading">Batas interpretasi</h2>
+        <p>Angka menggambarkan hasil pelabelan otomatis pada 12 arsip terpilih, bukan prevalensi opini penduduk maupun ukuran kejadian karhutla di lapangan. Bias komposisi sumber, ketimpangan tahun, dan sulitnya membaca ironi membatasi generalisasi. Akurasi klasifikasi pada sampel representatif belum ditetapkan.</p>
+      </section>
+    </div>
+
+    
+
+    <section class="study-block" aria-labelledby="cakupan-heading">
+      <h2 id="cakupan-heading">Sumber data dan unit analisis</h2>
+      <dl class="scope-dl">
+        <div><dt>Unit observasi</dt><dd>Entri unggahan X berbahasa Indonesia tentang karhutla dan kabut asap</dd></div>
+        <div><dt>Provenans</dt><dd>Kompilasi 12 arsip publik dari GitHub, Mendeley Data, dan Hugging Face</dd></div>
+        <div><dt>Snapshot data</dt><dd>2026-11-14</dd></div>
+        <div><dt>Catatan cakupan</dt><dd>Rentang tanggal timpang antar-tahun dan 114 entri tidak memiliki tanggal tercatat; sebagian tanggal berasal dari metadata arsip.</dd></div>
+      </dl>
+    </section>
+
+    <section class="study-block" aria-labelledby="sumber-heading">
+      <h2 id="sumber-heading">Sumber dan rujukan klaim</h2>
+      <ul class="source-list"><li><a href="https://fahrezakautsar9-cpu.github.io/KarhutlaPulse/" target="_blank" rel="noopener noreferrer">Dashboard KarhutlaPulse ↗</a></li><li><a href="https://fahrezakautsar9-cpu.github.io/KarhutlaPulse/data/static_bundle/summary.json" target="_blank" rel="noopener noreferrer">Ringkasan data (summary.json) ↗</a></li><li><a href="https://github.com/fahrezakautsar9-cpu/KarhutlaPulse/blob/main/analyzer.py#L1740" target="_blank" rel="noopener noreferrer">Repositori &amp; metode (analyzer.py) ↗</a></li><li><a href="https://data.mendeley.com/datasets/r76v5sjyv2/2" target="_blank" rel="noopener noreferrer">Salah satu dataset asli (Mendeley Data) ↗</a></li></ul>
+      <details class="claims-details">
+        <summary>Rujukan angka per klaim</summary>
+        <ul><li><strong>28.285 entri (Netral 15.593, Negatif 10.464, Positif 2.228), 561 sarkasme, 2.289 perubahan label</strong> — <span>Ringkasan data situs (data/static_bundle/summary.json)</span></li><li><strong>Rentang tanggal 23 Okt 2015–14 Nov 2026 dan 114 tanggal tidak diketahui</strong> — <span>Ringkasan data situs (summary.timeline) &amp; analyzer.py</span></li></ul>
+      </details>
+    </section>
+
+    <footer class="study-footer">
+      <div class="credits-box">
+        <p><strong>Kredit penyusun:</strong> The Arich Research · KarhutlaPulse</p>
+        <p><strong>Kredit data:</strong> 12 arsip publik di GitHub, Mendeley Data, dan Hugging Face</p>
+        <p><strong>Terakhir diverifikasi:</strong> 2026-12-10</p>
+      </div>
+      <div class="footer-actions">
+        <a class="back-pill" href="../../#lemari-karhutla-pulse">← Kembali ke lemari</a>
+        <a class="btn-primary" href="https://fahrezakautsar9-cpu.github.io/KarhutlaPulse/" target="_blank" rel="noopener noreferrer">Buka dashboard KarhutlaPulse (tab baru) ↗</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
