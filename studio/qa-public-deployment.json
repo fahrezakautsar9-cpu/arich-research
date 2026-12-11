@@ -1,0 +1,134 @@
+{
+  "release": "881706796577397abdd826901417b6bd9cbbefb1",
+  "url": "https://fahrezakautsar9-cpu.github.io/arich-research/",
+  "workflow": "https://github.com/fahrezakautsar9-cpu/arich-research/actions/runs/48842028198",
+  "workflowConclusion": "success",
+  "checks": [
+    {
+      "mode": "poster",
+      "roundTrips": 4,
+      "charts": 3,
+      "errors": [],
+      "brokenPublicAssets": []
+    },
+    {
+      "mode": "live",
+      "roundTrips": 4,
+      "charts": 3,
+      "errors": [],
+      "brokenPublicAssets": []
+    }
+  ],
+  "directAssets": [
+    {
+      "path": "",
+      "status": 200,
+      "bytes": "8973"
+    },
+    {
+      "path": "studio/office-corner.glb",
+      "status": 200,
+      "bytes": "15251736"
+    },
+    {
+      "path": "studio/office-corner-4k.png",
+      "status": 200,
+      "bytes": "10019225"
+    },
+    {
+      "path": "studi/karhutla-pulse/",
+      "status": 200,
+      "bytes": "8144"
+    },
+    {
+      "path": "studi/salifort-motors/",
+      "status": 200,
+      "bytes": "8901"
+    },
+    {
+      "path": "studi/rupiah-index/",
+      "status": 200,
+      "bytes": "8665"
+    },
+    {
+      "path": "studi/body-performance/",
+      "status": 200,
+      "bytes": "16371"
+    },
+    {
+      "path": "studi/body-performance/body-study.css",
+      "status": 200,
+      "bytes": "16257"
+    },
+    {
+      "path": "studi/body-performance/body-study.js",
+      "status": 200,
+      "bytes": "9350"
+    },
+    {
+      "path": "studi/body-performance/charts_v2/c05_dumbbell_cv1.png",
+      "status": 200,
+      "bytes": "85808"
+    },
+    {
+      "path": "studi/body-performance/charts_v2/c11_forest.png",
+      "status": 200,
+      "bytes": "85796"
+    },
+    {
+      "path": "studi/body-performance/final_deliverables/output_r/fig2_perbandingan_rho_r.png",
+      "status": 200,
+      "bytes": "70167"
+    },
+    {
+      "path": "studi/body-performance/final_deliverables/output_r/validasi_cv_bootstrap.csv",
+      "status": 200,
+      "bytes": "1110"
+    },
+    {
+      "path": "studi/body-performance/final_deliverables/output_r/loading_X_pooled.csv",
+      "status": 200,
+      "bytes": "361"
+    },
+    {
+      "path": "studi/body-performance/final_deliverables/output_r/loading_X_adj.csv",
+      "status": 200,
+      "bytes": "352"
+    },
+    {
+      "path": "studi/body-performance/final_deliverables/output_r/loading_Y_pooled.csv",
+      "status": 200,
+      "bytes": "251"
+    },
+    {
+      "path": "studi/body-performance/final_deliverables/output_r/loading_Y_adj.csv",
+      "status": 200,
+      "bytes": "256"
+    },
+    {
+      "path": "studi/body-performance/final_deliverables/Artikel_Analisis_Kanonik_BodyPerformance.pdf",
+      "status": 200,
+      "bytes": "429662"
+    },
+    {
+      "path": "studi/body-performance/final_deliverables/Slide_Analisis_Kanonik_BodyPerformance.pptx",
+      "status": 200,
+      "bytes": "9039161"
+    },
+    {
+      "path": "studi/body-performance/final_deliverables/analisis_kanonik_bodyperformance.R",
+      "status": 200,
+      "bytes": "27343"
+    },
+    {
+      "path": "studi/body-performance/final_deliverables/bodyPerformance.csv",
+      "status": 200,
+      "bytes": "761835"
+    },
+    {
+      "path": "studi/body-performance/final_deliverables/bodyPerformance_clean.csv",
+      "status": 200,
+      "bytes": "663991"
+    }
+  ]
+}

@@ -40,3 +40,22 @@ lulus. Mode poster dan WebGL masing-masing lulus empat perjalanan studi serta
 tiga eksperimen data pada prefix `/arich-research/`, tanpa pageerror. Pemindaian
 pola kredensial pada berkas teks yang dikirim lulus. Hasil ada di
 `studio/qa-release-subpath.json`.
+
+## Hasil publikasi
+
+Rilis `881706796577397abdd826901417b6bd9cbbefb1` sudah aktif di
+[kantor publik](https://fahrezakautsar9-cpu.github.io/arich-research/).
+[Workflow 48842028198](https://github.com/fahrezakautsar9-cpu/arich-research/actions/runs/48842028198)
+selesai dengan status success.
+
+Pengujian Edge langsung pada origin publik lulus untuk empat perjalanan riset
+dan tiga eksperimen data pada masing-masing mode poster dan WebGL. Tidak ada
+pageerror atau respons aset aplikasi berstatus 400 ke atas. Sebanyak 22 URL
+langsung mengembalikan HTTP 200, mencakup empat halaman studi, GLB, render asli
+4K dan seluruh 15 aset pendamping BodyPerformance, termasuk PDF, PPTX, R dan CSV.
+Bukti lengkap ada di [studio/qa-public-deployment.json](studio/qa-public-deployment.json).
+Ponsel fisik belum diuji; hasil emulasi ponsel lokal tercatat pada catatan versi 9.
+
+Commit setelah rilis yang hanya mencatat bukti memakai `[skip ci]` agar tidak
+menjalankan publikasi ulang untuk dokumentasi. Push perubahan aplikasi ke `main`
+berikutnya tetap memicu workflow secara otomatis.
