@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="s-title s-desc">
+  <title id="s-title">Proporsi profil keluar Salifort Motors sebelum dan sesudah deduplikasi</title>
+  <desc id="s-desc">Sebelum deduplikasi: 23,81% (3.571 dari 14.999 baris). Sesudah menghapus 3.008 duplikat persis: 16,60% (1.991 dari 11.991 baris).</desc>
+  <rect width="720" height="420" fill="#F5F1E8"/>
+  <rect x="24" y="24" width="672" height="372" rx="8" fill="#FAF7F0" stroke="#D8D0C0"/>
+  <text x="48" y="62" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" fill="#3A6351">SALIFORT MOTORS · DAMPAK DEDUPLIKASI PADA PROPORSI KELUAR</text>
+  <text x="48" y="84" font-family="system-ui, sans-serif" font-size="12" fill="#555850">Studi kasus HR · 3.008 baris duplikat persis dihapus</text>
+
+  <line x1="96" y1="310" x2="648" y2="310" stroke="#8D897E" stroke-width="1.5"/>
+  <line x1="96" y1="230" x2="648" y2="230" stroke="#E2DACB" stroke-dasharray="3 3"/>
+  <line x1="96" y1="150" x2="648" y2="150" stroke="#E2DACB" stroke-dasharray="3 3"/>
+  <text x="52" y="314" font-family="system-ui, sans-serif" font-size="12" fill="#555850">0%</text>
+  <text x="46" y="234" font-family="system-ui, sans-serif" font-size="12" fill="#555850">15%</text>
+  <text x="46" y="154" font-family="system-ui, sans-serif" font-size="12" fill="#555850">30%</text>
+
+  <rect x="180" y="183" width="120" height="127" rx="4" fill="#8CA89B" stroke="#3A6351" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="240" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#242722">23,81%</text>
+  <text x="240" y="334" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#242722">Sebelum deduplikasi</text>
+  <text x="240" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#555850">3.571 / 14.999 baris</text>
+
+  <rect x="420" y="221" width="120" height="89" rx="4" fill="#3A6351"/>
+  <text x="480" y="206" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#242722">16,60%</text>
+  <text x="480" y="334" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#242722">Sesudah deduplikasi</text>
+  <text x="480" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#555850">1.991 / 11.991 baris</text>
+
+  <text x="360" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#3A6351">Selisih −7,21 poin persentase setelah 3.008 duplikat dihapus</text>
+</svg>
