@@ -1,0 +1,53 @@
+{
+  "camera": [
+    2.1500000953674316,
+    -4.849999904632568,
+    1.5700000524520874
+  ],
+  "target": [
+    -0.44999998807907104,
+    1.8799999952316284,
+    1.149999976158142
+  ],
+  "lensMm": 42.0,
+  "sensorWidthMm": 36.0,
+  "resolution": [
+    3840,
+    2160
+  ],
+  "portraitCamera": {
+    "location": [
+      1.2000000476837158,
+      -5.449999809265137,
+      1.1799999475479126
+    ],
+    "target": [
+      -0.699999988079071,
+      1.909999966621399,
+      1.0499999523162842
+    ],
+    "lensMm": 58.0
+  },
+  "cabinetCount": 3,
+  "version": 8,
+  "projects": [
+    {
+      "slug": "karhutla-pulse",
+      "body": "CabinetKarhutla",
+      "drawer": "DrawerKarhutla",
+      "cabinetX": -1.9
+    },
+    {
+      "slug": "salifort-motors",
+      "body": "CabinetSalifort",
+      "drawer": "DrawerSalifort",
+      "cabinetX": -0.88
+    },
+    {
+      "slug": "rupiah-index",
+      "body": "CabinetRupiah",
+      "drawer": "DrawerRupiah",
+      "cabinetX": 0.14
+    }
+  ]
+}

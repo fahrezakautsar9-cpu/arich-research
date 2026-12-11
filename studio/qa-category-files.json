@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "poster",
+    "viewport": "390x844 emulation",
+    "roundTrips": 4,
+    "escapeClosesEachDrawer": true,
+    "errors": []
+  },
+  {
+    "mode": "live",
+    "viewport": "390x844 emulation",
+    "roundTrips": 4,
+    "escapeClosesEachDrawer": true,
+    "errors": []
+  },
+  {
+    "physicalMeshRaycast": "body-performance",
+    "returned": true
+  }
+]

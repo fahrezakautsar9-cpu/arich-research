@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="s-title s-desc">
   <title id="s-title">Proporsi profil keluar Salifort Motors sebelum dan sesudah deduplikasi</title>
-  <desc id="s-desc">Sebelum deduplikasi: 23,81% (3.571 dari 14.999 baris). Sesudah menghapus 3.008 duplikat persis: 16,60% (1.991 dari 11.991 baris).</desc>
+  <desc id="s-desc">Sebelum deduplikasi: 23,81% (3.571 dari 14.999 baris). Sesudah menghapus 3.008 duplikat persis: 16,60% (1.991 dari 11.991 baris). Selisih −7,20 poin persentase dihitung dari pecahan sebelum pembulatan.</desc>
   <rect width="720" height="420" fill="#F5F1E8"/>
   <rect x="24" y="24" width="672" height="372" rx="8" fill="#FAF7F0" stroke="#D8D0C0"/>
   <text x="48" y="62" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" fill="#3A6351">SALIFORT MOTORS · DAMPAK DEDUPLIKASI PADA PROPORSI KELUAR</text>
@@ -23,5 +23,5 @@
   <text x="480" y="334" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#242722">Sesudah deduplikasi</text>
   <text x="480" y="354" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#555850">1.991 / 11.991 baris</text>
 
-  <text x="360" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#3A6351">Selisih −7,21 poin persentase setelah 3.008 duplikat dihapus</text>
+  <text x="360" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#3A6351">Selisih −7,20 poin persentase (dihitung sebelum pembulatan)</text>
 </svg>

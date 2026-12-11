@@ -1,8 +1,12 @@
 import html
 import json
 import pathlib
+import re
 import shutil
 import sys
+import struct
+from office_template import render_office_index
+from body_bundle import BODY_FILES, BODY_ROUTE, publish_body_study
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "content" / "studies.json"
@@ -10,7 +14,7 @@ STATIC_DIR = ROOT / "static"
 DIST_DIR = ROOT / "dist"
 STAGING_DIR = ROOT / ".dist_staging"
 
-EXPECTED_SLUGS = ["karhutla-pulse", "salifort-motors", "rupiah-index"]
+REQUIRED_LEGACY_SLUGS = {"karhutla-pulse", "salifort-motors", "rupiah-index"}
 GENERIC_URLS = {"https://github.com", "https://github.com/", "http://localhost", "#"}
 
 
@@ -34,6 +38,8 @@ def validate_studies(rows: list[dict]) -> list[dict]:
     seen: set[str] = set()
     published: list[dict] = []
     for idx, row in enumerate(rows):
+        if not isinstance(row, dict):
+            raise ValueError(f"Studi pada indeks {idx} harus berupa objek")
         slug = row.get("slug")
         if not isinstance(slug, str) or not slug.strip():
             raise ValueError(f"Slug kosong pada indeks {idx}")
@@ -41,12 +47,17 @@ def validate_studies(rows: list[dict]) -> list[dict]:
             raise ValueError(f"Slug duplikat terdeteksi: {slug}")
         seen.add(slug)
         if row.get("status") == "published":
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+                raise ValueError(f"Slug studi terbit harus segmen URL aman: {slug}")
+            if slug == "body-performance":
+                raise ValueError("Slug body-performance dicadangkan untuk bundle studi mandiri")
             published.append(row)
 
     published_slugs = [r["slug"] for r in published]
-    if published_slugs != EXPECTED_SLUGS:
+    missing_legacy = REQUIRED_LEGACY_SLUGS - set(published_slugs)
+    if missing_legacy:
         raise ValueError(
-            f"Urutan/daftar slug terbit harus tepat {EXPECTED_SLUGS}, ditemukan {published_slugs}"
+            f"Studi sumber bukti lama harus tetap terbit: {sorted(missing_legacy)}"
         )
 
     for row in published:
@@ -165,7 +176,7 @@ def render_study_page(row: dict) -> str:
   <a class="skip-link" href="#konten-studi">Langsung ke isi studi</a>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="back-pill" href="../../#lemari-{esc(slug)}">← Kembali ke lemari</a>
+      <a class="back-pill" href="../../#lemari-{esc(slug)}">← Kembali ke ruang kantor</a>
     </div>
   </header>
 
@@ -191,7 +202,7 @@ def render_study_page(row: dict) -> str:
       </div>
     </header>
 
-    <figure class="evidence-figure">
+    <figure class="evidence-figure" id="grafik">
       <img src="../../{esc(pres['figureAsset'])}" alt="{esc(ev['alt'])}" width="720" height="420">
       <figcaption>{esc(ev['caption'])}</figcaption>
     </figure>
@@ -255,7 +266,7 @@ def render_study_page(row: dict) -> str:
         <p><strong>Terakhir diverifikasi:</strong> {esc(scope['verifiedDate'])}</p>
       </div>
       <div class="footer-actions">
-        <a class="back-pill" href="../../#lemari-{esc(slug)}">← Kembali ke lemari</a>
+        <a class="back-pill" href="../../#lemari-{esc(slug)}">← Kembali ke ruang kantor</a>
         <a class="btn-primary" href="{esc(links['dashboardUrl'])}" target="_blank" rel="noopener noreferrer">{esc(links['dashboardLabel'])} ↗</a>
       </div>
     </footer>
@@ -266,86 +277,7 @@ def render_study_page(row: dict) -> str:
 
 
 def render_index_page(rows: list[dict]) -> str:
-    cabinet_cards = []
-
-    for row in rows:
-        slug = row["slug"]
-        pres = row["presentation"]
-        accent = pres["accent"]
-
-        cabinet_cards.append(
-            f"""<article class="cabinet-slot" id="lemari-{esc(slug)}" data-slug="{esc(slug)}" style="--study-accent: {esc(accent)};">
-          <a class="cabinet-trigger" href="studi/{esc(slug)}/" data-study-link="{esc(slug)}">
-            <div class="cabinet-visual" aria-hidden="true">
-              <div class="cabinet-frame">
-                <div class="cabinet-interior">
-                  <span class="sheet-preview">
-                    <span class="sheet-kicker">{esc(row['topic'])}</span>
-                    <strong class="sheet-title">{esc(row['title'])}</strong>
-                    <span class="sheet-summary">{esc(pres['sheetSummary'])}</span>
-                  </span>
-                </div>
-                <div class="cabinet-door">
-                  <span class="door-grain"></span>
-                  <span class="door-knob"></span>
-                </div>
-              </div>
-              <div class="cabinet-plinth"></div>
-            </div>
-            <div class="nameplate">
-              <span class="plate-label">{esc(row['title'])}</span>
-              <span class="plate-question">{esc(row['question'])}</span>
-              <span class="plate-cta">Buka lemari &amp; baca →</span>
-            </div>
-          </a>
-        </article>"""
-        )
-
-    cabinets_html = "\n".join(cabinet_cards)
-
-    return f"""<!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>The Arich Research · Tiga Lemari Riset</title>
-  <meta name="description" content="Arsip riset The Arich Research: KarhutlaPulse, Salifort Motors, dan Rupiah Index. Pilih lemari untuk membaca temuan, metode, dan batas interpretasi.">
-  <link rel="stylesheet" href="static/site.css">
-</head>
-<body class="catalog-page">
-  <a class="skip-link" href="#ruang-lemari">Langsung ke tiga lemari riset</a>
-
-  <header class="catalog-header">
-    <div class="catalog-header-inner">
-      <div class="brand-block">
-        <p class="eyebrow">ARSIP RISET · KATALOG</p>
-        <h1>The Arich Research</h1>
-        <p class="lead">Pilih satu lemari untuk membaca temuan terkurasi, metode, batas interpretasi, dan tautan dashboard aslinya.</p>
-      </div>
-      <nav class="catalog-nav" aria-label="Navigasi katalog">
-        <button type="button" id="reduce-motion-toggle" class="motion-toggle" aria-pressed="false" hidden>Kurangi gerakan</button>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section id="ruang-lemari" class="archive-room" aria-label="Ruang tiga lemari riset">
-      <div class="room-stage" id="room-stage">
-        <div class="room-backdrop" aria-hidden="true"></div>
-        <div class="cabinets-row">
-          {cabinets_html}
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="catalog-footer">
-    <p>The Arich Research · Catatan riset terkurasi dengan sumber dan batas baca yang eksplisit.</p>
-  </footer>
-  <script src="static/cabinets.js" defer></script>
-</body>
-</html>
-"""
+    return render_office_index(rows)
 
 
 def build() -> None:
@@ -357,6 +289,8 @@ def build() -> None:
     STAGING_DIR.mkdir(parents=True)
 
     shutil.copytree(STATIC_DIR, STAGING_DIR / "static")
+    shutil.copytree(ROOT / "studio" / "public", STAGING_DIR / "studio")
+    (STAGING_DIR / "studio" / "index.html").write_text(render_office_index(published, "", "../studi/", "../static/site.css", "../"), encoding="utf-8")
     (STAGING_DIR / "index.html").write_text(render_index_page(published), encoding="utf-8")
 
     studi_dir = STAGING_DIR / "studi"
@@ -365,14 +299,30 @@ def build() -> None:
         s_dir = studi_dir / row["slug"]
         s_dir.mkdir()
         (s_dir / "index.html").write_text(render_study_page(row), encoding="utf-8")
+    publish_body_study(STAGING_DIR)
 
     # Verify staging output before replacing dist
     required_files = [STAGING_DIR / "index.html"] + [
-        STAGING_DIR / "studi" / slug / "index.html" for slug in EXPECTED_SLUGS
+        STAGING_DIR / "studi" / row["slug"] / "index.html" for row in published
+    ] + [STAGING_DIR / BODY_ROUTE / name for name in BODY_FILES] + [
+        STAGING_DIR / 'studio' / name for name in (
+            'office-corner.glb', 'studio.js', 'office-scene.js', 'document-flight.js',
+            'studio.css', 'office-corner-preview.webp', 'body-office-bridge.js',
+        )
     ]
     for f in required_files:
         if not f.is_file() or f.stat().st_size == 0:
             raise RuntimeError(f"Verifikasi staging gagal: {f}")
+
+    with (STAGING_DIR / 'studio' / 'office-corner.glb').open('rb') as model:
+        header=model.read(20)
+        if header[:4]!=b'glTF' or header[16:20]!=b'JSON':
+            raise ValueError('Model kantor bukan GLB yang valid')
+        document=json.loads(model.read(struct.unpack_from('<I',header,12)[0]))
+        nodes={node.get('name') for node in document.get('nodes',[])}
+        expected={prefix+name for prefix in ('Cabinet','Drawer','File') for name in ('Karhutla','Salifort','Rupiah')}
+        if not expected.issubset(nodes):
+            raise ValueError('Model kantor belum memuat tiga kabinet dan tiga laci')
 
     backup_dir = ROOT / ".dist_old"
     if backup_dir.exists():
@@ -389,7 +339,8 @@ def build() -> None:
         shutil.rmtree(STAGING_DIR, ignore_errors=True)
     if backup_dir.exists():
         shutil.rmtree(backup_dir, ignore_errors=True)
-    print(f"Build sukses: {len(published)} studi diterbitkan ke {DIST_DIR}")
+    print(f"Build sukses: {len(published)} studi arsip + BodyPerformance diterbitkan ke {DIST_DIR}")
+    print("Audit studi terbit: " + ", ".join(row["slug"] for row in published))
 
 
 if __name__ == "__main__":

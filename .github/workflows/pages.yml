@@ -28,11 +28,14 @@ jobs:
         with:
           python-version: "3.13"
       - name: Build site
+        # All study sources and pre-rendered office assets live in this checkout.
         run: python scripts/build.py
+      - name: Validate category catalog
+        run: python scripts/test_office_catalog.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: "dist"
       - name: Deploy to GitHub Pages

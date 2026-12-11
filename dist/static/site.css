@@ -1016,3 +1016,290 @@ body.reduce-motion .door-knob {
     opacity: 1;
   }
 }
+
+/* Studies read at the office desk. Keep these rules inside the reader. */
+.office-reader {
+  color: var(--ink);
+  scrollbar-color: #9b927f var(--bg);
+  scrollbar-gutter: stable;
+}
+
+.office-reader .study-main {
+  padding-bottom: max(64px, env(safe-area-inset-bottom));
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+
+.office-reader [id] {
+  scroll-margin-top: 100px;
+}
+
+.office-reader .study-hero h1 {
+  max-width: 22ch;
+  font-size: clamp(2.1rem, 4.3vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.office-reader .eyebrow {
+  margin-bottom: 12px;
+  color: var(--study-accent);
+  line-height: 1.5;
+}
+
+.office-reader .study-question {
+  margin: 18px 0 24px;
+  font-size: clamp(1.08rem, 2vw, 1.25rem);
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.office-reader .finding-card {
+  padding: 22px 24px;
+  border-radius: 4px;
+}
+
+.office-reader .finding-text {
+  font-size: 1.12rem;
+  line-height: 1.65;
+}
+
+.office-reader .scope-line {
+  gap: 9px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: .86rem;
+  line-height: 1.6;
+}
+
+.office-reader .scope-line span {
+  flex-basis: 100%;
+}
+
+.office-reader .cta-row {
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.office-reader :is(.cta-row, .footer-actions) a {
+  text-align: center;
+  line-height: 1.45;
+}
+
+.office-reader .check-note {
+  flex-basis: 100%;
+}
+
+.office-reader .study-block {
+  margin-bottom: 36px;
+}
+
+.office-reader .study-block h2 {
+  margin-bottom: 14px;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.office-reader .study-grid {
+  gap: 30px;
+}
+
+.office-reader .study-grid > .study-block {
+  padding-top: 18px;
+  border-top: 2px solid var(--border);
+}
+
+.office-reader :is(.study-block, .claims-details) li + li {
+  margin-top: 9px;
+}
+
+.office-reader .evidence-figure {
+  margin-bottom: 36px;
+  padding: 18px;
+  overflow-x: auto;
+  scrollbar-color: #9b927f var(--surface-alt);
+}
+
+.office-reader .evidence-figure figcaption {
+  position: sticky;
+  left: 0;
+  max-width: 70ch;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+  font-size: .9rem;
+  line-height: 1.65;
+}
+
+.office-reader .table-wrap {
+  border-radius: 4px;
+  scrollbar-color: #9b927f var(--surface-alt);
+  background: var(--surface);
+}
+
+.office-reader .table-wrap table {
+  min-width: 700px;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.office-reader .table-wrap :is(th, td) {
+  padding: 15px 16px;
+}
+
+.office-reader .table-wrap th {
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.office-reader .table-wrap :is(th, td):first-child {
+  width: 24%;
+}
+
+.office-reader .table-wrap .num {
+  white-space: normal;
+  min-width: 105px;
+  font-variant-numeric: tabular-nums;
+}
+
+.office-reader .table-wrap tbody tr:nth-child(even) {
+  background: #f2eee4;
+}
+
+.office-reader .scope-dl {
+  padding: 8px 20px;
+  gap: 0;
+  border-radius: 4px;
+}
+
+.office-reader .scope-dl div {
+  padding: 12px 0;
+}
+
+.office-reader .scope-dl div + div {
+  border-top: 1px solid var(--border);
+}
+
+.office-reader .scope-dl :is(dt, dd) {
+  min-width: 0;
+}
+
+.office-reader .source-list a {
+  color: var(--study-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  line-height: 1.5;
+}
+
+.office-reader .source-list a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.office-reader .claims-details {
+  border-radius: 4px;
+  padding: 4px 16px;
+}
+
+.office-reader .claims-details summary {
+  min-height: 48px;
+  justify-content: space-between;
+  gap: 16px;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.office-reader .claims-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.office-reader .claims-details summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--study-accent);
+}
+
+.office-reader .claims-details[open] summary::after {
+  content: "−";
+}
+
+.office-reader .claims-details[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.office-reader .claims-details ul {
+  margin: 16px 0;
+}
+
+.office-reader :is(a, button, summary, .table-wrap, .evidence-figure):focus-visible {
+  outline: 3px solid var(--study-accent);
+  outline-offset: 4px;
+}
+
+.office-reader .study-main ::selection {
+  background: #dfd3b3;
+  color: #242722;
+}
+
+@media (max-width: 700px) {
+  .office-reader .study-main {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .office-reader .finding-card {
+    padding: 18px;
+  }
+
+  .office-reader .finding-text {
+    font-size: 1.04rem;
+  }
+
+  .office-reader .evidence-figure {
+    padding: 12px;
+  }
+
+  .office-reader .evidence-figure img {
+    min-width: 640px;
+  }
+
+  .office-reader :is(.evidence-figure, .table-wrap)::before {
+    display: block;
+    position: sticky;
+    left: 0;
+    padding: 0 0 10px;
+    color: var(--ink-muted);
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .office-reader .evidence-figure::before {
+    content: "Geser grafik untuk membaca detail ↔";
+  }
+
+  .office-reader .table-wrap::before {
+    content: "Geser tabel untuk membaca semua kolom ↔";
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .office-reader .scope-dl {
+    padding: 5px 16px;
+  }
+
+  .office-reader .scope-dl div {
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .office-reader,
+  .office-reader * {
+    scroll-behavior: auto;
+  }
+}

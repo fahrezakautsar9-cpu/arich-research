@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catatan riset CCA BodyPerformance: membandingkan hubungan karakteristik tubuh dan performa fisik sebelum dan sesudah pemusatan menurut gender.">
+  <meta name="theme-color" content="#2c1928">
+  <title>BodyPerformance · Catatan riset Arich</title>
+  <link rel="stylesheet" href="body-study.css?v=2">
+  <script type="module" src="body-study.js"></script>
+  <style data-office-home-style>
+    [data-office-home-bar] {background:#2c1928;color:#e7caa5;border-bottom:1px solid #715366;padding:4px clamp(16px,4vw,48px)}
+    [data-office-home-bar] a {display:inline-flex;align-items:center;min-height:44px;max-width:100%;color:inherit;font:14px/1.5 "Segoe UI",Arial,sans-serif;text-decoration:none}
+    [data-office-home-bar] a:hover {color:#faf7f4;text-decoration:underline}
+    [data-office-home-bar] a:focus-visible {outline:2px solid #e7caa5;outline-offset:2px}
+  </style>
+  <script defer src="../../studio/body-office-bridge.js?v=8"></script>
+</head>
+<body id="top">
+  <nav data-office-home-bar aria-label="Kembali ke ruang kantor"><a data-office-home href="../../">← Ruang kantor</a></nav>
+  <a class="skip" href="#isi">Lewati ke isi riset</a>
+  <header class="masthead">
+    <div class="masthead-inner wrap">
+    <a class="wordmark" href="#top" aria-label="Arich, kembali ke awal">Arich<span>Catatan riset</span></a>
+    <nav aria-label="Bagian riset"><a href="#temuan">Temuan</a><a href="#metode">Metode</a><a href="#berkas">Berkas sumber</a></nav>
+    </div>
+  </header>
+  <main id="isi">
+    <section class="hero-cover" aria-labelledby="judul">
+    <div class="hero wrap">
+      <div class="hero-copy">
+        <p class="edition">BodyPerformance / Analisis korelasi kanonik</p>
+        <h1 id="judul">Tubuh, performa,<br>dan cara membaca<br><em>hubungannya.</em></h1>
+        <p class="lead">Hubungan yang kuat pada data gabungan dapat membawa perbedaan antar-kelompok. Apa yang berubah ketika setiap peubah dipusatkan menurut gender?</p>
+        <a class="text-action" href="#temuan">Baca hasil perbandingan <span aria-hidden="true">↓</span></a>
+        <p class="byline">Kelompok 7 · Analisis Peubah Ganda<br>Desember 2026</p>
+      </div>
+      <figure class="opening-figure">
+        <figcaption><span id="rho-pair-label">Pasangan kanonik 1</span><h2>Satu dataset.<br>Dua pembacaan.</h2></figcaption>
+        <div class="pair-control" hidden>
+          <label for="rho-pair">Pilih pasangan kanonik</label>
+          <select id="rho-pair" aria-controls="rho-chart" aria-describedby="rho-selection-status" disabled>
+            <option value="1">Pasangan 1</option><option value="2">Pasangan 2</option><option value="3">Pasangan 3</option><option value="4">Pasangan 4</option>
+          </select>
+        </div>
+        <div class="rho-comparison" id="rho-chart" role="img" aria-label="Korelasi kanonik pasangan 1, skala nol sampai satu. Gabungan 0,8961 dengan interval bootstrap 95% 0,8930 sampai 0,8993. Setelah pemusatan menurut gender 0,7599 dengan interval 0,7524 sampai 0,7675.">
+          <div class="rho-row" data-rho-model="pooled"><div><span>Gabungan</span><strong data-rho-value>0,8961</strong></div><div class="rho-track"><span data-rho-bar style="width:89.6140220845366%"></span></div><p class="rho-interval">Bootstrap 95% · <span data-rho-interval>0,8930–0,8993</span></p></div>
+          <div class="rho-row adjusted" data-rho-model="adjusted"><div><span>Dipusatkan menurut gender</span><strong data-rho-value>0,7599</strong></div><div class="rho-track"><span data-rho-bar style="width:75.9879050992391%"></span></div><p class="rho-interval">Bootstrap 95% · <span data-rho-interval>0,7524–0,7675</span></p></div>
+          <div class="rho-axis" aria-hidden="true"><span>0</span><span>0,5</span><span>1</span></div>
+          <p class="axis-label">Koefisien korelasi kanonik (ρ), skala 0–1</p>
+        </div>
+        <p class="figure-reading" id="rho-reading">Pada pasangan 1, korelasi setelah pemusatan menurut gender lebih rendah. Perubahan struktur peubah dibaca melalui loading pada bagian temuan.</p>
+        <p class="pair-status" id="rho-selection-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <a class="source-link" href="final_deliverables/output_r/validasi_cv_bootstrap.csv" download>Angka sumber · CSV</a>
+      </figure>
+    </div>
+    </section>
+
+    <div class="sample-line wrap" aria-label="Cakupan data">
+      <p><strong>13.367</strong> observasi bersih <span>dari 13.393 baris awal</span></p>
+      <p><strong>6 × 4</strong> peubah yang dihubungkan <span>karakteristik tubuh × tes performa</span></p>
+      <p><strong>Potong lintang</strong> <span>asosiasi pada satu waktu pengamatan</span></p>
+    </div>
+
+    <section class="findings wrap section" id="temuan" aria-labelledby="temuan-title">
+      <div class="section-heading"><p class="section-no">Temuan</p><h2 id="temuan-title">Peubah mana yang<br><em>membentuk hubungan?</em></h2></div>
+      <div class="finding-layout">
+        <div class="reading-note">
+          <h3>Struktur pasangan pertama berubah.</h3>
+          <p>Setelah pemusatan menurut gender, loading usia dan lemak tubuh berarah negatif, sementara sit-up dan broad jump berarah positif pada pasangan pertama.</p>
+          <p>Loading menyatakan korelasi sebuah peubah dengan variat kanonik pada setnya. Nilai mendekati −1 atau +1 menunjukkan hubungan yang lebih besar dengan variat tersebut.</p>
+          <dl class="loading-notes"><div><dt>Usia</dt><dd>−0,842</dd></div><div><dt>Lemak tubuh</dt><dd>−0,664</dd></div><div><dt>Sit-up</dt><dd>+0,903</dd></div><div><dt>Broad jump</dt><dd>+0,903</dd></div></dl>
+          <p class="small">Tanda positif/negatif mengikuti orientasi variat kanonik yang digunakan dalam analisis.</p>
+        </div>
+        <div class="finding-visual">
+        <figure class="loading-figure">
+          <a href="charts_v2/c05_dumbbell_cv1.png" target="_blank" rel="noopener" aria-label="Buka grafik perubahan loading ukuran penuh di tab baru"><img src="charts_v2/c05_dumbbell_cv1.png" width="1875" height="1250" alt="Perubahan loading pasangan pertama dari model gabungan ke model yang dipusatkan menurut gender. Usia berakhir −0,84, lemak tubuh −0,66, sit-up dan broad jump masing-masing +0,90." loading="lazy" decoding="async"></a>
+          <figcaption><strong>Perubahan loading pasangan 1.</strong> Titik abu-abu adalah model gabungan. Ujung panah berwarna adalah model setelah pemusatan menurut gender. Biru untuk peubah tubuh, terakota untuk tes performa. Buka gambar untuk melihat ukuran penuh di tab baru.</figcaption>
+        </figure>
+        <details class="loading-reader" id="loading-reader">
+          <summary>Baca loading peubah</summary>
+          <div class="loading-reader-body">
+            <p class="loading-scope">Pasangan kanonik 1 · skala −1 sampai +1</p>
+            <div class="loading-control" hidden>
+              <label for="loading-variable">Pilih peubah</label>
+              <select id="loading-variable" aria-controls="loading-values" aria-describedby="loading-status" disabled>
+                <optgroup label="Set X · Karakteristik tubuh"><option value="age">Usia</option><option value="height">Tinggi badan</option><option value="weight">Berat badan</option><option value="fat">Lemak tubuh</option><option value="diastolic">Diastolik</option><option value="systolic">Sistolik</option></optgroup>
+                <optgroup label="Set Y · Performa fisik"><option value="grip">Grip force</option><option value="bend">Sit &amp; bend</option><option value="situp">Sit-up</option><option value="jump">Broad jump</option></optgroup>
+              </select>
+            </div>
+            <h3 id="loading-variable-title">Usia</h3>
+            <p class="loading-context" id="loading-variable-context">Set X · satuan pengukuran peubah dalam tahun</p>
+            <dl class="loading-values" id="loading-values"><div><dt>Gabungan</dt><dd id="loading-pooled">−0,402</dd></div><div><dt>Setelah pemusatan</dt><dd id="loading-adjusted">−0,842</dd></div></dl>
+            <p class="loading-explanation" id="loading-explanation">Untuk usia, loading adalah korelasi peubah dengan variat U₁ pada setiap model. Koefisien ini tanpa satuan. Tanda mengikuti orientasi variat dalam analisis.</p>
+            <p class="loading-precision">Tiga desimal mengikuti presisi tabel sumber.</p>
+            <p class="loading-source-links"><a id="loading-source-pooled" href="final_deliverables/output_r/loading_X_pooled.csv" download>Gabungan · CSV</a><a id="loading-source-adjusted" href="final_deliverables/output_r/loading_X_adj.csv" download>Pemusatan · CSV</a></p>
+            <p class="pair-status" id="loading-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </details>
+        </div>
+      </div>
+
+      <details class="validation">
+        <summary>Lihat seluruh pasangan dan validasi internal</summary>
+        <div class="validation-body">
+          <div class="validation-intro"><h3>Korelasi, interval, dan pengujian ulang.</h3><p>Empat pasangan ditampilkan tanpa menyamakan signifikansi statistik dengan arti praktis. Interval berasal dari 1.000 resampel bootstrap. Nilai validasi silang adalah rata-rata 10 lipatan pada dataset yang sama.</p></div>
+          <figure class="validation-figure"><img src="charts_v2/c11_forest.png" width="1725" height="1250" alt="Korelasi kanonik keempat pasangan untuk model gabungan dan model setelah pemusatan menurut gender, dengan interval bootstrap 95% dan rata-rata validasi silang 10 lipatan." loading="lazy" decoding="async"><figcaption>Lingkaran: korelasi data penuh. Garis: interval bootstrap 95%. Silang: rata-rata validasi silang.</figcaption></figure>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel delapan hasil korelasi, geser horizontal bila perlu">
+            <table><caption>Hasil tersimpan, dibulatkan empat desimal dari CSV sumber.</caption><thead><tr><th scope="col">Model</th><th scope="col">Pasangan</th><th scope="col">ρ data penuh</th><th scope="col">Interval bootstrap 95%</th><th scope="col">Rata-rata CV</th></tr></thead><tbody>
+              <tr><th scope="row">Gabungan</th><td>1</td><td>0,8961</td><td>0,8930–0,8993</td><td>0,8960</td></tr>
+              <tr><th scope="row">Gabungan</th><td>2</td><td>0,6410</td><td>0,6299–0,6519</td><td>0,6405</td></tr>
+              <tr><th scope="row">Gabungan</th><td>3</td><td>0,1887</td><td>0,1734–0,2057</td><td>0,1872</td></tr>
+              <tr><th scope="row">Gabungan</th><td>4</td><td>0,1116</td><td>0,0946–0,1295</td><td>0,1106</td></tr>
+              <tr><th scope="row">Menurut gender</th><td>1</td><td>0,7599</td><td>0,7524–0,7675</td><td>0,7590</td></tr>
+              <tr><th scope="row">Menurut gender</th><td>2</td><td>0,4850</td><td>0,4701–0,5006</td><td>0,4843</td></tr>
+              <tr><th scope="row">Menurut gender</th><td>3</td><td>0,2742</td><td>0,2587–0,2900</td><td>0,2733</td></tr>
+              <tr><th scope="row">Menurut gender</th><td>4</td><td>0,0875</td><td>0,0716–0,1058</td><td>0,0863</td></tr>
+            </tbody></table>
+          </div>
+          <p class="small">“Menurut gender” berarti peubah dipusatkan terhadap rata-rata gender masing-masing. Pada skrip sumber, pemusatan ini dilakukan sebelum pembentukan lipatan CV. Hasilnya dibaca sebagai pemeriksaan internal pada dataset BodyPerformance.</p>
+          <p class="data-links"><a href="final_deliverables/output_r/validasi_cv_bootstrap.csv" download>Unduh tabel presisi penuh</a><a href="final_deliverables/output_r/fig2_perbandingan_rho_r.png" target="_blank" rel="noopener">Grafik empat spesifikasi (tab baru)</a></p>
+        </div>
+      </details>
+    </section>
+
+    <section class="method-section" id="metode" aria-labelledby="metode-title">
+      <div class="wrap section">
+        <div class="section-heading"><p class="section-no">Metode</p><h2 id="metode-title">Dua kelompok peubah.<br><em>Satu hubungan simultan.</em></h2></div>
+        <div class="variable-sets"><div><h3>Set X / Karakteristik tubuh</h3><p>Usia · tinggi badan · berat badan · persentase lemak tubuh · tekanan diastolik · tekanan sistolik</p></div><div><h3>Set Y / Performa fisik</h3><p>Grip force · sit and bend forward · sit-up · broad jump</p></div></div>
+        <div class="method-body"><div class="method-description"><h3>Apa yang dihitung CCA?</h3><p>Analisis korelasi kanonik mencari kombinasi linear dari Set X dan Set Y yang saling berkorelasi. Variat U merangkum Set X; variat V merangkum Set Y. Pasangan berikutnya menangkap pola lain yang tidak sama dengan pasangan sebelumnya.</p><p>Analisis ini membandingkan model gabungan, model dengan pemusatan menurut gender, dan model terpisah untuk kategori M/F pada data sumber.</p></div>
+          <ol class="method-steps"><li><h4>Audit data</h4><p>26 baris dikeluarkan: duplikat atau nilai yang ditandai tidak valid oleh aturan pembersihan. Tersisa 8.454 kategori M dan 4.913 kategori F.</p></li><li><h4>Estimasi dan interpretasi</h4><p>Peubah distandarisasi. CCA diestimasi melalui SVD; korelasi dibaca bersama loading, cross-loading dan redundansi, serta pengujian multivariat.</p></li><li><h4>Bandingkan spesifikasi</h4><p>Pemusatan memakai rata-rata tiap gender. Analisis terstratifikasi memeriksa kesamaan struktur loading antar-kelompok.</p></li><li><h4>Periksa kestabilan</h4><p>Validasi silang 10 lipatan dan 1.000 bootstrap pada data yang sama. Grade A–D digunakan sebagai pembanding skor, di luar peubah pembentuk CCA.</p></li></ol>
+        </div>
+        <aside class="limits"><h3>Batas pembacaan</h3><p>Desain potong lintang merangkum asosiasi linear pada dataset BodyPerformance. Interpretasi mengikuti enam peubah tubuh dan empat tes yang diukur. Generalisasi memerlukan validasi pada kohort independen.</p></aside>
+      </div>
+    </section>
+
+    <section class="documents wrap section" id="berkas" aria-labelledby="berkas-title">
+      <div class="section-heading"><p class="section-no">Arsip penelitian</p><h2 id="berkas-title">Baca argumennya.<br><em>Periksa perhitungannya.</em></h2></div>
+      <div class="archive-layout"><div class="provenance"><h3>Sumber dan penyusun</h3><p>Artikel mengidentifikasi sumber data sebagai Body Performance, Korea Sports Promotion Foundation (KSPO), melalui Kaggle. Berkas mentah dan hasil pembersihan tersedia dalam arsip ini.</p><p>Farel Putra Sandri, Muhammad Rabbani Putra Adzikra, Fahreza Kautsar, dan Satya Yudha Saputra.</p><p class="small">Proyek mata kuliah Analisis Peubah Ganda, Kelompok 7 · Desember 2026. Angka halaman diringkas dari keluaran analisis R yang tersimpan.</p></div>
+        <ul class="document-list">
+          <li><a href="final_deliverables/Artikel_Analisis_Kanonik_BodyPerformance.pdf"><span><strong>Artikel penelitian</strong><small>Metode, pembahasan, tabel dan pustaka</small></span><span class="file-type">PDF</span></a></li>
+          <li><a href="final_deliverables/Slide_Analisis_Kanonik_BodyPerformance.pptx" download><span><strong>Slide presentasi</strong><small>Materi pemaparan hasil penelitian</small></span><span class="file-type">PPTX</span></a></li>
+          <li><a href="final_deliverables/analisis_kanonik_bodyperformance.R" download><span><strong>Skrip analisis</strong><small>Audit data, CCA dan validasi</small></span><span class="file-type">R</span></a></li>
+          <li><a href="final_deliverables/output_r/validasi_cv_bootstrap.csv" download><span><strong>Hasil korelasi dan validasi</strong><small>Presisi penuh dari analisis sumber</small></span><span class="file-type">CSV</span></a></li>
+          <li><a href="final_deliverables/bodyPerformance.csv" download><span><strong>Data awal</strong><small>13.393 baris sebelum pembersihan</small></span><span class="file-type">CSV</span></a></li>
+          <li><a href="final_deliverables/bodyPerformance_clean.csv" download><span><strong>Data bersih</strong><small>13.367 baris yang dianalisis</small></span><span class="file-type">CSV</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><p>Arich / BodyPerformance</p><a href="#top">Kembali ke awal ↑</a></footer>
+</body>
+</html>

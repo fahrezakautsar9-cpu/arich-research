@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "poster",
+    "roundTrips": 4,
+    "charts": 3,
+    "errors": []
+  },
+  {
+    "mode": "live",
+    "roundTrips": 4,
+    "charts": 3,
+    "errors": []
+  }
+]

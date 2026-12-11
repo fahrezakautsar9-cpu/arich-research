@@ -1,0 +1,19 @@
+{
+  "cleanCheckout": true,
+  "prefix": "/arich-research/",
+  "credentialScan": "passed",
+  "checks": [
+    {
+      "mode": "poster",
+      "roundTrips": 4,
+      "charts": 3,
+      "errors": []
+    },
+    {
+      "mode": "live",
+      "roundTrips": 4,
+      "charts": 3,
+      "errors": []
+    }
+  ]
+}

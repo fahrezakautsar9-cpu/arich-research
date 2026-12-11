@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "drawers": [
+    {
+      "slug": "karhutla-pulse",
+      "title": "Lingkungan & bahasa",
+      "capacity": 3,
+      "projects": [
+        "karhutla-pulse"
+      ],
+      "accent": "#B85A43",
+      "labelPaper": "#ede9dc"
+    },
+    {
+      "slug": "salifort-motors",
+      "title": "Manusia & organisasi",
+      "capacity": 3,
+      "projects": [
+        "salifort-motors",
+        "body-performance"
+      ],
+      "accent": "#59354f",
+      "labelPaper": "#e7caa5"
+    },
+    {
+      "slug": "rupiah-index",
+      "title": "Ekonomi & pasar",
+      "capacity": 3,
+      "projects": [
+        "rupiah-index"
+      ],
+      "accent": "#47658c",
+      "labelPaper": "#ede9dc"
+    }
+  ]
+}

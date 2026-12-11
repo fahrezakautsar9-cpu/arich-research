@@ -147,7 +147,7 @@
       "method": "Audit duplikasi baris persis pada CSV mentah, lalu pemisahan terstratifikasi 60/20/20 (latih/validasi/uji) pada 11.991 baris unik. Model pohon keputusan terkalibrasi memakai ambang 0,28 yang dipilih pada set validasi menurut skor F2. Pada 2.399 profil uji, model mencapai F2 0,9312 dan PR-AUC 0,9385.",
       "limitations": "Studi kasus memakai data fiktif/historis tanpa ID orang atau tanggal observasi. Skor risiko menerangkan kemiripan profil pada kasus ini, bukan efek intervensi, penghematan aktual, ataupun kinerja pada perusahaan nyata.",
       "caption": "Perbandingan proporsi profil keluar sebelum deduplikasi (23,81% · 3.571/14.999 baris) dan sesudah deduplikasi (16,60% · 1.991/11.991 baris).",
-      "alt": "Grafik dua batang vertikal Salifort Motors: Sebelum deduplikasi 23,81% (3.571 dari 14.999 baris) dan Sesudah deduplikasi 16,60% (1.991 dari 11.991 baris), turun 7,21 poin persentase.",
+      "alt": "Grafik dua batang vertikal Salifort Motors: Sebelum deduplikasi 23,81% (3.571 dari 14.999 baris) dan Sesudah deduplikasi 16,60% (1.991 dari 11.991 baris), turun 7,20 poin persentase berdasarkan pecahan penuh.",
       "table": [
         {
           "metric": "Proporsi keluar · Sebelum deduplikasi",
@@ -159,7 +159,7 @@
           "metric": "Proporsi keluar · Sesudah deduplikasi",
           "value": "16,60%",
           "unit": "1.991 / 11.991 baris",
-          "note": "Selisih −7,21 poin persentase"
+          "note": "Selisih −7,20 poin persentase; dihitung sebelum pembulatan"
         },
         {
           "metric": "Evaluasi model uji (ambang 0,28)",

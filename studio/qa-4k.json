@@ -1,0 +1,11 @@
+{
+  "viewport": [
+    1920,
+    1080
+  ],
+  "buffer": [
+    3840,
+    2160
+  ],
+  "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

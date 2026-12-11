@@ -1,0 +1,77 @@
+{
+  "snapshot": "2026-12-10",
+  "karhutla": {
+    "labels": [
+      "Netral",
+      "Negatif",
+      "Positif"
+    ],
+    "matrix": [
+      [
+        13806,
+        179,
+        141
+      ],
+      [
+        1299,
+        10185,
+        82
+      ],
+      [
+        488,
+        100,
+        2005
+      ]
+    ],
+    "initial": [
+      14126,
+      11566,
+      2593
+    ],
+    "final": [
+      15593,
+      10464,
+      2228
+    ],
+    "sarcasmMarkers": 561,
+    "denominator": 28285,
+    "source": "mysterious-borg/karhutla_sentiment/data/static_bundle/tweets_all.json"
+  },
+  "salifort": {
+    "rows": {
+      "raw": 14999,
+      "unique": 11991,
+      "removed": 3008
+    },
+    "exits": {
+      "raw": 3571,
+      "unique": 1991,
+      "removed": 1580
+    },
+    "nonExitsRemoved": 1428,
+    "source": "Data Science/data/raw/HR_comma_sep.csv · deduplikasi seluruh kolom"
+  },
+  "rupiah": {
+    "date": "2026-12-09",
+    "idr": 4.56,
+    "groups": {
+      "4": {
+        "name": "4 mata uang ASEAN",
+        "median": 2.3,
+        "spread": 2.26
+      },
+      "6": {
+        "name": "6 mata uang Asia",
+        "median": 1.87,
+        "spread": 2.69
+      }
+    },
+    "history": {
+      "start": "2026-09-10",
+      "end": "2026-12-09",
+      "observations": 65,
+      "available": true
+    },
+    "source": "rupiah-under-pressure/public/data/analysis.json · periode 3m"
+  }
+}
