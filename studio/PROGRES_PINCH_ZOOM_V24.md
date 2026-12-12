@@ -24,6 +24,10 @@ Review agen `pinch_review_v24` menemukan potensi lompatan kamera landscape setel
 
 Pemeriksaan memakai Chromium dengan simulasi sentuh di Windows. Safari pada iPhone/iPad fisik perlu dicoba langsung.
 
+Pemeriksaan regresi mode poster dan live lulus untuk keempat studi serta 12 jawaban telepon per mode, tanpa page error atau respons aplikasi gagal. Bukti: `qa-release-prefix-v24.json`.
+
+Commit `697d09c` berhasil dipush dan deployment GitHub Actions run `48998926312` selesai dengan status success. Pemeriksaan langsung versi publik pada simulasi tablet mencapai zoom 2,6×, bisa memperkecil kembali dan tidak membuka laci tanpa sengaja. Tidak ditemukan page error. Bukti: `qa-public-pinch-v24.json`.
+
 ## Plan video
 
 `PLAN_REVIEW_VIDEO_CUACA_V24.md` ditulis sebelum publikasi. Plan mencakup master 55–60 detik 4K, demo sentuh, transisi cuaca yang menyatu dengan pencahayaan, kriteria suara natural dan pemeriksaan ekspor. Implementasi cuaca serta produksi ulang video merupakan tahap berikutnya.
