@@ -12,6 +12,20 @@ UI diringkas dengan warna hijau arang, garis pemisah tipis, penanda pilihan yang
 
 Build serta empat pengujian katalog lulus. Pengujian integrasi memeriksa dua belas pertanyaan, pembukaan empat studi, pilihan riset mengikuti bacaan, dan perpindahan lintas studi. Pemeriksaan animasi dan prefix publik dicatat pada laporan QA masing-masing.
 
-Publikasi melalui workflow GitHub Pages dilakukan setelah hasil QA final tersedia. Video walkthrough untuk LinkedIn disiapkan terpisah menggunakan rekaman situs, narasi sintetis berbahasa Indonesia dan subtitle. Video mencakup kantor, empat studi, laci, meja, monitor, buku, proyektor, meja redaksi, telepon, sumber data, siang–malam dan tampilan ponsel.
+Rilis aplikasi `221af49f600cc613523a358e4bb5de17af9e5aac` sudah aktif di [kantor publik](https://fahrezakautsar9-cpu.github.io/arich-research/). [Workflow publikasi](https://github.com/fahrezakautsar9-cpu/arich-research/actions/runs/48919713916) selesai dengan status success.
+
+Pemeriksaan langsung pada situs publik memverifikasi penanda build 20, empat studi dan dua belas jawaban telepon pada poster serta WebGL. Kedua mode mencatat nol kesalahan halaman dan nol respons aplikasi gagal. Dua belas URL langsung, termasuk modul telepon, paket malam, proyektor dan meja redaksi mengembalikan HTTP 200. Bukti ada pada `qa-public-v20.json`.
+
+Video walkthrough untuk LinkedIn disiapkan terpisah menggunakan rekaman situs, narasi sintetis berbahasa Indonesia dan subtitle. Video mencakup kantor, empat studi, laci, meja, monitor, buku, proyektor, meja redaksi, telepon, sumber data, siang–malam dan tampilan ponsel.
 
 Ponsel diuji melalui emulasi. Telepon pada situs masih memakai transkrip. Narasi pada video adalah jalur suara khusus video.
+
+## Video dan thumbnail selesai
+
+Video final berdurasi 8 menit 1 detik dalam format MP4 H.264 1920 × 1080, dengan audio AAC stereo 48 kHz. Ada narasi sintetis berbahasa Indonesia, subtitle tertanam, SRT terpisah dan 16 penanda bab.
+
+Opening sekitar 18 detik memadukan sampul, gerak mendekat serta cuplikan nyata laci, buku dan telepon. Thumbnail memakai hook **PORTOFOLIO INI BISA DIMASUKI**, dibuat dengan imagegen bawaan berdasarkan screenshot kantor. Ilustrasi thumbnail berukuran 1672 × 941 piksel.
+
+Berkas final berada pada folder workspace lokal `review-video` dengan nama `The-Arich-Research-LinkedIn-Review.mp4` dan `Thumbnail-The-Arich-Research.png`. Folder tersebut juga memuat MD video, prompt thumbnail, daftar bab dan hasil verifikasi media.
+
+Seluruh video dan audio berhasil didekode sampai akhir tanpa kesalahan. Frame dari setiap bab serta beberapa titik opening ditinjau. Adegan malam menggunakan simulasi waktu dan ponsel menggunakan emulasi, dengan keterangan pada rekaman.

@@ -1,0 +1,195 @@
+{
+  "publicURL": "https://fahrezakautsar9-cpu.github.io/arich-research/",
+  "release": "221af49",
+  "workflow": "48919713916",
+  "browserChecks": [
+    {
+      "mode": "poster",
+      "build": "20",
+      "studies": [
+        "karhutla-pulse",
+        "salifort-motors",
+        "rupiah-index",
+        "body-performance"
+      ],
+      "phone": true,
+      "phoneAnswers": [
+        {
+          "slug": "karhutla-pulse",
+          "question": 0
+        },
+        {
+          "slug": "karhutla-pulse",
+          "question": 1
+        },
+        {
+          "slug": "karhutla-pulse",
+          "question": 2
+        },
+        {
+          "slug": "salifort-motors",
+          "question": 0
+        },
+        {
+          "slug": "salifort-motors",
+          "question": 1
+        },
+        {
+          "slug": "salifort-motors",
+          "question": 2
+        },
+        {
+          "slug": "rupiah-index",
+          "question": 0
+        },
+        {
+          "slug": "rupiah-index",
+          "question": 1
+        },
+        {
+          "slug": "rupiah-index",
+          "question": 2
+        },
+        {
+          "slug": "body-performance",
+          "question": 0
+        },
+        {
+          "slug": "body-performance",
+          "question": 1
+        },
+        {
+          "slug": "body-performance",
+          "question": 2
+        }
+      ],
+      "pageErrors": [],
+      "failedApplicationResponses": []
+    },
+    {
+      "mode": "live",
+      "build": "20",
+      "studies": [
+        "karhutla-pulse",
+        "salifort-motors",
+        "rupiah-index",
+        "body-performance"
+      ],
+      "phone": true,
+      "phoneAnswers": [
+        {
+          "slug": "karhutla-pulse",
+          "question": 0
+        },
+        {
+          "slug": "karhutla-pulse",
+          "question": 1
+        },
+        {
+          "slug": "karhutla-pulse",
+          "question": 2
+        },
+        {
+          "slug": "salifort-motors",
+          "question": 0
+        },
+        {
+          "slug": "salifort-motors",
+          "question": 1
+        },
+        {
+          "slug": "salifort-motors",
+          "question": 2
+        },
+        {
+          "slug": "rupiah-index",
+          "question": 0
+        },
+        {
+          "slug": "rupiah-index",
+          "question": 1
+        },
+        {
+          "slug": "rupiah-index",
+          "question": 2
+        },
+        {
+          "slug": "body-performance",
+          "question": 0
+        },
+        {
+          "slug": "body-performance",
+          "question": 1
+        },
+        {
+          "slug": "body-performance",
+          "question": 2
+        }
+      ],
+      "pageErrors": [],
+      "failedApplicationResponses": []
+    }
+  ],
+  "directURLs": [
+    {
+      "path": "",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "studio/office-phone.js?v=20",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "studio/office-phone.css?v=20",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "path": "studio/drawer-grab.js?v=20",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "studio/office-clock.js?v=20",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "studio/office-lighting.js?v=20",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "studio/office-corner-night.glb",
+      "status": 200,
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "path": "studio/office-corner-night-preview.webp",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "path": "studio/office-corner-night-display.webp",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "path": "studio/office-corner-night-4k.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "path": "studio/editorial-desk.js?v=20",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "studio/transparency-projector.js?v=20",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8"
+    }
+  ]
+}

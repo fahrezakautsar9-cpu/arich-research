@@ -59,3 +59,15 @@ Ponsel fisik belum diuji; hasil emulasi ponsel lokal tercatat pada catatan versi
 Commit setelah rilis yang hanya mencatat bukti memakai `[skip ci]` agar tidak
 menjalankan publikasi ulang untuk dokumentasi. Push perubahan aplikasi ke `main`
 berikutnya tetap memicu workflow secara otomatis.
+
+## Rilis kantor versi 20
+
+Rilis aplikasi `221af49f600cc613523a358e4bb5de17af9e5aac` sudah aktif melalui
+[workflow 48919713916](https://github.com/fahrezakautsar9-cpu/arich-research/actions/runs/48919713916)
+dengan status success.
+
+Pemeriksaan langsung pada origin publik memverifikasi build 20, empat perjalanan
+studi dan dua belas jawaban telepon pada poster serta WebGL. Keduanya selesai
+tanpa kesalahan halaman atau respons aset aplikasi gagal. Dua belas URL langsung,
+termasuk render malam 4K dan GLB malam, mengembalikan HTTP 200.
+Bukti ada pada [studio/qa-public-v20.json](studio/qa-public-v20.json).
