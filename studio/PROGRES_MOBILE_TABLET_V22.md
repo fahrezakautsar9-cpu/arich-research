@@ -28,9 +28,13 @@ Playwright Chromium dengan touch input dan viewport 390 × 844 serta 820 × 1180
 
 Pemeriksaan desktop mode poster dan live juga lulus untuk keempat studi serta 12 jawaban telepon per mode. Bukti berada pada `qa-touch-v22.json` dan `qa-release-prefix-v22.json`.
 
+`qa-touch-edges-v22.json` mengonfirmasi kamera landscape bergerak, tap singkat pada gagang melepas kontrol, dan map masih dapat dibuka sesudah tap tersebut. Review kedua dilakukan oleh agen `touch_review_v22`; tiga temuannya tentang geseran map, kamera landscape dan penguncian gagang sudah ditangani sebelum publikasi.
+
 Pemeriksaan ini memakai simulasi sentuhan di Windows. Safari pada iPhone/iPad fisik tetap perlu dicoba langsung oleh pengguna.
 
 ## Preview
+
+Commit implementasi `b530ec1` berhasil dideploy melalui GitHub Actions run `48993991497`. Pemeriksaan langsung versi publik pada simulasi HP berhasil membuka laci Manusia & organisasi lalu map BodyPerformance, tanpa page error. Bukti berada pada `qa-public-touch-v22.json`.
 
 - [Localhost v22](http://127.0.0.1:8771/?v=22)
 - [Website v22](https://fahrezakautsar9-cpu.github.io/arich-research/?v=22)
