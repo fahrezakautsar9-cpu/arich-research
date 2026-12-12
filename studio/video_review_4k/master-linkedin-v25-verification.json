@@ -1,0 +1,13 @@
+{
+  "file": "The-Arich-LinkedIn-60s-4K.mp4",
+  "width": 3840,
+  "height": 2160,
+  "durationSeconds": 60,
+  "fps": 30,
+  "decodedFrames": 1800,
+  "audio": "AAC stereo 48000 Hz",
+  "maxVolumeDB": -2.1,
+  "fullDecodeExitCode": 0,
+  "blackSegments": [],
+  "bytes": 97997021
+}

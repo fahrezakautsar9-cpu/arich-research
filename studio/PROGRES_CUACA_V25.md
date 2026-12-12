@@ -30,9 +30,13 @@ Efek visual diperbarui maksimal 30 fps. Suasana statis tidak menjalankan loop ta
 
 Pengujian menggunakan Chromium dengan touch input di Windows. Safari iPad fisik perlu dicoba langsung.
 
+Implementasi dipush melalui commit `6df30fe`. Deployment GitHub Pages run `49000337806` selesai dengan status success. Pemeriksaan langsung versi publik pada simulasi tablet berhasil menampilkan keempat suasana, termasuk atlas malam pada blue hour, tanpa page error. Bukti ada pada `qa-public-weather-v25.json`.
+
 ## Video LinkedIn
 
 Video baru merekam fitur website ini pada ukuran native 3840 × 2160, 30 fps. Cuaca ditampilkan sebagai suasana pilihan, dengan perubahan 8 detik per tahap pada bagian akhir. Master video berada di folder media lokal `antigravity/review-video-linkedin-v25`, terpisah dari repository situs. Hasil ekspor dicatat setelah master selesai.
 
 - [Preview lokal](http://127.0.0.1:8771/?v=25)
 - [Website publik](https://fahrezakautsar9-cpu.github.io/arich-research/?v=25)
+
+Master video LinkedIn v25 sudah selesai: 60 detik, native 4K 30 fps, sekitar 98 MB. Seluruh frame lolos dekode. Rincian dan lokasi media dicatat di `PROGRES_VIDEO_LINKEDIN_V25.md`.
