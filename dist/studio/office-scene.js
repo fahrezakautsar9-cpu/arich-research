@@ -3,7 +3,7 @@ import {
   MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Quaternion, Raycaster, ShadowMaterial,
   Vector2, Vector3, WebGLRenderer, SRGBColorSpace
 } from './vendor/three-cabinet.min.js';
-import {createOfficeDaylight} from './office-daylight.js?v=24';
+import {createOfficeDaylight} from './office-daylight.js?v=25';
 
 export async function createOfficeScene(host, projects, onSelect, onFailure, roomObjects={}) {
   const gltf=await new GLTFLoader().loadAsync(new URL('office-corner.glb?v=9',import.meta.url).href);
@@ -869,7 +869,9 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
     getEditorialQuad(){return [[1.60,.818,-1.13],[1.98,.818,-1.13],[1.98,.818,-.85],[1.60,.818,-.85]].map(point=>project(new Vector3(...point)));},
     isFileParked(slug){return fileFor(slug)?.location==='desk';},
     getLightingContext(){return {scene,renderer};},
-    setDaylightWeight(value){daylight.setWeight(value);draw();},
+    setWeather(state){daylight.setWeather(state);host.dataset.weatherState=JSON.stringify(state||{});},
+    updateWeather(seconds){if(visible && !disposed){daylight.update(seconds);host.dataset.weatherFrame=String((Number(host.dataset.weatherFrame)||0)+1);draw();}},
+    setDaylightWeight(value,render=true){daylight.setWeight(value);if(render)draw();},
     beginTouchZoom(x,y){
       finishEntry();
       const rect=host.getBoundingClientRect();

@@ -6,6 +6,10 @@ import {
 // This lets the warm patches follow real cabinet movement and camera parallax.
 export async function createOfficeDaylight(scene, renderer) {
   const daylight = {value: 1};
+  const cloud = {value: 0}, rain = {value: 0}, blue = {value: 0};
+  const weatherTime = {value: 0};
+  const weather = {night: 0, staticRain: false};
+  const unit = value => Math.max(0, Math.min(1, Number(value) || 0));
   const canopy = document.createElement('canvas');
   canopy.width = canopy.height = 1024;
   const ink = canopy.getContext('2d');
@@ -54,6 +58,8 @@ export async function createOfficeDaylight(scene, renderer) {
       priorCompile.call(material, shader, activeRenderer);
       shader.uniforms.officeDaylight = daylight;
       shader.uniforms.officeCanopy = {value: canopyTexture};
+      shader.uniforms.officeCloud = cloud;
+      shader.uniforms.officeBlue = blue;
       shader.vertexShader = 'varying vec3 officeSunWorld;\nvarying vec3 officeSunNormal;\n' + shader.vertexShader;
       shader.vertexShader = shader.vertexShader.replace('#include <worldpos_vertex>', `
         #include <worldpos_vertex>
@@ -63,6 +69,8 @@ export async function createOfficeDaylight(scene, renderer) {
       shader.fragmentShader = `
         uniform float officeDaylight;
         uniform sampler2D officeCanopy;
+        uniform float officeCloud;
+        uniform float officeBlue;
         varying vec3 officeSunWorld;
         varying vec3 officeSunNormal;
       ` + shader.fragmentShader;
@@ -80,16 +88,26 @@ export async function createOfficeDaylight(scene, renderer) {
         float officePatch = officeInside.x * officeInside.y * officeFrame * officeFacing;
         float officeLeaves = texture2D(officeCanopy, clamp(officeWindow, 0.0, 1.0)).r;
         float officeClear = smoothstep(0.15, 0.95, officeLeaves);
+        // Diffuse skylight replaces the strong direct patch as cloud cover grows.
+        officeClear = mix(officeClear, 0.68, officeCloud);
+        float officeDirect = officeDaylight * (1.0 - 0.94 * officeCloud) * (1.0 - 0.98 * officeBlue);
         totalEmissiveRadiance *= mix(vec3(1.0), vec3(1.04, 1.015, 0.97), officeDaylight);
         vec3 officeWarmSurface = totalEmissiveRadiance * vec3(1.28, 1.10, 0.85)
           + vec3(0.15, 0.105, 0.045);
         vec3 officeLeafSurface = totalEmissiveRadiance * vec3(0.88, 0.90, 0.86);
         totalEmissiveRadiance = mix(totalEmissiveRadiance,
           mix(officeLeafSurface, officeWarmSurface, officeClear),
-          officePatch * officeDaylight * 0.90);
+          officePatch * officeDirect * 0.90);
+        vec3 officeCloudLight = vec3(0.76, 0.81, 0.85);
+        vec3 officeBlueLight = vec3(0.47, 0.59, 0.79);
+        // Color only the daytime contribution so the warm night lamp stays warm.
+        totalEmissiveRadiance *= mix(vec3(1.0), officeCloudLight,
+          officeCloud * officeDaylight * 0.70);
+        totalEmissiveRadiance *= mix(vec3(1.0), officeBlueLight,
+          officeBlue * officeDaylight * 0.72);
       `);
     };
-    material.customProgramCacheKey = () => priorKey() + '-window-daylight-v21';
+    material.customProgramCacheKey = () => priorKey() + '-window-weather-v25';
     material.needsUpdate = true;
   }
 
@@ -118,19 +136,82 @@ export async function createOfficeDaylight(scene, renderer) {
   gardenTexture.colorSpace = SRGBColorSpace;
   gardenTexture.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
   const windowMaterial = new MeshBasicMaterial({map: gardenTexture, transparent: true, depthWrite: false});
+  windowMaterial.onBeforeCompile = shader => {
+    shader.uniforms.officeCloud = cloud;
+    shader.uniforms.officeRain = rain;
+    shader.uniforms.officeBlue = blue;
+    shader.uniforms.officeWeatherTime = weatherTime;
+    shader.fragmentShader = `
+      uniform float officeCloud;
+      uniform float officeRain;
+      uniform float officeBlue;
+      uniform float officeWeatherTime;
+      float officeWeatherHash(float seed) { return fract(sin(seed * 127.1 + 311.7) * 43758.5453); }
+    ` + shader.fragmentShader;
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+      #include <map_fragment>
+      #ifdef USE_MAP
+        vec2 windowUv = vMapUv;
+        float luminance = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(luminance), officeCloud * 0.30 + officeBlue * 0.16);
+        diffuseColor.rgb *= mix(vec3(1.0), vec3(0.62, 0.69, 0.77), officeCloud * 0.82);
+        diffuseColor.rgb *= mix(vec3(1.0), vec3(0.27, 0.40, 0.68), officeBlue);
+        // Two sparse layers of glass-bound droplets. The material stays on the
+        // existing window plane and receives the same frame occlusion as its view.
+        float wetLight = 0.0;
+        float wetShade = 0.0;
+        for (int layer = 0; layer < 2; layer++) {
+          float count = 31.0 + float(layer) * 17.0;
+          float column = floor(windowUv.x * count);
+          float seed = column + float(layer) * 91.7;
+          float random = officeWeatherHash(seed);
+          float wetColumn = step(0.73, officeWeatherHash(seed + 49.0));
+          float localX = fract(windowUv.x * count) - (0.25 + random * 0.50);
+          float dropY = fract(random * 8.3 - officeWeatherTime * (0.035 + random * 0.035));
+          float localY = windowUv.y - dropY;
+          float bead = exp(-pow(localX * 23.0, 2.0) - pow(localY * 180.0, 2.0));
+          float trail = (1.0 - smoothstep(0.008, 0.026, abs(localX)))
+            * smoothstep(-0.012, 0.0, localY) * (1.0 - smoothstep(0.0, 0.075, localY));
+          wetLight += wetColumn * (bead * 0.32 + trail * 0.08);
+          wetShade += wetColumn * exp(-pow((localX - 0.023) * 27.0, 2.0) - pow(localY * 170.0, 2.0)) * 0.10;
+        }
+        float reflection = pow(1.0 - windowUv.x, 3.0) * (0.010 + 0.035 * officeRain);
+        diffuseColor.rgb = diffuseColor.rgb * (1.0 - wetShade * officeRain)
+          + vec3(0.60, 0.73, 0.87) * wetLight * officeRain
+          + vec3(0.50, 0.59, 0.68) * reflection;
+      #endif
+    `);
+  };
+  windowMaterial.customProgramCacheKey = () => 'office-garden-weather-v25';
   const windowView = new Mesh(new PlaneGeometry(3.12, 1.77), windowMaterial);
   windowView.name = 'Garden beyond the office window';
   windowView.rotation.y = Math.PI / 2;
   windowView.position.set(-3.215, 1.80, -.05);
   scene.add(windowView);
 
+  function updateWindowVisibility() {
+    const outside = Math.max(daylight.value, blue.value * 0.82);
+    windowMaterial.opacity = outside;
+    windowView.visible = outside > .001;
+  }
+
   return {
     imageLoaded,
+    setWeather({cloud: cloudAmount = 0, rain: rainAmount = 0, blue: blueAmount = 0,
+      night = 0, staticRain = false} = {}) {
+      cloud.value = unit(cloudAmount);rain.value = unit(rainAmount);blue.value = unit(blueAmount);
+      weather.night = unit(night);weather.staticRain = Boolean(staticRain);
+      if (weather.staticRain) weatherTime.value = 0;
+      updateWindowVisibility();
+    },
+    update(timeSeconds = 0) {
+      weatherTime.value = weather.staticRain ? 0 : Math.max(0, Number(timeSeconds) || 0);
+    },
+    get needsAnimation() { return rain.value > .001 && !weather.staticRain && windowView.visible; },
     setWeight(value) {
       const next = Math.max(0, Math.min(1, Number(value) || 0));
       daylight.value = next;
-      windowMaterial.opacity = next;
-      windowView.visible = next > .001;
+      updateWindowVisibility();
     },
     dispose() {
       scene.remove(windowView);

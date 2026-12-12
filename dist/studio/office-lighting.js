@@ -30,6 +30,7 @@ export function createOfficeLighting(scene, renderer, {onChange = () => {}, canA
   let disposed = false;
   let revision = 0;
   let installed = false;
+  let weather = {cloud:0,rain:0,blue:0};
   const textures = new Set();
 
   async function loadNight() {
@@ -98,14 +99,20 @@ export function createOfficeLighting(scene, renderer, {onChange = () => {}, canA
       if (pair.shader) pair.shader.uniforms.officeNightWeight.value = value;
     }
     dynamicLights.forEach(({light, intensity}) => {
-      light.intensity = intensity * (light.isAmbientLight ? 1 - .68 * value : 1 - .96 * value);
+      const sky = light.isAmbientLight ? 1 - .10 * weather.cloud : (1 - .80 * weather.cloud) * (1 - .65 * weather.blue);
+      light.intensity = intensity * (light.isAmbientLight ? 1 - .68 * value : 1 - .96 * value) * sky;
     });
-    lamp.intensity = 1.1 * value;
-    lamp.visible = value > 0;
+    const warmth = Math.max(value,weather.cloud*.18,weather.rain*.28);
+    lamp.intensity = 1.1 * warmth;
+    lamp.visible = warmth > 0;
     onChange(value);
   }
 
   return {
+    setWeather(state={}) {
+      const unit=value=>Math.max(0,Math.min(1,Number(value)||0));
+      weather={cloud:unit(state.cloud),rain:unit(state.rain),blue:unit(state.blue)};
+    },
     async setNightMix(value) {
       const operation = ++revision;
       const next = Math.max(0, Math.min(1, Number(value) || 0));

@@ -1,14 +1,15 @@
+import {createOfficeWeather} from './office-weather.js?v=25';
 
-import {createDocumentFlight} from './document-flight.js?v=24';
-import {createOfficeClock} from './office-clock.js?v=24';
-import {createOfficeLighting} from './office-lighting.js?v=24';
-import {createRoomGuides} from './room-guides.js?v=24';
-import {createDrawerGrab} from './drawer-grab.js?v=24';
-import {createOfficePinch} from './office-pinch.js?v=24';
-import {createOfficeTouch} from './office-touch.js?v=24';
+import {createDocumentFlight} from './document-flight.js?v=25';
+import {createOfficeClock} from './office-clock.js?v=25';
+import {createOfficeLighting} from './office-lighting.js?v=25';
+import {createRoomGuides} from './room-guides.js?v=25';
+import {createDrawerGrab} from './drawer-grab.js?v=25';
+import {createOfficePinch} from './office-pinch.js?v=25';
+import {createOfficeTouch} from './office-touch.js?v=25';
 
 const office=document.querySelector('#office');
-office.dataset.build='24';
+office.dataset.build='25';
 const reader=document.querySelector('#reader');
 const host=document.querySelector('#scene');
 const status=document.querySelector('#status');
@@ -42,6 +43,7 @@ let returnAction;
 let deskTransfer=false;
 let lighting;
 let pendingNightMix=0;
+let weather,weatherState;
 const deskControls=document.querySelector('#desk-controls');
 const deskFocus=document.querySelector('[data-desk-focus]');
 function updateDeskControls() {
@@ -145,7 +147,7 @@ async function openPhone(trigger,slug='rupiah-index'){
   phoneOrigin={reader:!reader.hidden,scroll:reader.scrollTop,roomScroll:office.scrollLeft,trigger};
   objectFocusKind='phone';office.dataset.roomFocus='phone';menu.open=false;setBusy(true);
   try {
-    officePhone ||= (await import('./office-phone.js?v=24')).createOfficePhone({
+    officePhone ||= (await import('./office-phone.js?v=25')).createOfficePhone({
       reducedMotion:()=>motionOff,
       getOriginQuad:()=>sceneVisible?scene.getRoomObjectQuad('phone'):null,
       onClose:restorePhone,
@@ -204,7 +206,7 @@ async function openProjector(trigger,{bookReady=false}={}) {
   objectFocusKind='projector';office.dataset.roomFocus='projector';
   menu.open=false;setBusy(true);
   try {
-    projector ||= (await import('./transparency-projector.js?v=24')).createTransparencyProjector({
+    projector ||= (await import('./transparency-projector.js?v=25')).createTransparencyProjector({
       reducedMotion:()=>motionOff,
       tableOnly:()=>!sceneVisible || motionOff,
       getOriginQuad:()=>sceneVisible?scene.getRoomObjectQuad('projector'):roomOriginQuad('methods'),
@@ -261,7 +263,7 @@ async function openEditorialDesk(trigger) {
   editorialOrigin={reader:!reader.hidden,scroll:reader.scrollTop,roomScroll:office.scrollLeft,trigger};
   menu.open=false;setBusy(true);
   try {
-    editorialDesk ||= (await import('./editorial-desk.js?v=24')).createEditorialDesk({
+    editorialDesk ||= (await import('./editorial-desk.js?v=25')).createEditorialDesk({
       reducedMotion:()=>motionOff,
       getOriginQuad:()=>sceneVisible?(scene.getEditorialQuad?.()||scene.getRoomObjectQuad('methods')):roomOriginQuad('methods'),
       onClose:restoreEditorialDesk
@@ -350,7 +352,7 @@ async function openRoomObject(kind,trigger){
   objectScrollBefore=office.scrollLeft;
   objectFocusKind=kind;office.dataset.roomFocus=kind;menu.open=false;setBusy(true);
   try {
-    roomObjects ||= (await import('./room-objects.js?v=24')).createRoomObjects({projects,onClose:restoreObjectFocus,onProjector:trigger=>openProjector(trigger,{bookReady:true}),reducedMotion:()=>motionOff,getOriginQuad:roomOriginQuad});
+    roomObjects ||= (await import('./room-objects.js?v=25')).createRoomObjects({projects,onClose:restoreObjectFocus,onProjector:trigger=>openProjector(trigger,{bookReady:true}),reducedMotion:()=>motionOff,getOriginQuad:roomOriginQuad});
     if(sceneVisible){centerScene();await scene.focusRoomObject(kind,motionOff);}
     else await movePosterFocus(kind);
     if(operation!==revision)return;
@@ -412,7 +414,7 @@ async function openEvidence(project,trigger,group) {
   sourceControl=trigger;menu.open=false;
   try {
     if(!desk){
-      const {createEvidenceDesk}=await import('./evidence-desk.js?v=24');
+      const {createEvidenceDesk}=await import('./evidence-desk.js?v=25');
       desk=createEvidenceDesk({projects,onStudy:chosen=>openStudy(chosen)});
     }
     await desk.open(project.slug,trigger,{group});
@@ -454,7 +456,7 @@ function setBusy(value) {
   busy=value;
   office.setAttribute('aria-busy',String(value));
   updateDeskControls();
-  if(!value && reader.hidden)applyLighting();
+  if(!value && reader.hidden){applyLighting();weather?.refresh();}
   for (const control of [live,reference,reset]) control.disabled=value || Boolean(pickingSlug);
   scene?.setInteractive(!value && reader.hidden);
 }
@@ -772,7 +774,7 @@ async function activate3D() {
   live.disabled=true;
   status.textContent='Memuat ruang kantor 3D…';
   try {
-    sceneLoading ||= import('./office-scene.js?v=24').then(({createOfficeScene})=>createOfficeScene(host,projects,(slug,kind)=>{
+    sceneLoading ||= import('./office-scene.js?v=25').then(({createOfficeScene})=>createOfficeScene(host,projects,(slug,kind)=>{
       if(kind==='phone'){openPhone(host.querySelector('.phone-target'));return;}
       const project=projects.find(item=>kind==='file' || kind==='desk-file'?item.slug===slug:item.drawerSlug===slug);
       sourceControl=kind==='file'?host.querySelector('[data-project-file="'+slug+'"]'):drawerControl(project.drawerSlug);
@@ -785,8 +787,10 @@ async function activate3D() {
       status.textContent='3D terhenti. Pilih objek pada gambar kantor.';
     },roomObjectsData)).catch((error)=>{sceneLoading=undefined;throw error;});
     scene=await sceneLoading;
-    if(!lighting){const context=scene.getLightingContext();lighting=createOfficeLighting(context.scene,context.renderer,{canApply:()=>!busy && reader.hidden,onChange:weight=>{host.dataset.nightMixApplied=String(weight);scene.setDaylightWeight(1-weight);if(sceneVisible)scene?.resize();}});}
-    await lighting.setNightMix(pendingNightMix);
+    if(!lighting){const context=scene.getLightingContext();lighting=createOfficeLighting(context.scene,context.renderer,{canApply:()=>!busy && reader.hidden,onChange:weight=>{host.dataset.nightMixApplied=String(weight);scene.setDaylightWeight(1-weight,motionOff || !(weatherState?.rain>.001));}});}
+    scene.setWeather({...weatherState,staticRain:motionOff});
+    lighting.setWeather(weatherState);
+    await lighting.setNightMix(weatherState?.night??pendingNightMix);
     if (!requested3D || busy || !reader.hidden || pickingSlug) {requested3D=false;return;}
     sceneVisible=true;
     host.hidden=false;
@@ -795,7 +799,7 @@ async function activate3D() {
     scene.setInteractive(reader.hidden && !busy);
     scene.setReducedMotion(motionOff);
     if(parkedSlug && !scene.isFileParked(parkedSlug)){await scene.open(parkedSlug,true);await scene.liftFile(parkedSlug,true);await scene.parkFile(parkedSlug,true);await scene.close(true);scene.reset();}
-    applyLighting();
+    applyLighting();weather?.refresh();
     let firstVisit=false;
     try {firstVisit=!sessionStorage.getItem('arich-entered');sessionStorage.setItem('arich-entered','1');} catch {}
     if (firstVisit && !motionOff) scene.enter();
@@ -915,14 +919,14 @@ motion.addEventListener('click',()=>{
   motionOff=!motionOff;
   motion.setAttribute('aria-pressed',String(motionOff));
   office.classList.toggle('motion-off',motionOff);
-  scene?.setReducedMotion(motionOff);
+  scene?.setReducedMotion(motionOff);weather?.refresh();
   if (motionOff) {scene?.finish();flight?.finish();}
 });
 media.addEventListener('change',(event)=>{
   motionOff=event.matches;
   motion.setAttribute('aria-pressed',String(motionOff));
   office.classList.toggle('motion-off',motionOff);
-  scene?.setReducedMotion(motionOff);
+  scene?.setReducedMotion(motionOff);weather?.refresh();
   if (motionOff) {scene?.finish();flight?.finish();}
 });
 office.addEventListener('wheel',event=>{
@@ -961,9 +965,15 @@ if (!navigator.connection?.saveData) {
   requestAnimationFrame(()=>activate3D());
 }
 
+const posterCache=new Map();
+function preloadPoster(source){
+  let cached=posterCache.get(source.src);
+  if(!cached){const image=new Image();image.srcset=source.srcset;image.src=source.src;cached=image.decode().then(()=>image);posterCache.set(source.src,cached);}
+  return cached;
+}
 const dayPoster={src:poster.src.replace('office-corner-night-','office-corner-'),srcset:poster.srcset.replaceAll('office-corner-night-','office-corner-')};
-const nightPoster={src:new URL('office-corner-night-preview.webp?v=24',import.meta.url).href,
-  srcset:new URL('office-corner-night-preview.webp?v=24',import.meta.url).href+' 1920w, '+new URL('office-corner-night-display.webp?v=24',import.meta.url).href+' 3840w'};
+const nightPoster={src:new URL('office-corner-night-preview.webp?v=25',import.meta.url).href,
+  srcset:new URL('office-corner-night-preview.webp?v=25',import.meta.url).href+' 1920w, '+new URL('office-corner-night-display.webp?v=25',import.meta.url).href+' 3840w'};
 let posterRevision=0;
 const nightOverlay=document.createElement('img');
 nightOverlay.className='night-reference-overlay';nightOverlay.alt='';nightOverlay.hidden=true;
@@ -973,8 +983,8 @@ async function applyPosterMix(mix){
   const partial=mix>0 && mix<1;
   const source=mix===1?nightPoster:dayPoster;
   try {
-    const image=new Image();image.srcset=source.srcset;image.src=source.src;await image.decode();
-    if(partial){nightOverlay.srcset=nightPoster.srcset;nightOverlay.src=nightPoster.src;await nightOverlay.decode();}
+    await preloadPoster(source);
+    if(partial){await preloadPoster(nightPoster);if(nightOverlay.getAttribute('src')!==nightPoster.src){nightOverlay.srcset=nightPoster.srcset;nightOverlay.src=nightPoster.src;}}
     if(operation!==posterRevision || busy || !reader.hidden)return;
     poster.srcset=source.srcset;poster.src=source.src;
     nightOverlay.style.opacity=String(mix);nightOverlay.hidden=!partial;office.dataset.posterNightMix=String(mix);
@@ -983,9 +993,21 @@ async function applyPosterMix(mix){
 }
 async function applyLighting(){
   if(busy || !reader.hidden)return;
-  const mix=pendingNightMix;
+  const mix=weatherState?.night??pendingNightMix;
   office.dataset.nightMix=String(mix);office.dataset.officeTheme=mix>=.5?'night':'day';
-  applyPosterMix(mix);
+  if(!sceneVisible)applyPosterMix(mix);
   if(lighting && sceneVisible){try {await lighting.setNightMix(mix);}catch(error){console.warn('Pencahayaan belum tersedia.',error);}}
 }
-createOfficeClock({onChange:weight=>{pendingNightMix=weight;applyLighting();}});
+weather=createOfficeWeather({menu,office,reducedMotion:()=>motionOff,
+  canAnimate:()=>!busy && reader.hidden,
+  onChange:state=>{
+    weatherState=state;office.dataset.weatherState=JSON.stringify(state);
+    scene?.setWeather({...state,staticRain:motionOff});
+    lighting?.setWeather(state);
+    office.style.setProperty('--weather-cloud',String(state.cloud));
+    office.style.setProperty('--weather-blue',String(state.blue));
+    applyLighting();
+  },
+  onFrame:seconds=>{if(sceneVisible && reader.hidden)scene?.updateWeather(seconds);}
+});
+createOfficeClock({onChange:weight=>{pendingNightMix=weight;weather.setClockNight(weight);}});

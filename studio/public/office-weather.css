@@ -1,0 +1,10 @@
+.office-weather {display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid #ccc9bc}
+.office-weather > label {grid-column:1/-1;font-size:12px;letter-spacing:.02em;color:#54594c}
+.office-weather select {min-width:0;width:100%;min-height:44px;padding:9px 28px 9px 10px;border:1px solid #a5a294;border-radius:2px;background:#f5f1e8;color:#292e27;font:inherit;font-size:14px}
+.office-weather > button {min-height:44px;border-radius:2px;font-size:12px;white-space:nowrap}
+.office-weather > button[aria-pressed=true] {background:#304034;color:#fff}
+.office-weather > button:disabled {opacity:.5;cursor:default}
+.office-weather select:focus-visible,.office-weather > button:focus-visible {outline:2px solid #304034;outline-offset:3px}
+.office-weather > p {grid-column:1/-1;margin:0;font-size:11px;line-height:1.5;color:#666b5f}
+.office-weather .weather-state {color:#3e4c40;font-size:11px}
+.office-viewport > #reference-image,.office-viewport > .night-reference-overlay {filter:brightness(calc(1 - var(--weather-cloud,0)*.18 - var(--weather-blue,0)*.12)) saturate(calc(1 - var(--weather-cloud,0)*.2))}
