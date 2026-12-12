@@ -3,7 +3,7 @@ import {
   MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Quaternion, Raycaster, ShadowMaterial,
   Vector2, Vector3, WebGLRenderer, SRGBColorSpace
 } from './vendor/three-cabinet.min.js';
-import {createOfficeDaylight} from './office-daylight.js?v=21';
+import {createOfficeDaylight} from './office-daylight.js?v=22';
 
 export async function createOfficeScene(host, projects, onSelect, onFailure, roomObjects={}) {
   const gltf=await new GLTFLoader().loadAsync(new URL('office-corner.glb?v=9',import.meta.url).href);
@@ -296,7 +296,7 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
   const turn=new Quaternion().setFromAxisAngle(new Vector3(1,0,0),Math.PI/2);
   let visible=false,interactive=true,disposed=false,reducedMotion=false,tween,frame,pointerStart,hovered,hoverFrame,entryFrame,entryResolve,entryTarget,entryRotation,pickingSlug,fileHoverFrame;
   let transfer,transferFrame;
-  let roomFocusPose;
+  let roomFocusPose,touchPanOrigin;
   let monitorTween,monitorFrame;
   let monitorPower=0;
   let bookOpen=0,bookTween,bookFrame,settleTimer,settleResolve;
@@ -870,6 +870,14 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
     isFileParked(slug){return fileFor(slug)?.location==='desk';},
     getLightingContext(){return {scene,renderer};},
     setDaylightWeight(value){daylight.setWeight(value);draw();},
+    panTouch(dx,dy,first){
+      if(!interactive || !visible || pickingSlug)return;
+      if(first || !touchPanOrigin)touchPanOrigin=camera.position.clone();
+      camera.position.copy(touchPanOrigin);
+      camera.position.x=Math.max(origin.x-.65,Math.min(origin.x+.65,touchPanOrigin.x-dx*.0015));
+      camera.position.y=Math.max(origin.y-.20,Math.min(origin.y+.20,touchPanOrigin.y+dy*.001));
+      camera.lookAt(target);draw();
+    },
     restoreCamera(immediate=false){return moveCamera(origin,orientation,immediate);},
     reset(){finish();camera.position.copy(origin);camera.quaternion.copy(orientation);apply(poses());draw();},
     getFileQuad(slug){return fileQuad(fileFor(slug));},

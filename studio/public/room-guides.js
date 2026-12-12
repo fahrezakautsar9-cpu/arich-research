@@ -8,6 +8,7 @@ export function createRoomGuides({office, host, roomMap, closeDrawer, status}) {
   });
   const intro = document.querySelector('#drawer-intro');
   if (!intro) return;
+  if(matchMedia('(any-pointer:coarse)').matches)intro.textContent='Tap atau tarik laci';
 
   let introduced = false;
   let positionFrame;

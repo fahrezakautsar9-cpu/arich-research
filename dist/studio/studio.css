@@ -25,6 +25,8 @@ body.office-page { margin:0;background:#eeece5;color:#272c29;font-family:system-
 body.office-page {overflow:hidden}
 #office {position:relative;height:100vh;height:100dvh;overflow:hidden;background:#bab5ab;overscroll-behavior-x:contain}
 .office-viewport {position:absolute;inset:0;margin:0;overflow:hidden}
+.office-viewport {touch-action:none;-webkit-user-select:none;user-select:none}
+.office-viewport button,.office-viewport a {touch-action:none;-webkit-tap-highlight-color:transparent}
 .office-viewport > img,#scene,#scene canvas,#room-map {position:absolute;inset:0;width:100%;height:100%;display:block}
 .office-viewport > img {object-fit:cover}
 #room-map {pointer-events:none}

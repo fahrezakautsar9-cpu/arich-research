@@ -315,7 +315,7 @@ def build() -> None:
             'transparency-projector.js', 'transparency-projector.css',
             'drawer-grab.js',
             'office-phone.js', 'office-phone.css',
-            'office-daylight.js', 'garden-view.webp',
+            'office-daylight.js', 'office-touch.js', 'garden-view.webp',
         )
     ]
     for f in required_files:

@@ -1,0 +1,128 @@
+[
+  {
+    "mode": "poster",
+    "build": "22",
+    "studies": [
+      "karhutla-pulse",
+      "salifort-motors",
+      "rupiah-index",
+      "body-performance"
+    ],
+    "phone": true,
+    "phoneAnswers": [
+      {
+        "slug": "karhutla-pulse",
+        "question": 0
+      },
+      {
+        "slug": "karhutla-pulse",
+        "question": 1
+      },
+      {
+        "slug": "karhutla-pulse",
+        "question": 2
+      },
+      {
+        "slug": "salifort-motors",
+        "question": 0
+      },
+      {
+        "slug": "salifort-motors",
+        "question": 1
+      },
+      {
+        "slug": "salifort-motors",
+        "question": 2
+      },
+      {
+        "slug": "rupiah-index",
+        "question": 0
+      },
+      {
+        "slug": "rupiah-index",
+        "question": 1
+      },
+      {
+        "slug": "rupiah-index",
+        "question": 2
+      },
+      {
+        "slug": "body-performance",
+        "question": 0
+      },
+      {
+        "slug": "body-performance",
+        "question": 1
+      },
+      {
+        "slug": "body-performance",
+        "question": 2
+      }
+    ],
+    "pageErrors": [],
+    "failedApplicationResponses": []
+  },
+  {
+    "mode": "live",
+    "build": "22",
+    "studies": [
+      "karhutla-pulse",
+      "salifort-motors",
+      "rupiah-index",
+      "body-performance"
+    ],
+    "phone": true,
+    "phoneAnswers": [
+      {
+        "slug": "karhutla-pulse",
+        "question": 0
+      },
+      {
+        "slug": "karhutla-pulse",
+        "question": 1
+      },
+      {
+        "slug": "karhutla-pulse",
+        "question": 2
+      },
+      {
+        "slug": "salifort-motors",
+        "question": 0
+      },
+      {
+        "slug": "salifort-motors",
+        "question": 1
+      },
+      {
+        "slug": "salifort-motors",
+        "question": 2
+      },
+      {
+        "slug": "rupiah-index",
+        "question": 0
+      },
+      {
+        "slug": "rupiah-index",
+        "question": 1
+      },
+      {
+        "slug": "rupiah-index",
+        "question": 2
+      },
+      {
+        "slug": "body-performance",
+        "question": 0
+      },
+      {
+        "slug": "body-performance",
+        "question": 1
+      },
+      {
+        "slug": "body-performance",
+        "question": 2
+      }
+    ],
+    "pageErrors": [],
+    "failedApplicationResponses": []
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "panPixels": -195,
+    "studies": [
+      "karhutla-pulse",
+      "salifort-motors",
+      "body-performance",
+      "rupiah-index"
+    ],
+    "touchCloseCount": 4,
+    "monitor": true,
+    "methods": true,
+    "phone": true,
+    "errors": []
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "panPixels": -410,
+    "studies": [
+      "karhutla-pulse",
+      "salifort-motors",
+      "body-performance",
+      "rupiah-index"
+    ],
+    "touchCloseCount": 4,
+    "monitor": true,
+    "methods": true,
+    "phone": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "pullToOpen": true
+  },
+  {
+    "width": 820,
+    "pullToOpen": true
+  }
+]

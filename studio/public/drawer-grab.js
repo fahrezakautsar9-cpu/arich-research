@@ -32,13 +32,13 @@ export function createDrawerGrab({button,canGrab,getTrack,onGrab,onProgress,onRe
     const now=performance.now();
     const double=lastTap && now-lastTap.time<420 &&
       Math.hypot(event.clientX-lastTap.x,event.clientY-lastTap.y)<28;
-    if(!held && double){
+    if(!held && (double || event.pointerType==='touch')){
       track=getTrack();
       button.dataset.dragTrack=JSON.stringify(track);
       if(!track || onGrab()===false){reset();return;}
       held=true;button.dataset.grab='armed';button.setAttribute('aria-pressed','true');
     }
-    press={id:event.pointerId,x:event.clientX,y:event.clientY,progress,moved:false};
+    press={id:event.pointerId,x:event.clientX,y:event.clientY,progress,moved:false,touch:event.pointerType==='touch'};
     button.setPointerCapture(event.pointerId);
   });
   button.addEventListener('pointermove',event=>{
@@ -54,10 +54,12 @@ export function createDrawerGrab({button,canGrab,getTrack,onGrab,onProgress,onRe
   button.addEventListener('pointerup',event=>{
     if(!press || press.id!==event.pointerId)return;
     event.preventDefault();event.stopPropagation();
-    const moved=press.moved;press=undefined;
+    const moved=press.moved,touch=press.touch;press=undefined;
     if(button.hasPointerCapture(event.pointerId))button.releasePointerCapture(event.pointerId);
     if(held && moved){
       const result=progress;reset();onRelease(result);
+    } else if(held && touch){
+      reset();onCancel();
     } else if(held){
       button.dataset.grab='armed';
     } else {
