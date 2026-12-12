@@ -1,0 +1,29 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "zoomIn": 2.6,
+    "zoomOut": 1.0,
+    "noAccidentalDrawerOrStudy": true,
+    "drawerZoomAndSingleFingerRecovery": true,
+    "errors": []
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "zoomIn": 2.6,
+    "zoomOut": 1.0,
+    "noAccidentalDrawerOrStudy": true,
+    "drawerZoomAndSingleFingerRecovery": true,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "zoomIn": 2.6,
+    "zoomOut": 1.0,
+    "noAccidentalDrawerOrStudy": true,
+    "drawerZoomAndSingleFingerRecovery": true,
+    "errors": []
+  }
+]

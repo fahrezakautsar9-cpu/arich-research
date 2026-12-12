@@ -3,7 +3,7 @@ import {
   MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Quaternion, Raycaster, ShadowMaterial,
   Vector2, Vector3, WebGLRenderer, SRGBColorSpace
 } from './vendor/three-cabinet.min.js';
-import {createOfficeDaylight} from './office-daylight.js?v=23';
+import {createOfficeDaylight} from './office-daylight.js?v=24';
 
 export async function createOfficeScene(host, projects, onSelect, onFailure, roomObjects={}) {
   const gltf=await new GLTFLoader().loadAsync(new URL('office-corner.glb?v=9',import.meta.url).href);
@@ -296,7 +296,7 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
   const turn=new Quaternion().setFromAxisAngle(new Vector3(1,0,0),Math.PI/2);
   let visible=false,interactive=true,disposed=false,reducedMotion=false,tween,frame,pointerStart,hovered,hoverFrame,entryFrame,entryResolve,entryTarget,entryRotation,pickingSlug,fileHoverFrame;
   let transfer,transferFrame;
-  let roomFocusPose,touchPanOrigin;
+  let roomFocusPose,touchPanOrigin,touchZoom;
   let monitorTween,monitorFrame;
   let monitorPower=0;
   let bookOpen=0,bookTween,bookFrame,settleTimer,settleResolve;
@@ -369,7 +369,7 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
       if(hovered===cabinet)Object.assign(hint.style,{left:(center.x-rect.left)+'px',top:(center.y-rect.top-34)+'px'});
     }
   }
-  function draw(){if(visible && !document.hidden && !disposed){scene.updateMatrixWorld(true);renderer.render(scene,camera);updateTargets();}}
+  function draw(){if(visible && !document.hidden && !disposed){host.dataset.touchZoom=String(camera.zoom);scene.updateMatrixWorld(true);renderer.render(scene,camera);updateTargets();}}
   function apply(poses){
     const facing=camera.quaternion.clone().multiply(turn);
     cabinets.forEach((cabinet,index)=>{
@@ -395,23 +395,23 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
   function finishEntry(){
     if(!entryResolve)return;
     cancelAnimationFrame(entryFrame);
-    camera.position.copy(entryTarget);camera.quaternion.copy(entryRotation);
+    camera.position.copy(entryTarget);camera.quaternion.copy(entryRotation);camera.zoom=1;camera.updateProjectionMatrix();
     const resolve=entryResolve;entryResolve=undefined;draw();resolve();
   }
   function moveCamera(position,rotation,immediate=false,duration=650){
     finishEntry();
     entryTarget=position.clone();entryRotation=rotation.clone();
-    if(immediate || reducedMotion || !visible || (camera.position.distanceTo(position)<.001 && camera.quaternion.angleTo(rotation)<.001)){
-      camera.position.copy(position);camera.quaternion.copy(rotation);draw();return Promise.resolve();
+    if(immediate || reducedMotion || !visible || (camera.position.distanceTo(position)<.001 && camera.quaternion.angleTo(rotation)<.001 && Math.abs(camera.zoom-1)<.001)){
+      camera.position.copy(position);camera.quaternion.copy(rotation);camera.zoom=1;camera.updateProjectionMatrix();draw();return Promise.resolve();
     }
-    const start=camera.position.clone(),startRotation=camera.quaternion.clone(),began=performance.now();
+    const start=camera.position.clone(),startRotation=camera.quaternion.clone(),startZoom=camera.zoom,began=performance.now();
     return new Promise(resolve=>{
       entryResolve=resolve;
       function step(now){
         if(!entryResolve)return;
         const t=Math.min(1,(now-began)/duration),ease=t*t*t*(t*(t*6-15)+10);
         camera.position.lerpVectors(start,position,ease);
-        camera.quaternion.slerpQuaternions(startRotation,rotation,ease);draw();
+        camera.quaternion.slerpQuaternions(startRotation,rotation,ease);camera.zoom=startZoom+(1-startZoom)*ease;camera.updateProjectionMatrix();draw();
         if(t<1 && !document.hidden)entryFrame=requestAnimationFrame(step);else finishEntry();
       }
       entryFrame=requestAnimationFrame(step);
@@ -501,7 +501,7 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
     finish();roomObjectFast=false;
     if(!roomFocusPose)roomFocusPose={position:camera.position.clone(),rotation:camera.quaternion.clone()};
     host.dataset.roomFocus=kind;
-    const pose=camera.clone();
+    const pose=camera.clone();pose.zoom=1;pose.updateProjectionMatrix();
     const point=kind==='phone'?new Vector3(2.46,.84,-1.07):kind==='monitor'?new Vector3(2.1,1.17,-1.3075):new Vector3(1.55,.835,-.98);
     pose.position.copy(point).add(kind==='monitor'?new Vector3(.025,.07,1.5):new Vector3(.03,1.10,.46));
     fitObjectCamera(pose,point,kind==='monitor'?.57:.86);
@@ -708,7 +708,7 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
   });
   for(const event of ['pointercancel','lostpointercapture'])renderer.domElement.addEventListener(event,()=>{pointerStart=undefined;});
   function drawerCamera(item){
-      const pose=camera.clone();pose.position.set(item.project.cabinetX+.18,1.65,-.80);
+      const pose=camera.clone();pose.zoom=1;pose.updateProjectionMatrix();pose.position.set(item.project.cabinetX+.18,1.65,-.80);
       const target=new Vector3(item.project.cabinetX,.63,-1.55);
       pose.lookAt(target);pose.updateMatrixWorld(true);
       const rect=host.getBoundingClientRect();
@@ -722,7 +722,7 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
       return pose;
   }
   function deskCamera(){
-    const pose=camera.clone();
+    const pose=camera.clone();pose.zoom=1;pose.updateProjectionMatrix();
     const point=deskPosition.clone();
     const rect=host.getBoundingClientRect();
     // Fit the physical folio within the visible portion of a panoramic canvas.
@@ -870,16 +870,36 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
     isFileParked(slug){return fileFor(slug)?.location==='desk';},
     getLightingContext(){return {scene,renderer};},
     setDaylightWeight(value){daylight.setWeight(value);draw();},
+    beginTouchZoom(x,y){
+      finishEntry();
+      const rect=host.getBoundingClientRect();
+      const ndc=new Vector3((x-rect.left)/rect.width*2-1,1-(y-rect.top)/rect.height*2,.5);
+      touchZoom={position:camera.position.clone(),zoom:camera.zoom,ndc,depth:camera.position.distanceTo(target)};
+    },
+    scaleTouchZoom(scale){
+      if(!touchZoom || !visible || !interactive)return;
+      const {position,zoom,ndc,depth}=touchZoom;
+      camera.position.copy(position);camera.zoom=zoom;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+      const forward=new Vector3();camera.getWorldDirection(forward);
+      const point=()=>{const ray=ndc.clone().unproject(camera).sub(camera.position).normalize();return camera.position.clone().addScaledVector(ray,depth/Math.max(.1,ray.dot(forward)));};
+      const before=point();camera.zoom=Math.max(1,Math.min(2.6,zoom*scale));camera.updateProjectionMatrix();
+      camera.position.add(before.sub(point()));camera.updateMatrixWorld(true);
+      host.dataset.touchZoom=String(camera.zoom);draw();
+    },
     panTouch(dx,dy,first){
       if(!interactive || !visible || pickingSlug)return;
       if(first || !touchPanOrigin)touchPanOrigin=camera.position.clone();
+      if(camera.zoom>1.001){
+        const offset=new Vector3(Math.max(-.65,Math.min(.65,-dx*.0015))/camera.zoom,Math.max(-.2,Math.min(.2,dy*.001))/camera.zoom,0).applyQuaternion(camera.quaternion);
+        camera.position.copy(touchPanOrigin).add(offset);draw();return;
+      }
       camera.position.copy(touchPanOrigin);
       camera.position.x=Math.max(origin.x-.65,Math.min(origin.x+.65,touchPanOrigin.x-dx*.0015));
       camera.position.y=Math.max(origin.y-.20,Math.min(origin.y+.20,touchPanOrigin.y+dy*.001));
       camera.lookAt(target);draw();
     },
     restoreCamera(immediate=false){return moveCamera(origin,orientation,immediate);},
-    reset(){finish();camera.position.copy(origin);camera.quaternion.copy(orientation);apply(poses());draw();},
+    reset(){finish();camera.zoom=1;camera.updateProjectionMatrix();camera.position.copy(origin);camera.quaternion.copy(orientation);apply(poses());draw();},
     getFileQuad(slug){return fileQuad(fileFor(slug));},
 
     dispose

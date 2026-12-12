@@ -1,13 +1,14 @@
 
-import {createDocumentFlight} from './document-flight.js?v=23';
-import {createOfficeClock} from './office-clock.js?v=23';
-import {createOfficeLighting} from './office-lighting.js?v=23';
-import {createRoomGuides} from './room-guides.js?v=23';
-import {createDrawerGrab} from './drawer-grab.js?v=23';
-import {createOfficeTouch} from './office-touch.js?v=23';
+import {createDocumentFlight} from './document-flight.js?v=24';
+import {createOfficeClock} from './office-clock.js?v=24';
+import {createOfficeLighting} from './office-lighting.js?v=24';
+import {createRoomGuides} from './room-guides.js?v=24';
+import {createDrawerGrab} from './drawer-grab.js?v=24';
+import {createOfficePinch} from './office-pinch.js?v=24';
+import {createOfficeTouch} from './office-touch.js?v=24';
 
 const office=document.querySelector('#office');
-office.dataset.build='23';
+office.dataset.build='24';
 const reader=document.querySelector('#reader');
 const host=document.querySelector('#scene');
 const status=document.querySelector('#status');
@@ -144,7 +145,7 @@ async function openPhone(trigger,slug='rupiah-index'){
   phoneOrigin={reader:!reader.hidden,scroll:reader.scrollTop,roomScroll:office.scrollLeft,trigger};
   objectFocusKind='phone';office.dataset.roomFocus='phone';menu.open=false;setBusy(true);
   try {
-    officePhone ||= (await import('./office-phone.js?v=23')).createOfficePhone({
+    officePhone ||= (await import('./office-phone.js?v=24')).createOfficePhone({
       reducedMotion:()=>motionOff,
       getOriginQuad:()=>sceneVisible?scene.getRoomObjectQuad('phone'):null,
       onClose:restorePhone,
@@ -203,7 +204,7 @@ async function openProjector(trigger,{bookReady=false}={}) {
   objectFocusKind='projector';office.dataset.roomFocus='projector';
   menu.open=false;setBusy(true);
   try {
-    projector ||= (await import('./transparency-projector.js?v=23')).createTransparencyProjector({
+    projector ||= (await import('./transparency-projector.js?v=24')).createTransparencyProjector({
       reducedMotion:()=>motionOff,
       tableOnly:()=>!sceneVisible || motionOff,
       getOriginQuad:()=>sceneVisible?scene.getRoomObjectQuad('projector'):roomOriginQuad('methods'),
@@ -260,7 +261,7 @@ async function openEditorialDesk(trigger) {
   editorialOrigin={reader:!reader.hidden,scroll:reader.scrollTop,roomScroll:office.scrollLeft,trigger};
   menu.open=false;setBusy(true);
   try {
-    editorialDesk ||= (await import('./editorial-desk.js?v=23')).createEditorialDesk({
+    editorialDesk ||= (await import('./editorial-desk.js?v=24')).createEditorialDesk({
       reducedMotion:()=>motionOff,
       getOriginQuad:()=>sceneVisible?(scene.getEditorialQuad?.()||scene.getRoomObjectQuad('methods')):roomOriginQuad('methods'),
       onClose:restoreEditorialDesk
@@ -349,7 +350,7 @@ async function openRoomObject(kind,trigger){
   objectScrollBefore=office.scrollLeft;
   objectFocusKind=kind;office.dataset.roomFocus=kind;menu.open=false;setBusy(true);
   try {
-    roomObjects ||= (await import('./room-objects.js?v=23')).createRoomObjects({projects,onClose:restoreObjectFocus,onProjector:trigger=>openProjector(trigger,{bookReady:true}),reducedMotion:()=>motionOff,getOriginQuad:roomOriginQuad});
+    roomObjects ||= (await import('./room-objects.js?v=24')).createRoomObjects({projects,onClose:restoreObjectFocus,onProjector:trigger=>openProjector(trigger,{bookReady:true}),reducedMotion:()=>motionOff,getOriginQuad:roomOriginQuad});
     if(sceneVisible){centerScene();await scene.focusRoomObject(kind,motionOff);}
     else await movePosterFocus(kind);
     if(operation!==revision)return;
@@ -411,7 +412,7 @@ async function openEvidence(project,trigger,group) {
   sourceControl=trigger;menu.open=false;
   try {
     if(!desk){
-      const {createEvidenceDesk}=await import('./evidence-desk.js?v=23');
+      const {createEvidenceDesk}=await import('./evidence-desk.js?v=24');
       desk=createEvidenceDesk({projects,onStudy:chosen=>openStudy(chosen)});
     }
     await desk.open(project.slug,trigger,{group});
@@ -771,7 +772,7 @@ async function activate3D() {
   live.disabled=true;
   status.textContent='Memuat ruang kantor 3D…';
   try {
-    sceneLoading ||= import('./office-scene.js?v=23').then(({createOfficeScene})=>createOfficeScene(host,projects,(slug,kind)=>{
+    sceneLoading ||= import('./office-scene.js?v=24').then(({createOfficeScene})=>createOfficeScene(host,projects,(slug,kind)=>{
       if(kind==='phone'){openPhone(host.querySelector('.phone-target'));return;}
       const project=projects.find(item=>kind==='file' || kind==='desk-file'?item.slug===slug:item.drawerSlug===slug);
       sourceControl=kind==='file'?host.querySelector('[data-project-file="'+slug+'"]'):drawerControl(project.drawerSlug);
@@ -942,20 +943,27 @@ if (office.scrollWidth>office.clientWidth) {
   status.textContent='Pilih laci untuk membaca. Geser ruang untuk melihat objek lain.';
 }
 
-createOfficeTouch({viewport,office,
+const touchControls=createOfficeTouch({viewport,office,
   reducedMotion:()=>motionOff,
   onDrawerPreview:(slug,progress)=>{if(sceneVisible)scene.setDrawerProgress(slug,progress);},
   onPan:(dx,dy,first)=>sceneVisible && scene.panTouch(dx,dy,first),
   canExplore:()=>!busy && reader.hidden && !pickingSlug && !objectFocusKind,
   onDrawer:slug=>{const project=projects.find(item=>item.drawerSlug===slug);if(project)openDrawer(project);}
 });
+createOfficePinch({office,
+  canPinch:()=>sceneVisible && !busy && reader.hidden && !objectFocusKind && !menu.open,
+  reducedMotion:()=>motionOff,
+  onCancelSingle:()=>touchControls.cancel(),
+  onBegin:(x,y)=>scene.beginTouchZoom(x,y),
+  onScale:scale=>scene.scaleTouchZoom(scale)
+});
 if (!navigator.connection?.saveData) {
   requestAnimationFrame(()=>activate3D());
 }
 
 const dayPoster={src:poster.src.replace('office-corner-night-','office-corner-'),srcset:poster.srcset.replaceAll('office-corner-night-','office-corner-')};
-const nightPoster={src:new URL('office-corner-night-preview.webp?v=23',import.meta.url).href,
-  srcset:new URL('office-corner-night-preview.webp?v=23',import.meta.url).href+' 1920w, '+new URL('office-corner-night-display.webp?v=23',import.meta.url).href+' 3840w'};
+const nightPoster={src:new URL('office-corner-night-preview.webp?v=24',import.meta.url).href,
+  srcset:new URL('office-corner-night-preview.webp?v=24',import.meta.url).href+' 1920w, '+new URL('office-corner-night-display.webp?v=24',import.meta.url).href+' 3840w'};
 let posterRevision=0;
 const nightOverlay=document.createElement('img');
 nightOverlay.className='night-reference-overlay';nightOverlay.alt='';nightOverlay.hidden=true;

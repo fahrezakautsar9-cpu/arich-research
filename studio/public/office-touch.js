@@ -82,4 +82,8 @@ export function createOfficeTouch({viewport,office,canExplore,onDrawer,onPan,onD
   viewport.addEventListener('click',event=>{
     if(performance.now()<blockClickUntil){event.preventDefault();event.stopImmediatePropagation();}
   },true);
+  return {cancel(){
+    if(press?.mode==='drawer')onDrawerPreview?.(press.slug,0);
+    press=undefined;stop();blockClickUntil=performance.now()+500;
+  }};
 }

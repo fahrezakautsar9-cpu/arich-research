@@ -27,6 +27,7 @@ export function createDrawerGrab({button,canGrab,getTrack,onGrab,onProgress,onRe
     const wasHeld=held;reset();if(wasHeld)onCancel();
   }
   button.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch' && !event.isPrimary)return;
     if(event.button!==0 || (!held && !canGrab()))return;
     event.preventDefault();event.stopPropagation();
     const now=performance.now();
