@@ -1,0 +1,152 @@
+{
+  "base": "https://fahrezakautsar9-cpu.github.io/arich-research/",
+  "build": 21,
+  "checks": [
+    {
+      "mode": "poster",
+      "build": "21",
+      "studies": [
+        "karhutla-pulse",
+        "salifort-motors",
+        "rupiah-index",
+        "body-performance"
+      ],
+      "phone": true,
+      "phoneAnswers": [
+        {
+          "slug": "karhutla-pulse",
+          "question": 0
+        },
+        {
+          "slug": "karhutla-pulse",
+          "question": 1
+        },
+        {
+          "slug": "karhutla-pulse",
+          "question": 2
+        },
+        {
+          "slug": "salifort-motors",
+          "question": 0
+        },
+        {
+          "slug": "salifort-motors",
+          "question": 1
+        },
+        {
+          "slug": "salifort-motors",
+          "question": 2
+        },
+        {
+          "slug": "rupiah-index",
+          "question": 0
+        },
+        {
+          "slug": "rupiah-index",
+          "question": 1
+        },
+        {
+          "slug": "rupiah-index",
+          "question": 2
+        },
+        {
+          "slug": "body-performance",
+          "question": 0
+        },
+        {
+          "slug": "body-performance",
+          "question": 1
+        },
+        {
+          "slug": "body-performance",
+          "question": 2
+        }
+      ],
+      "pageErrors": [],
+      "failedApplicationResponses": []
+    },
+    {
+      "mode": "live",
+      "build": "21",
+      "studies": [
+        "karhutla-pulse",
+        "salifort-motors",
+        "rupiah-index",
+        "body-performance"
+      ],
+      "phone": true,
+      "phoneAnswers": [
+        {
+          "slug": "karhutla-pulse",
+          "question": 0
+        },
+        {
+          "slug": "karhutla-pulse",
+          "question": 1
+        },
+        {
+          "slug": "karhutla-pulse",
+          "question": 2
+        },
+        {
+          "slug": "salifort-motors",
+          "question": 0
+        },
+        {
+          "slug": "salifort-motors",
+          "question": 1
+        },
+        {
+          "slug": "salifort-motors",
+          "question": 2
+        },
+        {
+          "slug": "rupiah-index",
+          "question": 0
+        },
+        {
+          "slug": "rupiah-index",
+          "question": 1
+        },
+        {
+          "slug": "rupiah-index",
+          "question": 2
+        },
+        {
+          "slug": "body-performance",
+          "question": 0
+        },
+        {
+          "slug": "body-performance",
+          "question": 1
+        },
+        {
+          "slug": "body-performance",
+          "question": 2
+        }
+      ],
+      "pageErrors": [],
+      "failedApplicationResponses": []
+    }
+  ],
+  "gardenLoaded": true,
+  "assets": {
+    "office-daylight.js": {
+      "status": 200,
+      "bytes": 6358
+    },
+    "garden-view.webp": {
+      "status": 200,
+      "bytes": 631678
+    },
+    "office-corner-display.webp": {
+      "status": 200,
+      "bytes": 818228
+    },
+    "office-corner-night-display.webp": {
+      "status": 200,
+      "bytes": 550424
+    }
+  },
+  "deployment": "https://github.com/fahrezakautsar9-cpu/arich-research/actions/runs/48930230688"
+}
