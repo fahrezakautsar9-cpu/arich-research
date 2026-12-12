@@ -1,0 +1,26 @@
+[
+  {
+    "width": 390,
+    "releaseSamples": [
+      679,
+      669,
+      662,
+      658,
+      656,
+      655
+    ],
+    "touchStopsCoast": true
+  },
+  {
+    "width": 820,
+    "releaseSamples": [
+      689,
+      670,
+      659,
+      652,
+      649,
+      647
+    ],
+    "touchStopsCoast": true
+  }
+]

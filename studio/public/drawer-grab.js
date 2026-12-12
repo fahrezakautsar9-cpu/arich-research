@@ -1,9 +1,9 @@
 export function createDrawerGrab({button,canGrab,getTrack,onGrab,onProgress,onRelease,onCancel,onKeyboardClose,reducedMotion=()=>false}) {
-  let lastTap,press,held=false,track,progress=1,displayed=1,frame,lastFrame;
+  let lastTap,press,held=false,track,progress=1,displayed=1,frame,lastFrame,velocity=0,lastMove;
   function follow(now){
     const elapsed=Math.min(50,Math.max(0,now-lastFrame));lastFrame=now;
     const target=.035+.965*progress;
-    displayed+=(target-displayed)*(1-Math.exp(-elapsed/42));
+    displayed+=(target-displayed)*(1-Math.exp(-elapsed/(press?.touch?24:42)));
     if(Math.abs(target-displayed)<.0003)displayed=target;
     onProgress(displayed);
     button.dataset.dragProgress=String(displayed);
@@ -18,7 +18,7 @@ export function createDrawerGrab({button,canGrab,getTrack,onGrab,onProgress,onRe
     const captured=press?.id;
     cancelAnimationFrame(frame);frame=undefined;
     press=undefined;lastTap=undefined;held=false;track=undefined;progress=1;
-    displayed=1;button.dataset.grab='idle';
+    velocity=0;lastMove=undefined;displayed=1;button.dataset.grab='idle';
     button.setAttribute('aria-pressed','false');
     if(captured!==undefined && button.hasPointerCapture(captured))button.releasePointerCapture(captured);
   }
@@ -47,9 +47,11 @@ export function createDrawerGrab({button,canGrab,getTrack,onGrab,onProgress,onRe
     if(Math.hypot(dx,dy)>7)press.moved=true;
     if(!held || !press.moved)return;
     button.dataset.grab='dragging';
+    const now=performance.now(),previous=progress;
     const x=track.closed.x-track.open.x,y=track.closed.y-track.open.y;
     progress=Math.max(0,Math.min(1,press.progress-(dx*x+dy*y)/Math.max(1600,x*x+y*y)));
-    move();
+    if(lastMove){const dt=Math.max(8,now-lastMove);velocity+=(Math.max(-.006,Math.min(.006,(progress-previous)/dt))-velocity)*(1-Math.exp(-dt/40));}
+    lastMove=now;move();
   });
   button.addEventListener('pointerup',event=>{
     if(!press || press.id!==event.pointerId)return;
@@ -57,7 +59,9 @@ export function createDrawerGrab({button,canGrab,getTrack,onGrab,onProgress,onRe
     const moved=press.moved,touch=press.touch;press=undefined;
     if(button.hasPointerCapture(event.pointerId))button.releasePointerCapture(event.pointerId);
     if(held && moved){
-      const result=progress;reset();onRelease(result);
+      // Predict intent from recent finger motion; scene animation starts at its displayed pose.
+      const momentum=touch && lastMove && performance.now()-lastMove<90?Math.min(0,velocity)*85:0;
+      const result=Math.max(0,Math.min(1,progress+momentum));reset();onRelease(result);
     } else if(held && touch){
       reset();onCancel();
     } else if(held){

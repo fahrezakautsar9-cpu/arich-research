@@ -3,7 +3,7 @@ import {
   MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Quaternion, Raycaster, ShadowMaterial,
   Vector2, Vector3, WebGLRenderer, SRGBColorSpace
 } from './vendor/three-cabinet.min.js';
-import {createOfficeDaylight} from './office-daylight.js?v=22';
+import {createOfficeDaylight} from './office-daylight.js?v=23';
 
 export async function createOfficeScene(host, projects, onSelect, onFailure, roomObjects={}) {
   const gltf=await new GLTFLoader().loadAsync(new URL('office-corner.glb?v=9',import.meta.url).href);
@@ -603,10 +603,10 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
       function step(now){
         if(!tween)return;const elapsed=Math.min(1,(now-tween.start)/duration);
         const eased=softClose?1-Math.pow(1-elapsed,3):elapsed*elapsed*elapsed*(elapsed*(elapsed*6-15)+10);
-        const current=softClose?poses():undefined;
+        const current=softClose===true?poses():undefined;
         apply(tween.from.map((pose,i)=>pose.map((value,j)=>{
           const next=value+(tween.to[i][j]-value)*eased;
-          return softClose?Math.min(current[i][j],next):next;
+          return softClose===true?Math.min(current[i][j],next):next;
         })));draw();
         if(elapsed<1 && !document.hidden)frame=requestAnimationFrame(step);else finish();
       }
@@ -837,9 +837,9 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
   return {
     setVisible(value){visible=value;if(value)resize();else{finish();cancelAnimationFrame(hoverFrame);}},setInteractive,resize,finish,enter,
     setReducedMotion(value){reducedMotion=value;if(value)finish();},
-    open(slug,immediate=false){
+    open(slug,immediate=false,settle=false){
       cabinets.forEach(item=>{item.files.forEach(file=>{file.folio.visible=true;});if(item.files.some(file=>file.project.slug===slug))item.selectedSlug=slug;});
-      return animate(cabinets.map(item=>[item.files.some(file=>file.project.slug===slug)?1:0,0]),570,immediate);
+      return animate(cabinets.map(item=>[item.files.some(file=>file.project.slug===slug)?1:0,0]),settle?420:570,immediate,settle?'settle':false);
     },
     close(immediate=false,softClose=false){
       pickingSlug=undefined;cancelAnimationFrame(fileHoverFrame);cabinets.forEach(cabinet=>cabinet.files.forEach(file=>{file.hover=0;}));cabinets.forEach(item=>item.files.forEach(file=>{file.folio.visible=true;}));
