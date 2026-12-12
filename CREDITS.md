@@ -48,3 +48,6 @@ Versi ini menggantikan sideboard dan pintu berengsel di prototipe sebelumnya. Ti
 ## Interaksi berkas · versi 5 · 11 Desember 2026
 
 Folder, kertas dan tinta di dalam model yang sama dipisahkan menjadi grup bergerak saat dimuat. Lembar di atas folder memakai CanvasTexture dari judul dan SVG studi yang sudah tersedia; pelat nama pada laci juga dibuat secara runtime. Tidak ada aset eksternal atau model baru yang diunduh. `document-flight.js` memproyeksikan keempat sudut kertas 3D untuk menyambungkan gerak ke permukaan HTML. Konten studi dan data sumber tetap sama.
+# Pemandangan jendela versi 21
+
+Pemandangan taman pada `studio/public/garden-view.webp` dibuat dengan imagegen berdasarkan arahan visual kantor. Bayangan kanopi memakai tekstur prosedural yang diproyeksikan pada koordinat dunia. Poster siang dan malam versi ini diambil dari scene Three.js pada ukuran native 3840 × 2160 agar cocok dengan ruang interaktif.

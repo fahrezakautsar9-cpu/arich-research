@@ -3,6 +3,7 @@ import {
   MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Quaternion, Raycaster, ShadowMaterial,
   Vector2, Vector3, WebGLRenderer, SRGBColorSpace
 } from './vendor/three-cabinet.min.js';
+import {createOfficeDaylight} from './office-daylight.js?v=21';
 
 export async function createOfficeScene(host, projects, onSelect, onFailure, roomObjects={}) {
   const gltf=await new GLTFLoader().loadAsync(new URL('office-corner.glb?v=9',import.meta.url).href);
@@ -86,6 +87,8 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
       for(const texture of [material.map,material.normalMap,material.roughnessMap,material.metalnessMap,material.emissiveMap]) if(texture)texture.anisotropy=anisotropy;
     }
   });
+  const daylight=await createOfficeDaylight(scene,renderer);
+  host.dataset.gardenLoaded=String(daylight.imageLoaded);
   for (const cabinet of cabinets) {
     cabinet.drawer.traverse(object=>{if(object.isMesh)object.castShadow=true;});
     for(const file of cabinet.files){
@@ -817,6 +820,7 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
   }
   function dispose(){
     if(disposed)return;visible=false;finish();cancelAnimationFrame(hoverFrame);cancelAnimationFrame(fileHoverFrame);disposed=true;
+    daylight.dispose();
     host.removeEventListener('pointermove',onPointerHover);
     host.removeEventListener('pointerleave',clearPointerHover);
     window.removeEventListener('blur',clearPointerHover);
@@ -865,6 +869,7 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
     getEditorialQuad(){return [[1.60,.818,-1.13],[1.98,.818,-1.13],[1.98,.818,-.85],[1.60,.818,-.85]].map(point=>project(new Vector3(...point)));},
     isFileParked(slug){return fileFor(slug)?.location==='desk';},
     getLightingContext(){return {scene,renderer};},
+    setDaylightWeight(value){daylight.setWeight(value);draw();},
     restoreCamera(immediate=false){return moveCamera(origin,orientation,immediate);},
     reset(){finish();camera.position.copy(origin);camera.quaternion.copy(orientation);apply(poses());draw();},
     getFileQuad(slug){return fileQuad(fileFor(slug));},

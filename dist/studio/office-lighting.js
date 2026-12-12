@@ -70,7 +70,10 @@ export function createOfficeLighting(scene, renderer, {onChange = () => {}, canA
     if (installed) return;
     installed = true;
     for (const pair of pairs) {
-      pair.material.onBeforeCompile = shader => {
+      const previousCompile = pair.material.onBeforeCompile;
+      const previousCacheKey = pair.material.customProgramCacheKey();
+      pair.material.onBeforeCompile = (shader, renderer) => {
+        previousCompile.call(pair.material, shader, renderer);
         shader.uniforms.officeNightMap = {value: pair.night};
         shader.uniforms.officeNightWeight = {value: weight};
         shader.fragmentShader = 'uniform sampler2D officeNightMap;\nuniform float officeNightWeight;\n' + shader.fragmentShader;
@@ -83,7 +86,7 @@ export function createOfficeLighting(scene, renderer, {onChange = () => {}, canA
         `);
         pair.shader = shader;
       };
-      pair.material.customProgramCacheKey = () => 'office-night-atlas-v10';
+      pair.material.customProgramCacheKey = () => previousCacheKey+'-office-night-atlas-v10';
       pair.material.needsUpdate = true;
     }
   }

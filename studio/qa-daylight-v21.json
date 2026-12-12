@@ -1,0 +1,14 @@
+{
+  "gardenLoaded": true,
+  "targetsUnchanged": true,
+  "categories": [
+    "karhutla-pulse",
+    "salifort-motors",
+    "rupiah-index"
+  ],
+  "errors": [],
+  "nightRoundtrip": true,
+  "repeatedDayNightRoundtrips": 20,
+  "shaderProgramCountStable": true,
+  "failedRequests": []
+}
