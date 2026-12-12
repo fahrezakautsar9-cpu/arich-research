@@ -1,0 +1,14 @@
+{
+  "durationSeconds": 72,
+  "originalRecordingUsed": false,
+  "allNarrationSynthetic": true,
+  "narrationSourceSHA256": "7f50c504016b4481133f6b6b9dabf5f0d5ec64c944d5db1ba9a1c3e6b20a1c26",
+  "voiceGain": 0.5821845473084544,
+  "masterGain": 1,
+  "music": "Reverie — Scott Buckley, CC BY 4.0",
+  "duckReductionDB": -7.96,
+  "narrationRMS": 0.11499999999999999,
+  "musicRMSDuringSpeech": 0.019960582660671407,
+  "musicRMSInPauses": 0.03234777714196628,
+  "peakBeforeEncoding": 0.6483232838815884
+}

@@ -1,0 +1,13 @@
+{
+  "file": "The-Arich-LinkedIn-72s-4K-Musik.mp4",
+  "width": 3840,
+  "height": 2160,
+  "durationSeconds": 72,
+  "fps": 30,
+  "decodedFrames": 2160,
+  "audio": "AAC stereo 48000 Hz",
+  "maxVolumeDB": -1.1,
+  "fullDecodeExitCode": 0,
+  "blackSegments": [],
+  "bytes": 113336077
+}
