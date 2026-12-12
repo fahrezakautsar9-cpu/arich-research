@@ -1,0 +1,209 @@
+[
+  {
+    "mobile": false,
+    "reduced": false,
+    "checks": [
+      {
+        "slug": "karhutla-pulse",
+        "index": 0,
+        "frameStable": true
+      },
+      {
+        "slug": "karhutla-pulse",
+        "index": 1,
+        "frameStable": true
+      },
+      {
+        "slug": "karhutla-pulse",
+        "index": 2,
+        "frameStable": true
+      },
+      {
+        "slug": "salifort-motors",
+        "index": 0,
+        "frameStable": true
+      },
+      {
+        "slug": "salifort-motors",
+        "index": 1,
+        "frameStable": true
+      },
+      {
+        "slug": "salifort-motors",
+        "index": 2,
+        "frameStable": true
+      },
+      {
+        "slug": "rupiah-index",
+        "index": 0,
+        "frameStable": true
+      },
+      {
+        "slug": "rupiah-index",
+        "index": 1,
+        "frameStable": true
+      },
+      {
+        "slug": "rupiah-index",
+        "index": 2,
+        "frameStable": true
+      },
+      {
+        "slug": "body-performance",
+        "index": 0,
+        "frameStable": true
+      },
+      {
+        "slug": "body-performance",
+        "index": 1,
+        "frameStable": true
+      },
+      {
+        "slug": "body-performance",
+        "index": 2,
+        "frameStable": true
+      }
+    ],
+    "rapidSelection": true,
+    "closeDuringFade": true,
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "reduced": false,
+    "checks": [
+      {
+        "slug": "karhutla-pulse",
+        "index": 0,
+        "frameStable": true
+      },
+      {
+        "slug": "karhutla-pulse",
+        "index": 1,
+        "frameStable": true
+      },
+      {
+        "slug": "karhutla-pulse",
+        "index": 2,
+        "frameStable": true
+      },
+      {
+        "slug": "salifort-motors",
+        "index": 0,
+        "frameStable": true
+      },
+      {
+        "slug": "salifort-motors",
+        "index": 1,
+        "frameStable": true
+      },
+      {
+        "slug": "salifort-motors",
+        "index": 2,
+        "frameStable": true
+      },
+      {
+        "slug": "rupiah-index",
+        "index": 0,
+        "frameStable": true
+      },
+      {
+        "slug": "rupiah-index",
+        "index": 1,
+        "frameStable": true
+      },
+      {
+        "slug": "rupiah-index",
+        "index": 2,
+        "frameStable": true
+      },
+      {
+        "slug": "body-performance",
+        "index": 0,
+        "frameStable": true
+      },
+      {
+        "slug": "body-performance",
+        "index": 1,
+        "frameStable": true
+      },
+      {
+        "slug": "body-performance",
+        "index": 2,
+        "frameStable": true
+      }
+    ],
+    "rapidSelection": true,
+    "closeDuringFade": true,
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "reduced": true,
+    "checks": [
+      {
+        "slug": "karhutla-pulse",
+        "index": 0,
+        "frameStable": true
+      },
+      {
+        "slug": "karhutla-pulse",
+        "index": 1,
+        "frameStable": true
+      },
+      {
+        "slug": "karhutla-pulse",
+        "index": 2,
+        "frameStable": true
+      },
+      {
+        "slug": "salifort-motors",
+        "index": 0,
+        "frameStable": true
+      },
+      {
+        "slug": "salifort-motors",
+        "index": 1,
+        "frameStable": true
+      },
+      {
+        "slug": "salifort-motors",
+        "index": 2,
+        "frameStable": true
+      },
+      {
+        "slug": "rupiah-index",
+        "index": 0,
+        "frameStable": true
+      },
+      {
+        "slug": "rupiah-index",
+        "index": 1,
+        "frameStable": true
+      },
+      {
+        "slug": "rupiah-index",
+        "index": 2,
+        "frameStable": true
+      },
+      {
+        "slug": "body-performance",
+        "index": 0,
+        "frameStable": true
+      },
+      {
+        "slug": "body-performance",
+        "index": 1,
+        "frameStable": true
+      },
+      {
+        "slug": "body-performance",
+        "index": 2,
+        "frameStable": true
+      }
+    ],
+    "rapidSelection": true,
+    "closeDuringFade": true,
+    "errors": []
+  }
+]

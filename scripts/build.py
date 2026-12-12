@@ -308,6 +308,13 @@ def build() -> None:
         STAGING_DIR / 'studio' / name for name in (
             'office-corner.glb', 'studio.js', 'office-scene.js', 'document-flight.js',
             'studio.css', 'office-corner-preview.webp', 'body-office-bridge.js',
+            'office-clock.js', 'office-lighting.js', 'office-corner-night.glb',
+            'office-corner-night-4k.png', 'office-corner-night-preview.webp',
+            'office-corner-night-display.webp',
+            'room-guides.js', 'editorial-desk.js', 'editorial-desk.css',
+            'transparency-projector.js', 'transparency-projector.css',
+            'drawer-grab.js',
+            'office-phone.js', 'office-phone.css',
         )
     ]
     for f in required_files:

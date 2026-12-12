@@ -15,8 +15,11 @@ PUBLIC.mkdir(exist_ok=True)
 ASSETS = ROOT / 'source-assets'
 parser = argparse.ArgumentParser()
 parser.add_argument('--mode', choices=['draft', 'render', 'bake'], default='draft')
+parser.add_argument('--ambience', choices=['day', 'night'], default='day')
 parser.add_argument('--rebake', action='append', help='Rebake named atlases; repeat or separate names with commas')
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+night = args.ambience == 'night'
+output_stem = 'office-corner-night' if night else 'office-corner'
 
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
@@ -308,6 +311,19 @@ sun = bpy.data.objects.new('Morning sun', sun_data)
 scene.collection.objects.link(sun)
 sun.rotation_euler = Vector((1.0, 0.65, -0.65)).to_track_quat('-Z', 'Y').to_euler()
 
+if night:
+    world.node_tree.nodes['Background'].inputs['Strength'].default_value = .012
+    frosted_shader.inputs['Base Color'].default_value = (.012, .024, .055, 1)
+    frosted_shader.inputs['Emission Color'].default_value = (.012, .024, .055, 1)
+    frosted_shader.inputs['Emission Strength'].default_value = .25
+    sun_data.energy = 0
+    bpy.data.lights['Window soft light'].energy = 12
+    bpy.data.lights['Window soft light'].color = (.35, .48, 1.0)
+    bpy.data.lights['Room bounce'].energy = 65
+    bpy.data.lights['Room bounce'].color = (.65, .72, 1.0)
+    area('Desk lamp warm pool', (1.5, 1.10, 1.55), (1.85, .94, .78), 95, .55, (1.0, .60, .29))
+    area('Evening reflected lamp', (1.45, .5, 2.2), (-.5, 2.25, 1.2), 55, 2.4, (1.0, .70, .43))
+
 camera_data = bpy.data.cameras.new('Office review camera')
 camera = bpy.data.objects.new('Office review camera', camera_data)
 scene.collection.objects.link(camera)
@@ -339,19 +355,20 @@ object_points = {
     'methods': [(1.425,1.14,.833),(1.675,1.14,.833),(1.675,.82,.833),(1.425,.82,.833)]
 }
 room_objects = {key: {'region': camera_quad(camera, points), 'world': [[x,z,-y] for x,y,z in points]} for key,points in object_points.items()}
-(PUBLIC / 'room-objects.json').write_text(json.dumps(room_objects, indent=2))
-(PUBLIC / 'room-regions.json').write_text(json.dumps(regions, indent=2))
-(PUBLIC / 'scene.json').write_text(json.dumps(metadata, indent=2))
+if not night:
+    (PUBLIC / 'room-objects.json').write_text(json.dumps(room_objects, indent=2))
+    (PUBLIC / 'room-regions.json').write_text(json.dumps(regions, indent=2))
+    (PUBLIC / 'scene.json').write_text(json.dumps(metadata, indent=2))
 bpy.context.preferences.filepaths.save_version = 0
 scene.render.resolution_percentage = 100
 scene.cycles.samples = 32
 if args.mode != 'bake':
-    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / 'office-corner.blend'))
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / (output_stem + '.blend')))
 
 if args.mode != 'bake':
     if args.mode == 'draft':
         scene.render.resolution_percentage = 25
-    scene.render.filepath = str(PUBLIC / ('office-corner-4k.png' if args.mode == 'render' else 'office-corner-draft.png'))
+    scene.render.filepath = str(PUBLIC / (output_stem + ('-4k.png' if args.mode == 'render' else '-draft.png')))
     bpy.ops.render.render(write_still=True)
 else:
     exec(compile((ROOT / 'bake_corner.py').read_text(), str(ROOT / 'bake_corner.py'), 'exec'))

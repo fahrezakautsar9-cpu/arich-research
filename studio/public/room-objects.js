@@ -1,3 +1,5 @@
+import {quadTransform} from './document-flight.js?v=14';
+
 // Method summaries checked against content/studies.json on 11 December 2026.
 const RECORDS = [
   {slug:'body-performance',title:'BodyPerformance',dashboard:'',
@@ -41,14 +43,20 @@ function dashboardURL(project, fallback) {
   return fallback;
 }
 
-export function createRoomObjects({ projects = [] } = {}) {
+export function createRoomObjects({ projects = [], onClose = async () => {}, onProjector = () => {}, reducedMotion = () => false, getOriginQuad = () => null } = {}) {
   if (!document.querySelector('link[data-room-objects-style]')) {
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = new URL('./room-objects.css', import.meta.url).href;
+    stylesheet.href = new URL('./room-objects.css?v=14', import.meta.url).href;
     stylesheet.setAttribute('data-room-objects-style', '');
     document.head.append(stylesheet);
   }
+
+  const stylesheet = document.querySelector('link[data-room-objects-style]');
+  const styleReady = stylesheet.sheet ? Promise.resolve() : new Promise(resolve => {
+    stylesheet.addEventListener('load', resolve, {once: true});
+    stylesheet.addEventListener('error', resolve, {once: true});
+  });
 
   const records = RECORDS.map((record) => {
     const project = projects.find((entry) => entry.slug === record.slug) || {};
@@ -64,19 +72,90 @@ export function createRoomObjects({ projects = [] } = {}) {
   let returnFocus = null;
   let backdropPress = false;
 
+  let revision = 0;
+  let closing = null;
+  const animations = new Set();
+  const prefersStill = () => reducedMotion() || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cancelAnimations = () => {
+    animations.forEach(animation => animation.cancel());
+    animations.clear();
+  };
+  async function animate(node, frames, options) {
+    if (prefersStill() || !node.animate) return;
+    const animation = node.animate(frames, options);
+    animations.add(animation);
+    try { await animation.finished; } catch { /* A newer transition owns the panel. */ }
+    finally {
+      animation.cancel();
+      animations.delete(animation);
+    }
+  }
+  function naturalQuad(bounds) {
+    return [{x: bounds.left, y: bounds.top}, {x: bounds.right, y: bounds.top},
+      {x: bounds.right, y: bounds.bottom}, {x: bounds.left, y: bounds.bottom}];
+  }
+  function sourceQuad(kind, bounds) {
+    const supplied = getOriginQuad(kind);
+    if (supplied?.length === 4 && supplied.every(point => Number.isFinite(point.x) && Number.isFinite(point.y))) {
+      return supplied.map(point => ({x: point.x, y: point.y}));
+    }
+    const triggerBounds = returnFocus?.getBoundingClientRect();
+    return naturalQuad(triggerBounds?.width > 1 && triggerBounds?.height > 1 ? triggerBounds : bounds);
+  }
+  function visibleQuad(matrix, bounds) {
+    const transform = new DOMMatrix(matrix === 'none' ? undefined : matrix);
+    return [[0, 0], [bounds.width, 0], [bounds.width, bounds.height], [0, bounds.height]].map(([x, y]) => {
+      const point = new DOMPoint(x, y).matrixTransform(transform);
+      return {x: bounds.left + point.x / point.w, y: bounds.top + point.y / point.w};
+    });
+  }
+  function projectionFrames(start, end, bounds, closing = false, initialOpacity = 1) {
+    return [0, .08, .2, .35, .55, .75, .9, 1].map(progress => {
+      const quad = start.map((point, index) => ({
+        x: point.x + (end[index].x - point.x) * progress - bounds.left,
+        y: point.y + (end[index].y - point.y) * progress - bounds.top
+      }));
+      const opacity = closing
+        ? initialOpacity * (progress <= .8 ? 1 : 1 - .7 * (progress - .8) / .2)
+        : .3 + .7 * Math.min(1, progress / .2);
+      return {offset: progress, opacity, transform: quadTransform(quad, bounds.width, bounds.height)};
+    });
+  }
   const restoreFocus = () => {
     const target = returnFocus;
     returnFocus = null;
     backdropPress = false;
     if (target?.isConnected) target.focus?.({ preventScroll: true });
   };
-  const close = () => {
-    if (dialog.open) {
+  const close = ({ immediate = false, handoff = false } = {}) => {
+    if (closing) return closing;
+    if (!dialog.open) return Promise.resolve();
+    const operation = ++revision;
+    const presentation = getComputedStyle(dialog);
+    const opacity = Number(presentation.opacity);
+    const presentationMatrix = presentation.transform;
+    cancelAnimations();
+    dialog.dataset.phase = 'closing';
+    closing = (async () => {
+      if (!immediate) {
+        const bounds = dialog.getBoundingClientRect();
+        const origin = sourceQuad(dialog.dataset.kind, bounds);
+        dialog.dataset.originQuad = JSON.stringify(origin);
+        await animate(dialog, projectionFrames(visibleQuad(presentationMatrix, bounds), origin, bounds, true, opacity),
+          { duration: 750, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'forwards' });
+      }
+      if (operation !== revision) return;
       dialog.close();
-      restoreFocus();
-    }
+      cancelAnimations();
+      dialog.dataset.phase = 'closed';
+      try { await onClose(dialog.dataset.kind,{handoff}); }
+      finally { if (operation === revision) restoreFocus(); }
+    })().finally(() => { closing = null; });
+    return closing;
   };
-  dialog.addEventListener('close', () => { if (!dialog.open) restoreFocus(); });
+  dialog.addEventListener('close', () => {
+    if (!dialog.open && !closing) restoreFocus();
+  });
   dialog.addEventListener('cancel', (event) => { event.preventDefault(); close(); });
   const outside = (event) => {
     const bounds = dialog.getBoundingClientRect();
@@ -90,8 +169,12 @@ export function createRoomObjects({ projects = [] } = {}) {
     if (dismiss) close();
   });
 
-  function open(kind, trigger) {
+  async function open(kind, trigger) {
     if (kind !== 'monitor' && kind !== 'methods') return false;
+    await styleReady;
+    if (closing) await closing;
+    const operation = ++revision;
+    cancelAnimations();
     if (!dialog.open) returnFocus = trigger || document.activeElement;
     backdropPress = false;
     dialog.dataset.kind = kind;
@@ -101,7 +184,7 @@ export function createRoomObjects({ projects = [] } = {}) {
     heading.id = titleID;
     const dismiss = element('button', 'ro-close', 'Kembali ke kantor');
     dismiss.type = 'button';
-    dismiss.addEventListener('click', close);
+    dismiss.addEventListener('click', () => close());
     header.append(heading, dismiss);
     const intro = element('p', 'ro-intro', kind === 'monitor'
       ? 'Pilih dashboard untuk menjelajahi data. Setiap tautan membuka tab baru.'
@@ -131,6 +214,17 @@ export function createRoomObjects({ projects = [] } = {}) {
         const limit = element('p', 'ro-limit');
         limit.append(element('strong', '', 'Batas pembacaan. '), document.createTextNode(record.limit));
         section.append(limit);
+        if(record.slug==='karhutla-pulse'){
+          const projector=element('button','ro-projector','Buka proyektor transparansi');
+          projector.type='button';projector.dataset.projectorOpen='';
+          projector.addEventListener('click',async()=>{
+            if(closing)return;
+            const trigger=returnFocus;
+            await close({handoff:true});
+            await onProjector(trigger);
+          });
+          section.append(projector);
+        }
         pages.append(section);
       });
       sheet.append(pages);
@@ -138,6 +232,23 @@ export function createRoomObjects({ projects = [] } = {}) {
     dialog.replaceChildren(sheet);
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
+    dialog.dataset.phase = 'opening';
+    dialog.tabIndex = -1;
+    dialog.focus({ preventScroll: true });
+    const bounds = dialog.getBoundingClientRect();
+    const origin = sourceQuad(kind, bounds);
+    dialog.dataset.originQuad = JSON.stringify(origin);
+    const transitions = [animate(dialog, projectionFrames(origin, naturalQuad(bounds), bounds),
+      { duration: 900, easing: 'cubic-bezier(.2,.75,.25,1)' })];
+    [...dialog.querySelectorAll('.ro-dashboard-list li, .ro-method')].forEach((card, index) => {
+      transitions.push(animate(card, [
+        { opacity: 0, transform: 'translateY(8px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 240, delay: 500 + index * 55, easing: 'ease-out', fill: 'backwards' }));
+    });
+    await Promise.all(transitions);
+    if (operation !== revision) return false;
+    dialog.dataset.phase = 'open';
     dismiss.focus({ preventScroll: true });
     return true;
   }

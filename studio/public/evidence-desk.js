@@ -97,8 +97,8 @@ export function createEvidenceDesk({ projects = [], onStudy = () => {} } = {}) {
     render();
   }
 
-  function rupiah(project, data) {
-    let group = '4';
+  function rupiah(project, data, selection={}) {
+    let group = selection.group==='6'?'6':'4';
     const render = () => {
       const current = data.groups[group];
       const gap = data.idr - current.median;
@@ -110,7 +110,7 @@ export function createEvidenceDesk({ projects = [], onStudy = () => {} } = {}) {
     render();
   }
 
-  async function open(slug, trigger) {
+  async function open(slug, trigger, selection={}) {
     const project = projects.find((item) => item.slug === slug);
     if (!project) throw new Error(`Proyek tidak dikenal: ${slug}`);
     const renderers = { 'karhutla-pulse': karhutla, 'salifort-motors': salifortDesk, 'rupiah-index': rupiah };
@@ -128,7 +128,7 @@ export function createEvidenceDesk({ projects = [], onStudy = () => {} } = {}) {
     try {
       const data = await readData();
       if (request !== revision || !dialog.open) return;
-      renderers[slug](project, data[keys[slug]]);
+      renderers[slug](project, data[keys[slug]], selection);
       dialog.querySelector('.ed-close').focus({ preventScroll: true });
     } catch {
       if (request !== revision || !dialog.open) return;

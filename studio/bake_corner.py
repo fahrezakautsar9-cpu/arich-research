@@ -86,7 +86,7 @@ for name, obj in objects.items():
     if name.startswith(('Drawer', 'File')):
         continue
     resolution = 4096 if name == 'Floor' else 2048
-    path = ROOT / f'{name.lower()}-lightmap.png'
+    path = ROOT / f'{name.lower()}-lightmap{"-night" if night else ""}.png'
     if args.rebake is not None and name not in rebake_groups:
         if not path.is_file():
             raise FileNotFoundError(f'Cannot reuse missing atlas: {path}')
@@ -112,7 +112,7 @@ for drawer in drawers:
     drawer.hide_render = False
 for name,image in atlases.items():
     obj = objects[name]
-    mat = bpy.data.materials.new(f'{name} baked daylight')
+    mat = bpy.data.materials.new(f'{name} baked {"night" if night else "daylight"}')
     mat.use_nodes = True
     nodes,links = mat.node_tree.nodes,mat.node_tree.links
     nodes.clear()
@@ -134,6 +134,6 @@ bpy.ops.object.select_all(action='DESELECT')
 for obj in objects.values():
     obj.select_set(True)
 camera.select_set(True)
-bpy.ops.export_scene.gltf(filepath=str(PUBLIC / 'office-corner.glb'),export_format='GLB',use_selection=True,export_animations=False,export_cameras=True,export_image_format='JPEG',export_jpeg_quality=98)
-(PUBLIC/'atlas-manifest.json').write_text(json.dumps({name:{'width':image.size[0],'height':image.size[1]} for name,image in atlases.items()},indent=2))
+bpy.ops.export_scene.gltf(filepath=str(PUBLIC / (output_stem + '.glb')),export_format='GLB',use_selection=True,export_animations=False,export_cameras=True,export_image_format='JPEG',export_jpeg_quality=98)
+(PUBLIC/('atlas-night-manifest.json' if night else 'atlas-manifest.json')).write_text(json.dumps({name:{'width':image.size[0],'height':image.size[1]} for name,image in atlases.items()},indent=2))
 print('OFFICE_EXPORT_COMPLETE',flush=True)

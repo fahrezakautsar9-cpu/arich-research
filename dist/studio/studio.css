@@ -48,6 +48,11 @@ body.office-page {overflow:hidden}
 .room-status {position:absolute;bottom:14px;left:16px;max-width:calc(100% - 32px);margin:0;padding:7px 12px;background:#f5f1e8ee;color:#353c33;font:12px/1.4 system-ui,sans-serif;border-radius:2px}
 .room-status:empty {display:none}
 .room-status a {color:inherit}
+.room-status[data-quiet=true] {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0;white-space:nowrap}
+.drawer-intro {position:fixed;z-index:6;margin:0;transform:translate(-50%,-100%);padding:5px 9px;border:1px solid #8d857466;border-radius:3px;background:#f5f1e8ed;color:#35382e;font:12px/1.4 system-ui,sans-serif;box-shadow:0 2px 8px #0001;pointer-events:none}
+.room-menu .room-help {margin-top:10px;border-top:1px solid #ccc9bc;padding-top:4px}
+.room-menu .room-help button {width:100%;margin:0;padding:10px 0;background:transparent;border:0;border-radius:0;font-size:13px;text-align:left}
+.room-help p {margin:0 0 12px;font-size:12px;line-height:1.6;color:#54594c}
 .reader-bar {display:flex;align-items:center;justify-content:space-between}
 .reader-tab {color:#fff;background:var(--study-accent);padding:3px 10px;font:12px/1.4 system-ui,sans-serif}
 @media (max-aspect-ratio:16/9) {
@@ -83,3 +88,38 @@ body.office-page {overflow:hidden}
 .evidence-menu {border-top:1px solid #ccc9bc;margin-top:10px;padding-top:8px;font-size:13px}
 
 .file-target:focus-visible {box-shadow:inset 0 0 0 3px var(--file-focus,#272c29)}
+
+.desk-controls {position:fixed;right:18px;bottom:72px;z-index:7;background:#2c1928;color:#f8f0e9;border:1px solid #b29472;padding:14px 16px;max-width:calc(100vw - 36px);box-shadow:0 8px 32px #0003}
+.desk-controls[hidden] {display:none}
+.desk-controls>span {font:20px Georgia,serif;display:block;margin-bottom:10px}
+.desk-controls div {display:flex;flex-wrap:wrap;gap:8px}
+.desk-controls button,.reader-bar button {min-height:44px;border:1px solid #9b7e88;background:#3c2637;color:#e7caa5;padding:10px 12px;cursor:pointer}
+.desk-controls button:focus-visible,.reader-bar button:focus-visible {outline:2px solid #e7caa5;outline-offset:3px}
+.reader-bar {flex-wrap:wrap}
+.reader-bar [data-park-file] {margin-left:auto}
+
+.night-reference-overlay {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .8s linear}
+.night-reference-overlay[hidden] {display:none}
+
+.close-drawer {
+  left:50%;top:50%;min-width:64px;min-height:44px;padding:0;
+  transform:translate(-50%,-50%);background:transparent;border:0;box-shadow:none;
+  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.close-drawer span {
+  position:absolute;left:50%;top:calc(100% + 12px);transform:translate(-50%,3px);
+  white-space:nowrap;font:12px/1.4 system-ui,sans-serif;letter-spacing:.025em;
+  color:#fff3d9;text-shadow:0 1px 4px #241f16cc;
+  pointer-events:none;opacity:0;transition:opacity 180ms ease,transform 180ms ease;
+}
+.close-drawer:hover span,.close-drawer:focus-visible span,
+.close-drawer[data-grab=hint] span,.close-drawer[data-grab=armed] span {
+  opacity:.85;transform:translate(-50%,0);
+}
+.close-drawer[data-grab=armed],.close-drawer[data-grab=dragging] {cursor:grabbing}
+.close-drawer[data-grab=dragging] span {opacity:0;transform:translate(-50%,3px)}
+.close-drawer:focus-visible {outline:1px solid #e7caa5;outline-offset:2px;border-radius:3px}
+@media (any-pointer:coarse) {
+  .close-drawer span {opacity:.85;transform:translate(-50%,0)}
+  .close-drawer[data-grab=dragging] span {opacity:0}
+}

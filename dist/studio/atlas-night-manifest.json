@@ -1,0 +1,30 @@
+{
+  "Room": {
+    "width": 2048,
+    "height": 2048
+  },
+  "CabinetKarhutla": {
+    "width": 2048,
+    "height": 2048
+  },
+  "Prints": {
+    "width": 2048,
+    "height": 2048
+  },
+  "CabinetSalifort": {
+    "width": 2048,
+    "height": 2048
+  },
+  "CabinetRupiah": {
+    "width": 2048,
+    "height": 2048
+  },
+  "Workstation": {
+    "width": 2048,
+    "height": 2048
+  },
+  "Floor": {
+    "width": 4096,
+    "height": 4096
+  }
+}

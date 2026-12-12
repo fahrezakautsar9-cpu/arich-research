@@ -3,12 +3,24 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Arich Research · Ruang riset</title>
 <link rel="stylesheet" href="{{SITE_CSS}}">
-<link rel="stylesheet" href="{{ASSET_BASE}}studio.css?v=9">
-<link rel="stylesheet" href="{{ASSET_BASE}}evidence-desk.css?v=9">
+<link rel="stylesheet" href="{{ASSET_BASE}}studio.css?v=20">
+<link rel="stylesheet" href="{{ASSET_BASE}}evidence-desk.css?v=20">
 </head><body class="office-page">
 <main id="office" class="immersive-room">
   <figure id="viewport" class="office-viewport" aria-label="Studio riset">
-    <img id="reference-image" src="{{ASSET_BASE}}office-corner-preview.webp?v=9" srcset="{{ASSET_BASE}}office-corner-preview.webp?v=9 1920w, {{ASSET_BASE}}office-corner-display.webp?v=9 3840w" sizes="100vw" width="3840" height="2160" alt="Studio dengan tiga lemari arsip dan bingkai kategori.">
+    <img id="reference-image" src="{{ASSET_BASE}}office-corner-preview.webp?v=20" srcset="{{ASSET_BASE}}office-corner-preview.webp?v=20 1920w, {{ASSET_BASE}}office-corner-display.webp?v=20 3840w" sizes="100vw" width="3840" height="2160" alt="Studio dengan tiga lemari arsip dan bingkai kategori.">
+    <script>
+      {
+        const officeTime=new Date();
+        const officeMinute=officeTime.getHours()*60+officeTime.getMinutes();
+        if(officeMinute<345 || officeMinute>=1065){
+          const officePoster=document.querySelector('#reference-image');
+          officePoster.addEventListener('error',()=>{officePoster.srcset=officePoster.srcset.replaceAll('office-corner-night-','office-corner-');officePoster.src=officePoster.src.replace('office-corner-night-','office-corner-');},{once:true});
+          officePoster.srcset=officePoster.srcset.replaceAll('office-corner-','office-corner-night-');
+          officePoster.src=officePoster.src.replace('office-corner-','office-corner-night-');
+        }
+      }
+    </script>
     <div id="scene" hidden></div>
     <svg id="room-map" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice" aria-label="Pilihan objek studio">{{OBJECTS}}</svg>
   </figure>
@@ -17,17 +29,29 @@
     <div class="menu-content">
       <nav class="office-views" aria-label="Tampilan" hidden><button id="reference" aria-pressed="true">Gambar 4K</button><button id="live" aria-pressed="false">Ruang 3D</button></nav>
       <div class="room-settings"><button id="motion" aria-pressed="false" hidden>Kurangi gerakan</button><button id="reset" hidden>Atur ulang pandangan</button></div>
+      <button data-desk-focus hidden>Ke meja BodyPerformance</button>
       <nav id="semua-riset" aria-label="Buka studi">{{PROJECT_CARDS}}</nav>
       <nav class="evidence-menu" aria-label="Meja bukti">{{EVIDENCE_LINKS}}</nav>
+      <section class="room-help" aria-label="Bantuan studio">
+        <button type="button" data-room-help aria-expanded="false" aria-controls="room-help-content">Cara menjelajah</button>
+        <div id="room-help-content" hidden>
+        <p>Buka laci, lalu pilih map untuk membaca riset. Klik atau tap gagang dua kali untuk memegang, lalu seret ke dalam. Escape atau Enter pada gagang juga menutup laci.</p>
+        <p>Monitor berisi dashboard. Buku di meja membuka catatan metode. Gunakan Tab untuk berpindah objek dan Escape untuk kembali.</p>
+        </div>
+      </section>
       <a class="master-link" href="{{ASSET_BASE}}office-corner-4k.png" target="_blank" rel="noopener">Lihat render asli ↗</a>
     </div>
   </details>
-  <button id="close-drawer" class="close-drawer" hidden>← Tutup laci</button>
+  <button id="close-drawer" class="close-drawer" aria-label="Klik atau tap dua kali untuk memegang laci, lalu seret ke dalam. Enter untuk menutup." hidden><span aria-hidden="true">Klik dua kali</span></button>
   <section id="archive-picker" class="archive-picker" aria-label="Berkas dalam laci" hidden></section>
-  <p id="status" class="room-status" role="status">Pilih laci untuk membaca studi.</p>
+  <section id="desk-controls" class="desk-controls" aria-label="Map di meja" hidden>
+    <span>BodyPerformance</span><div><button data-desk-read>Baca studi</button><button data-desk-return>Kembalikan ke laci</button><button data-desk-room>Lihat ruang</button></div>
+  </section>
+  <p id="drawer-intro" class="drawer-intro" aria-hidden="true" hidden>Pilih laci</p>
+  <p id="status" class="room-status" role="status" aria-live="polite" aria-atomic="true" data-quiet="true">Pilih laci.</p>
 </main>
 <section id="reader" class="office-reader" role="dialog" aria-modal="true" aria-label="Halaman studi" hidden></section>
 <script id="room-objects-data" type="application/json">{{ROOM_OBJECTS_JSON}}</script>
 <script id="projects-data" type="application/json">{{PROJECTS_JSON}}</script>
-<script type="module" src="{{ASSET_BASE}}studio.js?v=9"></script>
+<script type="module" src="{{ASSET_BASE}}studio.js?v=20"></script>
 </body></html>

@@ -16,9 +16,11 @@ studio/qa-video/
 # Runtime media are listed explicitly; other images are local QA captures.
 studio/public/*.png
 !studio/public/office-corner-4k.png
+!studio/public/office-corner-night-4k.png
 !studio/public/cabinet-detail.png
 studio/public/detail-comparison.jpg
 dist/studio/*.png
 !dist/studio/office-corner-4k.png
+!dist/studio/office-corner-night-4k.png
 !dist/studio/cabinet-detail.png
 dist/studio/detail-comparison.jpg

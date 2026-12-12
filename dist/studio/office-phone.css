@@ -1,0 +1,58 @@
+.office-phone {
+  box-sizing:border-box;width:min(940px,calc(100vw - 40px));height:min(720px,calc(100dvh - 40px));
+  max-height:calc(100dvh - 40px);padding:30px 34px;border:1px solid #626e604d;border-radius:4px;background:#243830;
+  color:#f1eee3;box-shadow:0 24px 80px #0006;overflow:hidden;transform-origin:0 0;
+  font:14px/1.65 'DM Sans',system-ui,sans-serif;
+}
+.office-phone[open] {display:flex;flex-direction:column}
+.office-phone::backdrop {background:#10201b70;backdrop-filter:blur(2px)}
+.office-phone [hidden] {display:none!important}
+.office-phone button,.office-phone summary {font:inherit;cursor:pointer;min-height:44px}
+.office-phone button {border:1px solid #7f8c78;border-radius:2px;color:inherit;background:transparent;padding:9px 13px}
+.office-phone button:focus-visible,.office-phone summary:focus-visible {outline:2px solid #e7cda4;outline-offset:4px}
+.phone-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px;flex-shrink:0}
+.phone-heading p {margin:0;padding-top:12px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#c1c9b9}
+.phone-heading button {border:0;padding:8px 0;white-space:nowrap;font-size:12px}
+.office-phone h2 {font:30px/1.25 'Baskervville',Georgia,serif;margin:0 0 20px}
+.phone-studies {display:flex;gap:14px;flex-wrap:wrap;padding-bottom:15px;border-bottom:1px solid #75816a44;margin-bottom:28px;flex-shrink:0}
+.phone-studies button {flex:1;padding:9px 0;font-size:12px;border:0;border-bottom:1px solid transparent;border-radius:0;white-space:nowrap;color:#bdc8ba}
+.phone-studies button[aria-pressed=true] {border-bottom-color:#d6c19a;color:#fff5de}
+.phone-conversation {display:grid;grid-template-columns:208px minmax(0,1fr);gap:36px;flex:1;min-height:0}
+.phone-questions {display:flex;flex-direction:column;align-items:stretch;overflow:auto;scrollbar-width:thin;scrollbar-color:#6b7a655c transparent}
+.phone-questions button {text-align:left;font-size:12px;line-height:1.6;padding:14px 14px;margin:0;border:0;border-radius:0;border-left:1px solid transparent;color:#b5c0af;transition:color 180ms ease,border-color 180ms ease}
+.phone-questions button[aria-pressed=true] {border-left-color:#dcc7a2;color:#fff5de}
+.phone-response {min-height:0;min-width:0;overflow:auto;padding:0 10px 10px 0;scrollbar-width:thin;scrollbar-color:#6b7a655c transparent;overscroll-behavior:contain}
+.phone-transcript-label {font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#bdc6b4;margin:0 0 8px}
+.phone-answer {margin:0 0 23px;color:#e0e3d6}
+.phone-groups {display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.phone-groups button {font-size:12px;flex:1}
+.phone-groups button {border-color:#75816a66}
+.phone-groups button[aria-pressed=true] {border-color:#cabb9d;color:#fff5de;background:#d7d5c20a}
+.phone-computation {padding:18px 0;border-top:1px solid #75816a80;border-bottom:1px solid #75816a80}
+.phone-calculation {font:23px/1.5 'Baskervville',Georgia,serif;margin:0 0 8px;color:#ecd5ae;font-variant-numeric:tabular-nums}
+.phone-detail {margin:0;font-size:12px;color:#cbd3c1}
+.phone-period {font-size:11px;margin:14px 0 22px;color:#bbc8b3}
+.office-phone .phone-evidence {background:transparent;border:0;border-bottom:1px solid #cabb9d80;border-radius:0;color:#eee0be;padding:8px 0;width:auto;text-align:left}
+.phone-source {font-size:11px;margin-top:18px;color:#bfcbb6}
+.phone-source .phone-limit {font-size:12px;line-height:1.6;margin-bottom:12px}
+.phone-source p {margin:8px 0}
+.phone-source summary {display:flex;align-items:center}
+.phone-source-detail {overflow-wrap:anywhere}
+@media(max-width:540px) {
+  .office-phone {padding:20px 22px;width:calc(100vw - 20px);height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)}
+  .office-phone h2 {font-size:27px}
+  .phone-heading {gap:8px;margin-bottom:20px}
+  .phone-heading p {font-size:9px}
+  .phone-calculation {font-size:21px}
+  .phone-studies {gap:2px 14px;padding-bottom:12px;margin-bottom:18px}
+  .phone-studies button {flex-basis:40%;min-width:0;padding:7px 0}
+  .phone-conversation {grid-template-columns:1fr;grid-template-rows:164px minmax(0,1fr);gap:22px}
+  .phone-questions {gap:0;height:164px}
+  .phone-questions button {padding:8px 11px;font-size:12px;min-height:44px}
+  .phone-response {padding-right:5px}
+}
+@media(prefers-reduced-motion:reduce) {.office-phone * {transition:none!important}}
+@media(min-width:541px) and (max-width:740px) {
+  .phone-conversation {grid-template-columns:170px minmax(0,1fr);gap:20px}
+  .phone-studies button {flex-basis:40%}
+}
