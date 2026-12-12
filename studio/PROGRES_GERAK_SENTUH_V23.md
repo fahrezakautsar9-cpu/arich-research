@@ -19,5 +19,7 @@ Jarak antarsampel mengecil saat kamera mengerem. Sentuhan berikutnya menghentika
 
 Pemeriksaan memakai simulasi Chromium di Windows; Safari di iPad fisik perlu dicoba langsung.
 
+Commit `718b41d` sudah dipush dan GitHub Pages berhasil dideploy melalui run `48996749236`. Pemeriksaan langsung versi publik pada ukuran tablet berhasil membuka laci lalu map BodyPerformance tanpa page error. Bukti ada di `qa-public-touch-v23.json`.
+
 - [Website v23](https://fahrezakautsar9-cpu.github.io/arich-research/?v=23)
 - [Localhost v23](http://127.0.0.1:8771/?v=23)
