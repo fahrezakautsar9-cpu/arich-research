@@ -1,0 +1,12 @@
+{
+  "url": "https://fahrezakautsar9-cpu.github.io/arich-research/?v=30",
+  "deployRun": 49314545698,
+  "check": {
+    "slug": "rupiah-index",
+    "mobile": false,
+    "cancel": false,
+    "poster": false,
+    "passed": true,
+    "errors": []
+  }
+}

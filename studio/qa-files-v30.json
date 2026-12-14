@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:8771/?v=30",
+  "studies": [
+    "karhutla-pulse",
+    "malam-gerah",
+    "salifort-motors",
+    "body-performance",
+    "rupiah-index"
+  ],
+  "errors": []
+}

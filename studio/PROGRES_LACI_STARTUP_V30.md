@@ -25,3 +25,9 @@ Tes reproduksi tunggal berubah menjadi lulus: `sceneHidden=false`, `pickerHidden
 `qa_drawer_startup_v30.py` menguji pemuatan lambat pada ketiga kategori, perjalanan baca–kembali–tutup, emulasi tablet, pembatalan Escape dan pilihan mode gambar. Enam skenario lulus tanpa pageerror; hasil lengkap tersimpan di `qa-startup-drawer-v30.json`.
 
 Empat fixture katalog lulus; build mandiri berhasil. Pengujian menggunakan Edge dengan model 3D asli, bukan tiruan animasi. Penundaan hanya diterapkan pada respons jaringan model.
+
+Regresi kelima riset juga lulus: KarhutlaPulse, Malam Gerah, Salifort Motors, BodyPerformance dan Rupiah Index dapat dibaca, kembali ke kategori asal dan ditutup. Bukti: `qa-files-v30.json`.
+
+## Publikasi
+
+Commit `872a42b` terbit melalui [workflow 49314545698](https://github.com/fahrezakautsar9-cpu/arich-research/actions/runs/49314545698), status success. Skenario klik sebelum unduhan GLB selesai diuji ulang langsung pada [kantor versi 30](https://fahrezakautsar9-cpu.github.io/arich-research/?v=30): laci fisik terbuka, berkas dapat dibaca dan dikembalikan, laci menutup tanpa berulang, tanpa pageerror. Bukti: `qa-public-startup-v30.json`.
