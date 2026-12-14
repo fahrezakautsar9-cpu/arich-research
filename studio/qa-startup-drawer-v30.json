@@ -1,0 +1,53 @@
+{
+  "url": "http://127.0.0.1:8771/?v=30",
+  "checks": [
+    {
+      "slug": "karhutla-pulse",
+      "mobile": false,
+      "cancel": false,
+      "poster": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "slug": "salifort-motors",
+      "mobile": false,
+      "cancel": false,
+      "poster": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "slug": "rupiah-index",
+      "mobile": false,
+      "cancel": false,
+      "poster": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "slug": "karhutla-pulse",
+      "mobile": true,
+      "cancel": false,
+      "poster": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "slug": "rupiah-index",
+      "mobile": false,
+      "cancel": true,
+      "poster": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "slug": "rupiah-index",
+      "mobile": false,
+      "cancel": false,
+      "poster": true,
+      "passed": true,
+      "errors": []
+    }
+  ]
+}

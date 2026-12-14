@@ -1,15 +1,15 @@
-import {createOfficeWeather} from './office-weather.js?v=29';
+import {createOfficeWeather} from './office-weather.js?v=30';
 
-import {createDocumentFlight} from './document-flight.js?v=29';
-import {createOfficeClock} from './office-clock.js?v=29';
-import {createOfficeLighting} from './office-lighting.js?v=29';
-import {createRoomGuides} from './room-guides.js?v=29';
-import {createDrawerGrab} from './drawer-grab.js?v=29';
-import {createOfficePinch} from './office-pinch.js?v=29';
-import {createOfficeTouch} from './office-touch.js?v=29';
+import {createDocumentFlight} from './document-flight.js?v=30';
+import {createOfficeClock} from './office-clock.js?v=30';
+import {createOfficeLighting} from './office-lighting.js?v=30';
+import {createRoomGuides} from './room-guides.js?v=30';
+import {createDrawerGrab} from './drawer-grab.js?v=30';
+import {createOfficePinch} from './office-pinch.js?v=30';
+import {createOfficeTouch} from './office-touch.js?v=30';
 
 const office=document.querySelector('#office');
-office.dataset.build='29';
+office.dataset.build='30';
 const reader=document.querySelector('#reader');
 const host=document.querySelector('#scene');
 const status=document.querySelector('#status');
@@ -147,7 +147,7 @@ async function openPhone(trigger,slug='rupiah-index'){
   phoneOrigin={reader:!reader.hidden,scroll:reader.scrollTop,roomScroll:office.scrollLeft,trigger};
   objectFocusKind='phone';office.dataset.roomFocus='phone';menu.open=false;setBusy(true);
   try {
-    officePhone ||= (await import('./office-phone.js?v=29')).createOfficePhone({
+    officePhone ||= (await import('./office-phone.js?v=30')).createOfficePhone({
       reducedMotion:()=>motionOff,
       getOriginQuad:()=>sceneVisible?scene.getRoomObjectQuad('phone'):null,
       onClose:restorePhone,
@@ -206,7 +206,7 @@ async function openProjector(trigger,{bookReady=false}={}) {
   objectFocusKind='projector';office.dataset.roomFocus='projector';
   menu.open=false;setBusy(true);
   try {
-    projector ||= (await import('./transparency-projector.js?v=29')).createTransparencyProjector({
+    projector ||= (await import('./transparency-projector.js?v=30')).createTransparencyProjector({
       reducedMotion:()=>motionOff,
       tableOnly:()=>!sceneVisible || motionOff,
       getOriginQuad:()=>sceneVisible?scene.getRoomObjectQuad('projector'):roomOriginQuad('methods'),
@@ -263,7 +263,7 @@ async function openEditorialDesk(trigger) {
   editorialOrigin={reader:!reader.hidden,scroll:reader.scrollTop,roomScroll:office.scrollLeft,trigger};
   menu.open=false;setBusy(true);
   try {
-    editorialDesk ||= (await import('./editorial-desk.js?v=29')).createEditorialDesk({
+    editorialDesk ||= (await import('./editorial-desk.js?v=30')).createEditorialDesk({
       reducedMotion:()=>motionOff,
       getOriginQuad:()=>sceneVisible?(scene.getEditorialQuad?.()||scene.getRoomObjectQuad('methods')):roomOriginQuad('methods'),
       onClose:restoreEditorialDesk
@@ -352,7 +352,7 @@ async function openRoomObject(kind,trigger){
   objectScrollBefore=office.scrollLeft;
   objectFocusKind=kind;office.dataset.roomFocus=kind;menu.open=false;setBusy(true);
   try {
-    roomObjects ||= (await import('./room-objects.js?v=29')).createRoomObjects({projects,onClose:restoreObjectFocus,onProjector:trigger=>openProjector(trigger,{bookReady:true}),reducedMotion:()=>motionOff,getOriginQuad:roomOriginQuad});
+    roomObjects ||= (await import('./room-objects.js?v=30')).createRoomObjects({projects,onClose:restoreObjectFocus,onProjector:trigger=>openProjector(trigger,{bookReady:true}),reducedMotion:()=>motionOff,getOriginQuad:roomOriginQuad});
     if(sceneVisible){centerScene();await scene.focusRoomObject(kind,motionOff);}
     else await movePosterFocus(kind);
     if(operation!==revision)return;
@@ -414,7 +414,7 @@ async function openEvidence(project,trigger,group) {
   sourceControl=trigger;menu.open=false;
   try {
     if(!desk){
-      const {createEvidenceDesk}=await import('./evidence-desk.js?v=29');
+      const {createEvidenceDesk}=await import('./evidence-desk.js?v=30');
       desk=createEvidenceDesk({projects,onStudy:chosen=>openStudy(chosen)});
     }
     await desk.open(project.slug,trigger,{group});
@@ -432,6 +432,8 @@ let scene;
 let sceneLoading;
 let sceneVisible=false;
 let requested3D=false;
+let activationTask;
+let pendingDrawerRequest;
 let motionOff=media.matches;
 let activeProject;
 let busy=false;
@@ -496,6 +498,16 @@ async function prepareDrawer(project,operation=revision) {
 }
 async function openDrawer(project) {
   if(busy)return;
+  if(requested3D && !sceneVisible){
+    const request={project};pendingDrawerRequest=request;
+    status.dataset.quiet='false';
+    status.textContent='Menyiapkan laci 3D…';
+    await activate3D();
+    if(pendingDrawerRequest!==request)return;
+    pendingDrawerRequest=undefined;
+    status.dataset.quiet=String(sceneVisible);
+    if(busy || !reader.hidden || objectFocusKind)return;
+  }
   if(pickingSlug===project.drawerSlug){
     closeDrawer.dataset.grab='hint';
     closeDrawer.focus({preventScroll:true});
@@ -769,12 +781,17 @@ async function returnToRoom(state) {
     if (operation===revision) setBusy(false);
   }
 }
-async function activate3D() {
+function activate3D() {
+  if(activationTask)return activationTask;
   requested3D=true;
+  activationTask=activate3DOperation().finally(()=>{activationTask=undefined;});
+  return activationTask;
+}
+async function activate3DOperation() {
   live.disabled=true;
   status.textContent='Memuat ruang kantor 3D…';
   try {
-    sceneLoading ||= import('./office-scene.js?v=29').then(({createOfficeScene})=>createOfficeScene(host,projects,(slug,kind)=>{
+    sceneLoading ||= import('./office-scene.js?v=30').then(({createOfficeScene})=>createOfficeScene(host,projects,(slug,kind)=>{
       if(kind==='phone'){openPhone(host.querySelector('.phone-target'));return;}
       const project=projects.find(item=>kind==='file' || kind==='desk-file'?item.slug===slug:item.drawerSlug===slug);
       sourceControl=kind==='file'?host.querySelector('[data-project-file="'+slug+'"]'):drawerControl(project.drawerSlug);
@@ -869,6 +886,7 @@ window.addEventListener('popstate',(event)=>{
 });
 window.addEventListener('keydown',(event)=>{
   if (event.key==='Escape') {
+    if(pendingDrawerRequest){pendingDrawerRequest=undefined;status.dataset.quiet='true';status.textContent='';return;}
     if(phoneOrigin){
       if(busy)scene?.finish();else officePhone?.close();
       return;
@@ -913,7 +931,7 @@ window.addEventListener('keydown',(event)=>{
   }
 });
 live.addEventListener('click',activate3D);
-reference.addEventListener('click',showPoster);
+reference.addEventListener('click',()=>{pendingDrawerRequest=undefined;status.dataset.quiet='true';showPoster();});
 reset.addEventListener('click',()=>scene?.reset());
 motion.addEventListener('click',()=>{
   motionOff=!motionOff;
@@ -972,8 +990,8 @@ function preloadPoster(source){
   return cached;
 }
 const dayPoster={src:poster.src.replace('office-corner-night-','office-corner-'),srcset:poster.srcset.replaceAll('office-corner-night-','office-corner-')};
-const nightPoster={src:new URL('office-corner-night-preview.webp?v=29',import.meta.url).href,
-  srcset:new URL('office-corner-night-preview.webp?v=29',import.meta.url).href+' 1920w, '+new URL('office-corner-night-display.webp?v=29',import.meta.url).href+' 3840w'};
+const nightPoster={src:new URL('office-corner-night-preview.webp?v=30',import.meta.url).href,
+  srcset:new URL('office-corner-night-preview.webp?v=30',import.meta.url).href+' 1920w, '+new URL('office-corner-night-display.webp?v=30',import.meta.url).href+' 3840w'};
 let posterRevision=0;
 const nightOverlay=document.createElement('img');
 nightOverlay.className='night-reference-overlay';nightOverlay.alt='';nightOverlay.hidden=true;
