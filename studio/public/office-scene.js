@@ -309,8 +309,8 @@ export async function createOfficeScene(host, projects, onSelect, onFailure, roo
   scene.add(deskShadow);
   function project(point,rect=host.getBoundingClientRect()){point.project(camera);return {x:rect.left+(point.x+1)*rect.width/2,y:rect.top+(1-point.y)*rect.height/2};}
   const roomMap=document.querySelector('#room-map');
-  const wallPrints=projects.filter(project=>!project.embedded).map(project=>{
-    const link=roomMap.querySelector('[data-object="print"][data-slug="'+project.slug+'"] polygon');
+  const wallPrints=cabinets.map(({project})=>{
+    const link=roomMap.querySelector('[data-object="print"][data-slug="'+project.drawerSlug+'"] polygon');
     const points=project.regions.print.map(([u,v])=>{
       const point=new Vector3(2*u-1,1-2*v,0.5).unproject(referenceCamera);
       const ray=point.sub(referenceCamera.position);

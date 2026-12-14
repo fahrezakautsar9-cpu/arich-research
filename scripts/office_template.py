@@ -73,6 +73,9 @@ def render_office_index(rows, asset_base='studio/', study_base='studi/', site_cs
         # Figures live at site root, independent of the study directory.
         project['figure']=site_css.rsplit('/',1)[0]+'/'+row['presentation']['figureAsset'].removeprefix('static/')
         project['dashboard']=row['links']['dashboardUrl']
+        for style in ('paper', 'ink', 'fileAccent'):
+            if style in row['presentation']:
+                project[style]=row['presentation'][style]
         projects.append(project)
     body_href=study_base+'body-performance/'
     projects.append({

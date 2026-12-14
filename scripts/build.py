@@ -238,7 +238,7 @@ def render_study_page(row: dict) -> str:
       </section>
     </div>
 
-    {sim_html}
+{sim_html}
 
     <section class="study-block" aria-labelledby="cakupan-heading">
       <h2 id="cakupan-heading">Sumber data dan unit analisis</h2>

@@ -100,6 +100,11 @@ export function createOfficePhone({
     const archive=snapshot.karhutla,profiles=snapshot.salifort;
     const corrected=archive.matrix.reduce((sum,row,index)=>sum+row.reduce((total,value,destination)=>total+(index===destination?0:value),0),0);
     const records=[
+      {slug:'malam-gerah',title:'Malam Gerah',snapshot:'2026-12-14',source:'Malam Gerah V2 · hasil dan kontrak data · 14 Desember 2026',questions:[
+        {question:'Apa yang dimaksud awal episode gerah?',answer:'Malam pertama dengan rerata THI delapan slot pukul 22.00–05.00 di atas P90 bulannya, setelah malam sebelumnya berada di atau di bawah ambangnya. Pengamatan sore pukul 16.00 WIB dipakai untuk mempelajari sinyal awalnya.',limit:'THI berasal dari pengamatan luar ruang di stasiun Soekarno–Hatta. Studi ini tidak mengukur kondisi kamar, kualitas tidur atau dampak kesehatan.',anchor:'metode'},
+        {question:'Kenapa ada dua jalur hasil?',answer:'Aturan mutu utama menghasilkan 60 malam terverifikasi dengan satu awal episode. Analisis sensitivitas menerima tambahan laporan sumber 413 melalui pemeriksaan terpisah: 180 malam dengan 40 awal episode.',limit:'Jalur sensitivitas ditambahkan setelah masalah cakupan diketahui. Tanggal kedua jalur beririsan; jumlahnya tidak boleh ditambahkan.',anchor:'grafik'},
+        {question:'Apakah V2 selalu menemukan lebih banyak kejadian?',answer:'Pada jatah 10% dalam analisis sensitivitas, V1 B dan V2 sama-sama menemukan 12 dari 40 awal episode melalui 18 pilihan. Skor probabilitas membaik, tetapi jumlah temuan pada jatah tersebut tetap sama.',limit:'Dengan 18 pilihan dan 40 kejadian, bukti masih terbatas. Hasil belum menetapkan model yang unggul untuk penggunaan operasional.',anchor:'batasan'}
+      ]},
       {slug:'karhutla-pulse',title:'KarhutlaPulse',source:archive.source,questions:[
         {question:'Apa yang paling banyak ditemukan dalam arsip?',answer:'Label akhir netral diberikan pada '+count.format(archive.final[0])+' dari '+count.format(archive.denominator)+' entri. Label negatif berjumlah '+count.format(archive.final[1])+', dan positif '+count.format(archive.final[2])+'. Angka ini menjelaskan keluaran sistem pada arsip terpilih.',limit:'Komposisi arsip dan tahun pengamatan timpang. Distribusi label otomatis membatasi generalisasi ke percakapan publik secara keseluruhan.',anchor:'grafik'},
         {question:'Kenapa sarkasme ditampilkan terpisah?',answer:'Sistem memberi penanda kemungkinan sarkasme pada '+count.format(archive.sarcasmMarkers)+' entri. Penanda ini melekat pada entri yang juga memiliki label sentimen. Karena itu, total netral, negatif dan positif tetap '+count.format(archive.denominator)+'.',limit:'Sarkasme merupakan penanda otomatis. Akurasi terhadap penilaian manusia pada sampel representatif belum ditetapkan.',anchor:'grafik'},
@@ -121,7 +126,7 @@ export function createOfficePhone({
         {question:'Seberapa stabil hasil analisisnya?',answer:'Pemeriksaan internal memakai validasi silang 10 lipatan dan 1.000 bootstrap. Pada pasangan pertama setelah pemusatan, korelasi 0,7599 memiliki interval bootstrap 95% sebesar 0,7524–0,7675. Rata-rata validasi silangnya 0,7590.',limit:'Validasi silang dan bootstrap memakai dataset yang sama. Generalisasi tetap memerlukan validasi pada kohort independen.',anchor:'metode'}
       ]}
     ];
-    let active=records.find(record=>record.slug===slug)||records[2],questionIndex=0;
+    let active=records.find(record=>record.slug===slug)||records.find(record=>record.slug==='rupiah-index'),questionIndex=0;
     group='4';
     dialog.innerHTML=`<header class="phone-heading"><p>Transkrip riset</p><button type="button" data-phone-close>Letakkan gagang</button></header>
       <div class="phone-studies" role="group" aria-label="Pilih riset">${records.map(record=>`<button type="button" data-phone-study="${record.slug}">${record.title}</button>`).join('')}</div>
@@ -167,7 +172,7 @@ export function createOfficePhone({
       dialog.querySelector('#phone-question').textContent=selected.question;
       dialog.querySelector('.phone-answer').textContent=selected.answer;
       dialog.querySelector('.phone-limit').textContent=selected.limit;
-      dialog.querySelector('.phone-source-detail').textContent=record.source+' · Catatan terverifikasi pada arsip penelitian. Snapshot bukti '+snapshot.snapshot+'.';
+      dialog.querySelector('.phone-source-detail').textContent=record.source+' · Catatan terverifikasi pada arsip penelitian. Snapshot bukti '+(record.snapshot||snapshot.snapshot)+'.';
       dialog.querySelector('.phone-benchmark').hidden=!selected.benchmark;
       dialog.querySelector('[data-phone-study-link]').hidden=Boolean(selected.benchmark);
       dialog.querySelector('[data-phone-study-link]').textContent='Buka studi '+record.title+' ↗';
@@ -179,7 +184,7 @@ export function createOfficePhone({
       dialog.dataset.answerPhase='ready';
     }
     function chooseStudy(selected,transition=true){
-      active=records.find(record=>record.slug===selected)||records[2];
+      active=records.find(record=>record.slug===selected)||records.find(record=>record.slug==='rupiah-index');
       dialog.querySelectorAll('[data-phone-study]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.phoneStudy===active.slug)));
       const list=dialog.querySelector('.phone-questions');list.replaceChildren();
       active.questions.forEach((question,index)=>{

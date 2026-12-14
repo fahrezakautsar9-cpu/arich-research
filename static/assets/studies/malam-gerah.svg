@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+  <title id="title">Malam Gerah — cakupan dua jalur evaluasi</title>
+  <desc id="desc">Januari–November 2026, Soekarno–Hatta. Uji utama: 60 malam terverifikasi, satu awal episode. Sensitivitas sumber 413: 180 malam, 40 awal episode. Kedua jalur beririsan dan tidak dapat dijumlahkan.</desc>
+  <rect width="720" height="420" rx="16" fill="#101728"/>
+  <g font-family="Arial, sans-serif" fill="#f4f1ea">
+    <text x="40" y="42" font-size="12" letter-spacing="2" fill="#ffb381">MALAM GERAH · SOEKARNO–HATTA</text>
+    <text x="40" y="86" font-family="Georgia, serif" font-size="28">Seberapa lengkap malam yang terbaca?</text>
+    <text x="40" y="114" font-size="14" fill="#bac6d7">1 Januari–30 November 2026 · 334 tanggal kalender</text>
+    <path d="M40 141H680M360 164V319M40 343H680" stroke="#344155"/>
+    <text x="40" y="180" font-size="14" fill="#bac6d7">UJI UTAMA</text>
+    <text x="40" y="241" font-size="52">60</text>
+    <text x="40" y="271" font-size="15" fill="#bac6d7">malam terverifikasi</text>
+    <text x="40" y="307" font-size="19" fill="#ffb381">1 awal episode</text>
+    <text x="393" y="180" font-size="14" fill="#bac6d7">SENSITIVITAS SUMBER 413</text>
+    <text x="393" y="241" font-size="52">180</text>
+    <text x="393" y="271" font-size="15" fill="#bac6d7">malam terverifikasi</text>
+    <text x="393" y="307" font-size="19" fill="#ffb381">40 awal episode</text>
+    <text x="40" y="374" font-size="14">Tanggal kedua jalur beririsan. Jumlahnya tidak ditambahkan.</text>
+    <text x="40" y="398" font-size="12" fill="#bac6d7">Sumber: Malam Gerah V2 · data dashboard · diverifikasi 14 Desember 2026</text>
+  </g>
+</svg>

@@ -353,5 +353,117 @@
         "data/SOURCES.md"
       ]
     }
+  },
+  {
+    "slug": "malam-gerah",
+    "title": "Malam Gerah",
+    "question": "Bisakah sinyal pukul 16.00 mengenali awal episode gerah sebelum malam tiba?",
+    "topic": "Iklim & panas lembap",
+    "status": "published",
+    "dashboardUrl": "https://malam-gerah.vercel.app/",
+    "presentation": {
+      "order": 5,
+      "cabinetName": "Lingkungan & bahasa",
+      "accent": "#a65230",
+      "paper": "#101728",
+      "ink": "#f4f1ea",
+      "fileAccent": "#ffb381",
+      "motif": "coverage",
+      "sheetSummary": "Dua jalur evaluasi dengan cakupan berbeda, ditampilkan terpisah",
+      "posterAsset": "static/assets/cabinets/cabinet-poster.svg",
+      "figureAsset": "static/assets/studies/malam-gerah.svg"
+    },
+    "scope": {
+      "unit": "Tanggal keputusan sore WIB setelah malam biasa, dengan input dan target malam lengkap",
+      "provenance": "NOAA GHCNh, stasiun Soekarno–Hatta IDU096749-1",
+      "sampleSize": 60,
+      "denominator": "334 tanggal kalender; uji utama 60 malam terverifikasi, analisis sensitivitas 180 malam (beririsan)",
+      "startDate": "2026-01-01",
+      "endDate": "2026-11-30",
+      "snapshotDate": "2026-11-30",
+      "verifiedDate": "2026-12-14",
+      "note": "Jalur utama mempertahankan aturan mutu V1. Jalur sensitivitas menerima tambahan sumber 413 melalui pemeriksaan terpisah dan tidak menggantikan hasil utama."
+    },
+    "evidence": {
+      "finding": "Uji utama hanya memiliki satu awal episode pada 60 malam terverifikasi. Dalam analisis sensitivitas (180 malam, 40 awal episode), V1 B dan V2 sama-sama menemukan 12 kejadian dari 18 pilihan pada jatah 10%. Bukti belum cukup untuk menetapkan pemenang operasional.",
+      "method": "Ridge memperkirakan rerata THI malam dari sinyal sore, lalu skor awal episode dikalibrasi secara logistik. Pengembangan memakai validasi maju 2023–2025; model dan ambang dikunci sebelum evaluasi Januari–November 2026. Awal episode mensyaratkan THI malam melebihi P90 bulannya setelah malam sebelumnya tidak melewati ambang. Pemeringkatan retrospektif pada jatah tetap dibedakan dari sinyal ambang harian.",
+      "limitations": "Penelitian historis satu stasiun luar ruang, bukan prakiraan cuaca operasional atau ukuran pengalaman tidur. Perubahan sumber laporan pada Maret 2026 membatasi cakupan. Analisis sensitivitas ditetapkan setelah masalah cakupan diketahui; tanggalnya beririsan dengan uji utama, sehingga jumlah kedua jalur tidak boleh ditambahkan. Sampel kejadian dan pilihan masih terbatas.",
+      "caption": "Cakupan Januari–November 2026: uji utama 60 malam dengan 1 awal episode; sensitivitas sumber 413 sebanyak 180 malam dengan 40 awal episode. Dua populasi beririsan, bukan bagian yang dapat dijumlahkan.",
+      "alt": "Dua panel cakupan Malam Gerah: uji utama 60 malam terverifikasi dan 1 awal episode; analisis sensitivitas sumber 413 sebanyak 180 malam dan 40 awal episode. Tanggal kedua jalur beririsan.",
+      "table": [
+        {
+          "metric": "Uji utama",
+          "value": "60",
+          "unit": "malam terverifikasi",
+          "note": "1 awal episode; aturan mutu V1"
+        },
+        {
+          "metric": "Analisis sensitivitas sumber 413",
+          "value": "180",
+          "unit": "malam terverifikasi",
+          "note": "40 awal episode; beririsan dengan uji utama"
+        },
+        {
+          "metric": "Temuan pada jatah 10% · sensitivitas",
+          "value": "12 / 12",
+          "unit": "kejadian ditemukan oleh V1 B / V2",
+          "note": "Masing-masing 18 pilihan, dari 40 awal episode aktual"
+        }
+      ],
+      "claimRefs": [
+        {
+          "claim": "60 malam / 1 awal episode pada uji utama; 180 malam / 40 awal episode pada sensitivitas",
+          "sourceRef": "Dashboard data/strict.json dan data/sensitivity.json · summary"
+        },
+        {
+          "claim": "V1 B dan V2 sama-sama menemukan 12 kejadian pada 18 pilihan",
+          "sourceRef": "Malam Gerah V2 · RESULTS.md, bagian 1–2; summary.fixed.10"
+        }
+      ]
+    },
+    "links": {
+      "dashboardUrl": "https://malam-gerah.vercel.app/",
+      "dashboardLabel": "Jelajahi Malam Gerah (tab baru)",
+      "fallbackUrl": "https://github.com/fahrezakautsar9-cpu/malam-gerah/blob/main/v2/RESULTS.md",
+      "fallbackLabel": "Baca hasil penelitian di GitHub",
+      "checkedDate": "2026-12-14"
+    },
+    "sources": [
+      {
+        "label": "Dashboard Malam Gerah",
+        "url": "https://malam-gerah.vercel.app/"
+      },
+      {
+        "label": "Data uji utama",
+        "url": "https://malam-gerah.vercel.app/data/strict.json"
+      },
+      {
+        "label": "Data analisis sensitivitas",
+        "url": "https://malam-gerah.vercel.app/data/sensitivity.json"
+      },
+      {
+        "label": "Hasil dan interpretasi V2",
+        "url": "https://github.com/fahrezakautsar9-cpu/malam-gerah/blob/main/v2/RESULTS.md"
+      },
+      {
+        "label": "Protokol V2",
+        "url": "https://github.com/fahrezakautsar9-cpu/malam-gerah/blob/main/v2/PROTOCOL.md"
+      }
+    ],
+    "credits": {
+      "author": "The Arich Research · Malam Gerah",
+      "data": "NOAA GHCNh · stasiun Soekarno–Hatta"
+    },
+    "auditNotes": {
+      "localPath": "malam-gerah/",
+      "checkedFiles": [
+        "v2/RESULTS.md",
+        "v2/dashboard_data/methods.md"
+      ],
+      "liveChecked": [
+        "data/strict.json",
+        "data/sensitivity.json"
+      ]
+    }
   }
 ]

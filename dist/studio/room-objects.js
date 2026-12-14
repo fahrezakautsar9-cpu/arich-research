@@ -2,6 +2,9 @@ import {quadTransform} from './document-flight.js?v=14';
 
 // Method summaries checked against content/studies.json on 11 December 2026.
 const RECORDS = [
+  {slug:'malam-gerah',title:'Malam Gerah',dashboard:'https://malam-gerah.vercel.app/',
+    method:'Observasi sore pukul 16.00 WIB di Soekarno–Hatta dipakai untuk mempelajari awal episode panas lembap malam. Ridge memperkirakan THI, kemudian skor dikalibrasi dan dibandingkan dengan model V1 B pada periode Januari–November 2026.',
+    limit:'Uji utama: 60 malam terverifikasi, satu awal episode. Analisis sensitivitas sumber 413: 180 malam, 40 awal episode. Keduanya beririsan dan tidak dijumlahkan; studi historis satu stasiun, bukan prakiraan operasional.'},
   {slug:'body-performance',title:'BodyPerformance',dashboard:'',
     method:'CCA menghubungkan enam karakteristik tubuh dengan empat tes performa pada 13.367 observasi. Model gabungan dibandingkan dengan pemusatan menurut gender.',
     limit:'Validasi silang dan bootstrap merupakan pemeriksaan internal pada dataset BodyPerformance.'},

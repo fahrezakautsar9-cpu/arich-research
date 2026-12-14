@@ -60,28 +60,28 @@ class CategoryCatalogTests(unittest.TestCase):
         rows = build.validate_studies([row, *reversed(deepcopy(self.rows))])
         catalog = deepcopy(self.catalog)
         groups = {group['slug']: group for group in catalog['drawers']}
-        groups['karhutla-pulse']['projects'] = ['karhutla-pulse', 'fixture-study']
+        groups['karhutla-pulse']['projects'].append('fixture-study')
         groups['salifort-motors']['projects'] = ['body-performance']
         groups['rupiah-index']['projects'] = ['salifort-motors', 'rupiah-index']
         return rows, catalog
 
-    def test_current_catalog_retains_four_projects(self):
+    def test_current_catalog_retains_all_projects(self):
         rows = build.validate_studies(self.rows)
         _, links, projects = self.render(rows, self.catalog)
-        self.assertEqual(len(projects), 4)
-        self.assertEqual(len([link for link in links if 'data-project' in link]), 4)
+        self.assertEqual(set(projects), {row['slug'] for row in rows} | {'body-performance'})
+        self.assertEqual(len([link for link in links if 'data-project' in link]), len(rows) + 1)
 
     def test_fifth_project_and_membership_are_independent_of_physical_ids(self):
         rows, catalog = self.fifth_project_fixture()
         _, links, projects = self.render(rows, catalog)
-        self.assertEqual(len(projects), 5)
+        self.assertEqual(len(projects), len(rows) + 1)
         self.assertEqual(projects['body-performance']['drawerSlug'], 'salifort-motors')
         self.assertEqual(projects['salifort-motors']['drawerSlug'], 'rupiah-index')
         self.assertEqual(projects['fixture-study']['drawerSlug'], 'karhutla-pulse')
         self.assertEqual(projects['body-performance']['drawer'], 'DrawerSalifort')
         self.assertEqual(projects['salifort-motors']['drawer'], 'DrawerRupiah')
         self.assertIn('<title>Fixture Study', build.render_study_page(rows[0]))
-        self.assertEqual(len([link for link in links if 'data-project' in link]), 5)
+        self.assertEqual(len([link for link in links if 'data-project' in link]), len(rows) + 1)
         for kind in ('drawer', 'print'):
             anchors = [link for link in links if link.get('data-object') == kind]
             self.assertEqual(len(anchors), 3)

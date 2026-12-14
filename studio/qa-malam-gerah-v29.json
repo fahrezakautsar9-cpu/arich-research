@@ -1,0 +1,37 @@
+{
+  "url": "http://127.0.0.1:8771/?v=29",
+  "results": [
+    {
+      "device": "desktop",
+      "fileRoundtrips": 3,
+      "monitor": true,
+      "methods": true,
+      "phoneAnswers": 3,
+      "errors": []
+    },
+    {
+      "device": "poster",
+      "fileRoundtrips": 3,
+      "monitor": true,
+      "methods": true,
+      "phoneAnswers": 3,
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "fileRoundtrips": 3,
+      "monitor": true,
+      "methods": true,
+      "phoneAnswers": 3,
+      "errors": []
+    },
+    {
+      "device": "tablet",
+      "fileRoundtrips": 3,
+      "monitor": true,
+      "methods": true,
+      "phoneAnswers": 3,
+      "errors": []
+    }
+  ]
+}
