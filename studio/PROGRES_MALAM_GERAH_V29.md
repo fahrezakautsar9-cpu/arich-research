@@ -30,3 +30,9 @@ Warna aksen terang map juga dipisahkan dari aksen halaman ringkasan yang berlata
 - Localhost: http://127.0.0.1:8771/?v=29.
 
 Pengujian mobile/tablet memakai emulasi Edge, bukan perangkat fisik pengguna.
+
+## Publikasi
+
+Commit aplikasi `4dad24a` sudah terbit melalui [workflow 49223915942](https://github.com/fahrezakautsar9-cpu/arich-research/actions/runs/49223915942). Seluruh langkah deploy berhasil.
+
+[Kantor publik versi 29](https://fahrezakautsar9-cpu.github.io/arich-research/?v=29) diperiksa kembali dengan emulasi tablet: mode 3D aktif, tap laci dan map Malam Gerah, halaman studi terbuka, tautan dashboard benar, lalu map kembali ke laci. Tidak ada pageerror. Bukti: `qa-public-malam-v29.json`.
